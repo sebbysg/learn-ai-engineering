@@ -15,7 +15,7 @@ This hub will hold the reference material that sits beside the modules: a glossa
 
 - Glossary of terms used across the modules
 - Formula reference with worked numbers
-- End-of-module self-checks
+- End-of-module self-checks. Modules 4 to 8 already end with a short self-check page.
 - A simple in-browser flashcard view per module
 - Mock exams built from rewritten questions
 - Recorded walkthroughs

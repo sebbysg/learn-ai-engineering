@@ -1,10 +1,24 @@
 {
   "Mastery 01: Software Engineering": "/03-software-engineering/",
   "Mastery-01-SWE": "/03-software-engineering/",
+  "Mastery-01-Software-Engineering_vA_20261120": "/03-software-engineering/",
   "01 Week 1 - SWE": "/03-software-engineering/",
   "Week 1: SWE": "/03-software-engineering/",
+  "Mastery-02-Neural-Networks-CV-Time-Series_vA_20261120": "/05-neural-nets/",
+  "Mastery 02": "/05-neural-nets/",
+  "02 Week 2 - NN, CV, TS": "/05-neural-nets/",
   "Mastery-03-MLOps_vA_20261120": "/12-mlops/",
   "Mastery 03: MLOps": "/12-mlops/",
+  "Mastery-04-NLP-and-Transformers_vA_20261120": "/06-nlp-transformers/",
+  "04.0 LLM L0 - NLP": "/06-nlp-transformers/",
+  "Mastery-05-Calling-Models_vA_20261120": "/07-calling-llms/",
+  "04.1 LLM L1 - Calling Models": "/07-calling-llms/",
+  "Mastery-06-RAG_vA_20261120": "/08-rag/",
+  "04.2 LLM L2 - RAG": "/08-rag/",
+  "Mastery-07-Evaluation_vA_20261120": "/09-evaluation/",
   "Mastery-08-Agents_vA_20261120": "/10-agents/",
-  "Mastery 08: Agents": "/10-agents/"
+  "Mastery 08: Agents": "/10-agents/",
+  "Mastery-11-Classical-ML_vA_20261120": "/04-data-ml/",
+  "05 Classical ML": "/04-data-ml/",
+  "99 Formulas": "/reference/"
 }
