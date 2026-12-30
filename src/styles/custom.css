@@ -1,0 +1,29 @@
+/* Neutral accent only. Leave Starlight’s gray, white, and black tokens alone
+   so light and dark text stay readable. */
+:root {
+	--sl-color-accent-low: #d9e4ee;
+	--sl-color-accent: #3d5a73;
+	--sl-color-accent-high: #1e3344;
+	--sl-content-width: 48rem;
+}
+
+:root[data-theme='dark'] {
+	--sl-color-accent-low: #1b2c3a;
+	--sl-color-accent: #9bb4c7;
+	--sl-color-accent-high: #d7e4ee;
+}
+
+.sl-markdown-content details {
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.4rem;
+	padding: 0.6rem 0.9rem;
+	margin: 1rem 0;
+	background: var(--sl-color-bg-nav);
+	color: var(--sl-color-white);
+}
+
+.sl-markdown-content details summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--sl-color-white);
+}

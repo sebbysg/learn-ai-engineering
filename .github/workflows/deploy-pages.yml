@@ -1,0 +1,47 @@
+# GitHub Pages deploy for this site.
+#
+# This workflow is intentionally disabled for automatic deploys.
+# It runs only when someone starts it by hand (workflow_dispatch).
+# Do not add a push trigger, and do not enable GitHub Pages, until
+# Sebastian approves the content review.
+#
+# When that approval exists:
+# 1. Set `site` (and `base` if needed) in astro.config.mjs
+# 2. Enable Pages with GitHub Actions as the source
+# 3. Optionally add a push trigger for main
+
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install, build, and upload
+        uses: withastro/action@v3
+        with:
+          node-version: 22
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
