@@ -32,6 +32,7 @@ export default defineConfig({
 						{ label: 'How this site works', slug: 'index' },
 						{ label: 'Interactive practice and review', slug: 'interactive' },
 						{ label: 'Review missed questions', slug: 'review' },
+						{ label: 'Topic maps', slug: 'topic-maps' },
 					],
 				},
 				{

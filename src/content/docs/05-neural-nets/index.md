@@ -17,3 +17,5 @@ Two habits carry through this module. Get a simple number to beat before you bui
 4. [Self-check](/05-neural-nets/self-check/)
 
 Tabular problems usually still start in [module 4](/04-data-ml/). Use a network when the input has structure that a table of hand-made features would throw away, such as pixels in an image.
+
+5. [Topic map](/05-neural-nets/topic-map/)

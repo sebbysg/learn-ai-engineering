@@ -1,0 +1,37 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="blocks"
+	title="Building-block picker"
+	help="Pick the problem. The matching block is the one that solves that problem, not the most fashionable box."
+>
+	<label>
+		Problem
+		<select data-block-problem>
+			<option value="cache">Popular answers should not hit the slow path every time</option>
+			<option value="queue">PDF parsing can finish after the upload returns</option>
+			<option value="vector">Find handbook passages by meaning</option>
+			<option value="limit">One caller must not exhaust the model server</option>
+		</select>
+	</label>
+	<p data-block-result aria-live="polite"></p>
+</Explorable>
+
+<script>
+	const answers: Record<string, string> = {
+		cache: 'Cache. It keeps popular answers close so the slow path runs less often.',
+		queue: 'Message queue. It holds work that can finish later.',
+		vector: 'Vector database. It finds passages by meaning, not only by keyword.',
+		limit: 'Rate limiting. It caps how much each caller may ask for.',
+	};
+	const root = document.querySelector<HTMLElement>('[data-explorable="blocks"]');
+	const select = root?.querySelector<HTMLSelectElement>('[data-block-problem]');
+	const paint = () => {
+		const result = root?.querySelector('[data-block-result]');
+		if (result && select) result.textContent = answers[select.value];
+	};
+	select?.addEventListener('change', paint);
+	paint();
+</script>

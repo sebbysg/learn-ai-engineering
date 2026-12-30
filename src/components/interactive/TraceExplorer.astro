@@ -1,0 +1,22 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="trace"
+	title="Trace explorer"
+	help="One request, three spans. Open a span to see what was recorded. Private message text is not in the trace."
+>
+	<details open>
+		<summary>model call · 820 ms · 1,240 input tokens</summary>
+		<p>Decision: not applicable. Outcome: completed. Prompt text was not stored.</p>
+	</details>
+	<details>
+		<summary>tool call lookup_record · 40 ms</summary>
+		<p>Permission decision: denied. Execution outcome: not run. Argument values were not stored.</p>
+	</details>
+	<details>
+		<summary>model call · 610 ms · 980 input tokens</summary>
+		<p>The model received the denial and answered without the private record.</p>
+	</details>
+</Explorable>

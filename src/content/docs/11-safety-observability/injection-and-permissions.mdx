@@ -5,7 +5,14 @@ sidebar:
   order: 1
 ---
 
+import InjectionSpotter from '../../../components/interactive/InjectionSpotter.astro';
+import PermissionScope from '../../../components/interactive/PermissionScope.astro';
+
 Prompt injection is text the application reads, such as an email, a document, a web page, or a tool result, that tries to give the model new orders. The model cannot reliably tell instructions from data, so no prompt wording is a complete defence. Indirect injection, hidden in content the agent fetches, is the harder case.
+
+<InjectionSpotter />
+
+<PermissionScope />
 
 A keyword filter for "ignore previous instructions" catches the examples you thought of. Injections can be reworded, hidden, or written in another language.
 

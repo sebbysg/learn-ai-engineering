@@ -5,6 +5,9 @@ sidebar:
   order: 3
 ---
 
+import VramBudget from '../../../components/interactive/VramBudget.astro';
+import PrefillStepper from '../../../components/interactive/PrefillStepper.astro';
+
 Serving a model is a memory problem first and a compute problem second. GPU memory must hold the weights once, and a key-value cache for every token of every user.
 
 ## Three checks before quality
@@ -40,6 +43,10 @@ The model card's maximum context is rarely the right cap. It reserves room for r
 Memory that looks full in `nvidia-smi` does not mean the server is overloaded. Some engines reserve the cache pool at start-up. Use the server's own running, waiting, and cache-usage figures.
 
 ## Prefill and decode
+
+<VramBudget />
+
+<PrefillStepper />
 
 | Phase | What happens | Bottleneck | Shows up in |
 | --- | --- | --- | --- |

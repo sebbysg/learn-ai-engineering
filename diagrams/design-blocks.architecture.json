@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Fourteen system design blocks in a document chat app",
+    "locale": "en",
+    "output": "design-blocks.html",
+    "quality_profile": "standard"
+  },
+  "layout": { "mode": "grid" },
+  "components": [
+    { "id": "client", "type": "frontend", "label": "Client and API", "sublabel": "Who asks", "row": 0, "col": 0 },
+    { "id": "cdn", "type": "cloud", "label": "CDN", "sublabel": "Files near users", "row": 0, "col": 1 },
+    { "id": "lb", "type": "backend", "label": "Load balancer", "sublabel": "Spread requests", "row": 0, "col": 2 },
+    { "id": "limit", "type": "security", "label": "Rate limiting", "sublabel": "Cap each caller", "row": 0, "col": 3 },
+    { "id": "cache", "type": "backend", "label": "Cache", "sublabel": "Popular answers", "row": 1, "col": 0 },
+    { "id": "vector", "type": "database", "label": "Vector database", "sublabel": "Search by meaning", "row": 1, "col": 1 },
+    { "id": "serve", "type": "backend", "label": "Model serving", "sublabel": "Many users", "row": 1, "col": 2 },
+    { "id": "socket", "type": "messagebus", "label": "Open connection", "sublabel": "Stream the answer", "row": 1, "col": 3 },
+    { "id": "db", "type": "database", "label": "Database", "sublabel": "Conversations", "row": 2, "col": 0 },
+    { "id": "replica", "type": "database", "label": "Replication", "sublabel": "Copies for reads", "row": 2, "col": 1 },
+    { "id": "shard", "type": "database", "label": "Sharding", "sublabel": "Split the data", "row": 2, "col": 2 },
+    { "id": "queue", "type": "messagebus", "label": "Message queue", "sublabel": "Work that can wait", "row": 2, "col": 3 },
+    { "id": "objects", "type": "cloud", "label": "Object storage", "sublabel": "PDFs and artefacts", "row": 3, "col": 1 },
+    { "id": "monitor", "type": "external", "label": "Monitoring", "sublabel": "Logs and alerts", "row": 3, "col": 2 }
+  ],
+  "connections": [
+    { "id": "c1", "from": "client", "to": "cdn", "label": "Load scripts" },
+    { "id": "c2", "from": "client", "to": "limit", "label": "Ask" },
+    { "id": "c3", "from": "limit", "to": "lb", "label": "Allowed" },
+    { "id": "c4", "from": "lb", "to": "cache", "label": "Check cache" },
+    { "id": "c5", "from": "cache", "to": "vector", "label": "Miss" },
+    { "id": "c6", "from": "vector", "to": "serve", "label": "Passages" },
+    { "id": "c7", "from": "serve", "to": "socket", "label": "Tokens" },
+    { "id": "c8", "from": "serve", "to": "db", "label": "Save turn" },
+    { "id": "c9", "from": "db", "to": "replica", "label": "Copy" },
+    { "id": "c10", "from": "db", "to": "shard", "label": "If one machine is not enough" },
+    { "id": "c11", "from": "client", "to": "queue", "label": "Upload PDF" },
+    { "id": "c12", "from": "queue", "to": "objects", "label": "Store file" },
+    { "id": "c13", "from": "serve", "to": "monitor", "label": "Metrics" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Name the job", "items": ["Each block solves one problem. A document chat app uses most of them, not all of them on every request."] }
+  ]
+}

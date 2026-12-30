@@ -1,0 +1,35 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="ladder"
+	title="Approach ladder"
+	help="Start at the bottom. Climb only when a lower rung cannot meet the requirement."
+>
+	<label>
+		Requirement
+		<select data-ladder-req>
+			<option value="rules">The fifteen warehouse metrics already have agreed queries</option>
+			<option value="docs">Answers must quote a handbook that changes every month</option>
+			<option value="path">The next lookup depends on what the previous tool found</option>
+		</select>
+	</label>
+	<p data-ladder-result aria-live="polite"></p>
+</Explorable>
+
+<script>
+	const answers: Record<string, string> = {
+		rules: 'Stay on plain software: fixed queries or a dashboard. An agent that writes any SQL is a climb the requirement does not force.',
+		docs: 'Climb to retrieval plus generation. The documents change, so putting last month’s handbook in the weights will go stale.',
+		path: 'A tool-using agent can fit, if a fixed workflow cannot know the path in advance. Compare cost per correct answer before choosing it.',
+	};
+	const root = document.querySelector<HTMLElement>('[data-explorable="ladder"]');
+	const select = root?.querySelector<HTMLSelectElement>('[data-ladder-req]');
+	const paint = () => {
+		const result = root?.querySelector('[data-ladder-result]');
+		if (result && select) result.textContent = answers[select.value];
+	};
+	select?.addEventListener('change', paint);
+	paint();
+</script>

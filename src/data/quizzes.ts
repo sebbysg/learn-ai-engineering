@@ -1,5 +1,6 @@
 import type { LessonQuiz, QuizQuestion } from '../components/interactive/types';
 import { quizzes69 } from './quizzes-6-9';
+import { quizzesRest } from './quizzes-rest';
 
 function choice(
 	id: string,
@@ -689,12 +690,12 @@ const quizzes: LessonQuiz[] = [
 	},
 ];
 
-const byId = new Map([...quizzes, ...quizzes69].map((quiz) => [quiz.pageId, quiz]));
+const byId = new Map([...quizzes, ...quizzes69, ...quizzesRest].map((quiz) => [quiz.pageId, quiz]));
 
 export function quizForPage(pageId: string): LessonQuiz | undefined {
 	return byId.get(pageId);
 }
 
 export function allQuizzes(): LessonQuiz[] {
-	return [...quizzes, ...quizzes69];
+	return [...quizzes, ...quizzes69, ...quizzesRest];
 }

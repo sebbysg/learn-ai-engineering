@@ -18,3 +18,5 @@ This module covers the daily tools the later lessons assume: enough Python to re
 7. [Self-check](/02-python-git/self-check/)
 
 If you have not set up Ubuntu yet, start with [Your developer environment](/01-environment/). After this module, continue to [Software engineering for AI](/03-software-engineering/).
+
+8. [Topic map](/02-python-git/topic-map/)

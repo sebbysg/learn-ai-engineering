@@ -25,3 +25,5 @@ The habit that matters most: start simple, split the data honestly, and only add
 - Choose a metric from the cost of each kind of mistake.
 
 If the terminal still feels shaky, go back to [Your developer environment](/01-environment/).
+
+6. [Topic map](/04-data-ml/topic-map/)

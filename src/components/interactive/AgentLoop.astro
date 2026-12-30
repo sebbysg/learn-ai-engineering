@@ -1,0 +1,25 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="agent-loop"
+	title="Agent loop with a step budget"
+	help="Each step is think, call a tool, then observe. The budget is a safety net. A run that hits the cap is not marked completed."
+>
+	<div class="ix-row">
+		<label>Step budget <input data-loop-budget type="range" min="1" max="6" step="1" value="3" /></label>
+		<p class="ix-status" data-loop-budget-value>3</p>
+	</div>
+	<p data-loop-status aria-live="polite"></p>
+	<ol data-loop-log></ol>
+	<div class="ix-row">
+		<button type="button" data-loop-step>Take one step</button>
+		<button type="button" data-loop-reset>Reset</button>
+	</div>
+</Explorable>
+
+<script>
+	import { mountLoop } from './agent-loop-client';
+	mountLoop();
+</script>

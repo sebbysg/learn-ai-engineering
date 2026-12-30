@@ -5,7 +5,11 @@ sidebar:
   order: 0
 ---
 
-The model only proposes. Application code decides what is allowed, records what happened, and caps what it costs. Safety, observability, and cost control are three duties of that same code. None of them can be handed to the model.
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+
+The model only proposes.
+
+<DiagramFrame src="/diagrams/tracing.html" title="LLM tracing and observability flow" /> Application code decides what is allowed, records what happened, and caps what it costs. Safety, observability, and cost control are three duties of that same code. None of them can be handed to the model.
 
 ## Pages
 
@@ -15,3 +19,5 @@ The model only proposes. Application code decides what is allowed, records what 
 4. [Self-check](/11-safety-observability/self-check/)
 
 This is the operator's view of the harness in [module 10](/10-agents/). Release decisions connect back to [module 9](/09-evaluation/).
+
+5. [Topic map](/11-safety-observability/topic-map/)

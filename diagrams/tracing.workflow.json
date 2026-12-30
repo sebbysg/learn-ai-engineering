@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "LLM tracing and observability",
+    "locale": "en",
+    "output": "tracing.html",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    { "id": "app", "label": "Application" },
+    { "id": "obs", "label": "Observability" },
+    { "id": "EX", "label": "Stops", "variant": "exception" }
+  ],
+  "mainPath": ["request", "span", "model", "tool", "export", "trace"],
+  "nodes": [
+    { "id": "request", "lane": "app", "col": 0, "type": "frontend", "label": "Request", "sublabel": "Trace id" },
+    { "id": "span", "lane": "app", "col": 1, "type": "backend", "label": "Start span", "sublabel": "One operation" },
+    { "id": "model", "lane": "app", "col": 2, "type": "backend", "label": "Model call", "sublabel": "Tokens and cost" },
+    { "id": "tool", "lane": "app", "col": 3, "type": "backend", "label": "Tool call", "sublabel": "Decision recorded" },
+    { "id": "export", "lane": "obs", "col": 4, "type": "backend", "label": "Export spans", "sublabel": "No raw secrets" },
+    { "id": "trace", "lane": "obs", "col": 5, "type": "frontend", "label": "Read the trace", "sublabel": "Find the slow step" },
+    { "id": "denied", "lane": "EX", "col": 3, "type": "security", "label": "Denied", "sublabel": "Not an error count" },
+    { "id": "leak", "lane": "EX", "col": 4, "type": "security", "label": "Private data", "sublabel": "Do not capture" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "request", "to": "span", "label": "Begin", "variant": "emphasis" },
+    { "id": "e2", "from": "span", "to": "model", "label": "Call", "variant": "emphasis" },
+    { "id": "e3", "from": "model", "to": "tool", "label": "Tool needed", "variant": "emphasis" },
+    { "id": "e4", "from": "tool", "to": "export", "label": "Finish", "variant": "emphasis" },
+    { "id": "e5", "from": "export", "to": "trace", "label": "Investigate", "variant": "emphasis" },
+    { "id": "e6", "from": "tool", "to": "denied", "label": "Not allowed", "role": "error", "variant": "security" },
+    { "id": "e7", "from": "export", "to": "leak", "label": "Would log content", "role": "error", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Decision and outcome are separate", "items": ["A denied action can return normally. Record the permission decision apart from the execution outcome."] }
+  ]
+}

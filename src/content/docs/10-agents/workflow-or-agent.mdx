@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import Scenario from '../../../components/interactive/Scenario.astro';
+
 The difference is who decides the next step.
 
 | | Workflow | Agent |
@@ -15,7 +17,20 @@ The difference is who decides the next step.
 | Can fetch data it was not given | No | Yes, through tools |
 | Typical failure | Missing information, so it refuses or guesses | Wrong tool, loops, gives up early, answers without checking |
 
-Choose the least autonomy that does the job. When the steps are known in advance, a workflow is cheaper, faster, and easier to test. An agent earns its cost when the path depends on what earlier steps find.
+Choose the least autonomy that does the job.
+
+<Scenario
+	id="workflow-or-agent"
+	title="Workflow or agent?"
+	prompt="Every leave question needs the handbook and the employee record. The steps are known. Which design do you start with?"
+	options={[
+		{ id: 'agent', label: 'An agent that decides whether to look anything up', tone: 'poor', feedback: 'The path is known. An agent adds cost and a new way to skip a lookup.' },
+		{ id: 'workflow', label: 'A workflow that retrieves the handbook and the record, then answers', tone: 'good', feedback: 'The steps are known, so a workflow is cheaper and easier to test.' },
+		{ id: 'form', label: 'A form with no model, even though the question is free text', tone: 'mixed', feedback: 'A form fits applying for leave. A free-text question still needs the two lookups and an answer.' },
+	]}
+/>
+
+When the steps are known in advance, a workflow is cheaper, faster, and easier to test. An agent earns its cost when the path depends on what earlier steps find.
 
 Compare by kind of question and by cost per correct answer, not by overall accuracy. An agent can be worse than a workflow on easy questions while costing more on all of them.
 

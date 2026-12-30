@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Agent loop with tool calling and MCP",
+    "locale": "en",
+    "output": "agent-loop.html",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    { "id": "host", "label": "Host and harness" },
+    { "id": "mcp", "label": "MCP server" },
+    { "id": "EX", "label": "Stops", "variant": "exception" }
+  ],
+  "mainPath": ["ask", "think", "call", "gate", "run", "observe"],
+  "nodes": [
+    { "id": "ask", "lane": "host", "col": 0, "type": "frontend", "label": "User asks", "sublabel": "One task" },
+    { "id": "think", "lane": "host", "col": 1, "type": "backend", "label": "Model proposes", "sublabel": "Think" },
+    { "id": "call", "lane": "host", "col": 2, "type": "backend", "label": "Tool request", "sublabel": "Name and args" },
+    { "id": "gate", "lane": "host", "col": 3, "type": "backend", "label": "Harness checks", "sublabel": "Schema and permission" },
+    { "id": "run", "lane": "mcp", "col": 3, "type": "backend", "label": "MCP tool runs", "sublabel": "tools/call" },
+    { "id": "observe", "lane": "host", "col": 4, "type": "backend", "label": "Observe result", "sublabel": "Append and repeat" },
+    { "id": "answer", "lane": "host", "col": 5, "type": "frontend", "label": "Final answer", "sublabel": "No tool call" },
+    { "id": "denied", "lane": "EX", "col": 3, "type": "security", "label": "Denied", "sublabel": "No tool run" },
+    { "id": "budget", "lane": "EX", "col": 4, "type": "security", "label": "Budget stop", "sublabel": "Not completed" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "ask", "to": "think", "label": "Send", "variant": "emphasis" },
+    { "id": "e2", "from": "think", "to": "call", "label": "Needs a tool", "variant": "emphasis" },
+    { "id": "e3", "from": "call", "to": "gate", "label": "Check", "variant": "emphasis" },
+    { "id": "e4", "from": "gate", "to": "run", "label": "Allowed", "variant": "emphasis" },
+    { "id": "e5", "from": "run", "to": "observe", "label": "Result", "variant": "emphasis" },
+    { "id": "e6", "from": "observe", "to": "think", "label": "Next step" },
+    { "id": "e7", "from": "observe", "to": "answer", "label": "Done", "variant": "emphasis" },
+    { "id": "e8", "from": "gate", "to": "denied", "label": "Forbidden", "role": "error", "variant": "security" },
+    { "id": "e9", "from": "observe", "to": "budget", "label": "Cap hit", "role": "error", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "The model never runs the tool", "items": ["The harness validates arguments and checks permission from the session before the MCP server runs the tool."] },
+    { "dot": "amber", "title": "A budget stop is not success", "items": ["If the step or cost cap is hit, the status stays budget exhausted, even if a wrap-up answer is shown."] }
+  ]
+}
