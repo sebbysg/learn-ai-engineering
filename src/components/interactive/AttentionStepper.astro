@@ -20,7 +20,7 @@ const steps = [
 	},
 	{
 		title: 'Keep the causal mask in mind',
-		body: 'A decoder would block later tokens. This encoder-style step lets bank look at river, which sits earlier in the sentence.',
+		body: 'A causal decoder can still let bank look at river, because river sits earlier. The encoder difference is the other direction: river can also look ahead at bank. A causal mask blocks only later tokens.',
 	},
 ];
 ---

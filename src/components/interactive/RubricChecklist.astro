@@ -1,0 +1,54 @@
+---
+interface Item {
+	id: string;
+	text: string;
+}
+
+interface Props {
+	id: string;
+	title: string;
+	items: Item[];
+}
+
+const { id, title, items } = Astro.props;
+---
+
+<section class="ix" data-rubric={id}>
+	<h3>{title}</h3>
+	<p class="ix-muted">Ticks stay in this browser, in the same progress store as lesson marks.</p>
+	{
+		items.map((item) => (
+			<label class="ix-choice">
+				<input type="checkbox" data-rubric-item={item.id} />
+				{item.text}
+			</label>
+		))
+	}
+	<p class="ix-status" data-rubric-status role="status"></p>
+</section>
+
+<script>
+	import { loadRubric, setRubricItem } from './progress-store';
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-rubric]')) {
+		if (root.dataset.ready === 'true') continue;
+		root.dataset.ready = 'true';
+		const rubricId = root.dataset.rubric ?? '';
+		const saved = loadRubric(rubricId);
+		const boxes = [...root.querySelectorAll<HTMLInputElement>('[data-rubric-item]')];
+		const status = root.querySelector('[data-rubric-status]');
+		const paint = () => {
+			const done = boxes.filter((box) => box.checked).length;
+			if (status) status.textContent = `${done} of ${boxes.length} checks ticked.`;
+		};
+		for (const box of boxes) {
+			const itemId = box.dataset.rubricItem ?? '';
+			box.checked = Boolean(saved[itemId]);
+			box.addEventListener('change', () => {
+				setRubricItem(rubricId, itemId, box.checked);
+				paint();
+			});
+		}
+		paint();
+	}
+</script>

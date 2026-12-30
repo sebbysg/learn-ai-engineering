@@ -15,6 +15,7 @@ export interface ProgressStore {
 	version: 1;
 	lessons: Record<string, LessonProgress>;
 	last?: { pageId: string; href: string; title: string };
+	rubrics?: Record<string, Record<string, boolean>>;
 }
 
 function emptyStore(): ProgressStore {
@@ -81,6 +82,18 @@ export function recordQuiz(pageId: string, score: number, total: number, title: 
 		module: moduleOf(pageId),
 		updatedAt: new Date().toISOString(),
 	};
+	saveProgress(store);
+}
+
+export function loadRubric(rubricId: string): Record<string, boolean> {
+	return loadProgress().rubrics?.[rubricId] ?? {};
+}
+
+export function setRubricItem(rubricId: string, itemId: string, checked: boolean): void {
+	const store = loadProgress();
+	const rubric = { ...(store.rubrics?.[rubricId] ?? {}) };
+	rubric[itemId] = checked;
+	store.rubrics = { ...(store.rubrics ?? {}), [rubricId]: rubric };
 	saveProgress(store);
 }
 

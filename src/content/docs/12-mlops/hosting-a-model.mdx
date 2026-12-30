@@ -34,8 +34,14 @@ $$
 
 The 2 is one key and one value. Grouped-query attention uses fewer key-value heads than query heads, which shrinks the cache.
 
+Convert every term to the same unit, such as GB, before you divide. Cache bytes per token times the context cap is still in bytes.
+
 $$
-\text{users} = \left\lfloor \frac{\text{memory} \times \text{utilisation} - \text{weights} - \text{overhead}}{\text{context cap} \times \text{cache bytes per token}} \right\rfloor
+\text{cache GB per user} = \frac{\text{context cap} \times \text{cache bytes per token}}{1024^{3}}
+$$
+
+$$
+\text{users} = \left\lfloor \frac{\text{memory GB} \times \text{utilisation} - \text{weights GB} - \text{overhead GB}}{\text{cache GB per user}} \right\rfloor
 $$
 
 The model card's maximum context is rarely the right cap. It reserves room for requests far longer than you need. Set the cap from your longest realistic prompt plus reply, plus a margin.

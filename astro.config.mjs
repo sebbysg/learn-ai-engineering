@@ -89,6 +89,10 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: '13-scoping' } }],
 				},
 				{
+					label: 'Capstones',
+					items: [{ autogenerate: { directory: 'capstones' } }],
+				},
+				{
 					label: 'R · Reference and practice hub',
 					items: [{ autogenerate: { directory: 'reference' } }],
 				},

@@ -1,0 +1,55 @@
+---
+title: Foundations capstone
+description: Build a reproducible tabular machine-learning project from a public dataset.
+sidebar:
+  order: 1
+---
+
+import RubricChecklist from '../../../components/interactive/RubricChecklist.astro';
+
+## Brief
+
+Take one public table and answer one prediction question. Deliver a small repository that another person can clone, install, test, and rerun. The model can be simple. The evidence has to be honest.
+
+## Learning goals
+
+- Work in a Linux shell, a Git branch, and a pinned Python environment.
+- Load, inspect, and clean a table without leaking the test set.
+- Beat a baseline on a metric that matches the decision.
+- Leave tests and a README that make the result reproducible.
+
+## Milestones
+
+1. **Environment and repository.** Create the repo, a virtual environment, and a README with the question and the dataset licence. Checkpoint: you can recreate the environment from the lock file. See [Environments with uv](/02-python-git/uv-environments/) and [Git as a history of snapshots](/02-python-git/git-history/).
+2. **Inspect the table.** Record shape, missing values, duplicates, and the target distribution. Checkpoint: a short notebook or script prints those facts from a raw copy. See [Load a table and look at it](/04-data-ml/pandas-and-eda/).
+3. **Split and clean.** Fit cleaning and encoding on the training rows only. Checkpoint: the test rows are unused until the final score. See [Cleaning and features](/04-data-ml/cleaning-and-features/).
+4. **Baseline and model.** Score a simple baseline and one stronger model on the same split. Checkpoint: the comparison uses one metric chosen before you look at the test set. See [Metrics, imbalance, tuning and pipelines](/04-data-ml/metrics-tuning-pipelines/).
+5. **Tests and rerun.** Add tests for the cleaning functions and one command that reproduces the score. Checkpoint: a clean clone passes the tests. See [Testing and continuous integration](/03-software-engineering/testing/).
+
+## Stretch goals
+
+- Add a second metric and say when the two disagree.
+- If the rows are dated, replace the random split with a split by time. See [Time series](/05-neural-nets/time-series/).
+- Write a short error note: which rows the model misses, and what that costs.
+
+## Suggested public data and tools
+
+- [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/)
+- [UCI Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality)
+- [scikit-learn wine dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html), if you want a table that ships with the library
+- Python, [uv](https://docs.astral.sh/uv/), pandas, scikit-learn, pytest, and Git
+
+## Self-review
+
+<RubricChecklist
+	id="capstone-foundations"
+	title="Foundations rubric"
+	items={[
+		{ id: 'question', text: 'The README states the prediction question and the dataset source.' },
+		{ id: 'env', text: 'A lock file recreates the environment.' },
+		{ id: 'raw', text: 'The raw table is kept, and cleaning is a rerunnable step.' },
+		{ id: 'split', text: 'Cleaning and model choice did not use the test rows.' },
+		{ id: 'baseline', text: 'A baseline and the chosen model are scored on the same split.' },
+		{ id: 'tests', text: 'Tests cover the cleaning functions, and one command reruns the score.' },
+	]}
+/>

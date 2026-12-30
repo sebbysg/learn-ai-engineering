@@ -200,10 +200,10 @@ export const quizzes69: LessonQuiz[] = [
 				['c', 'Cheaper models cannot be measured', 'They can. The order of the check is the point.'],
 			]),
 			fill('m7-sc-2', 'A schema requires an end date, but the request only says “from 3 March”. Should the field be required or optional?', ['optional'], 'Make it optional so the model does not invent a date.', 'The field should be optional.'),
-			choice('m7-sc-3', 'Your code retries 4 times and the client library retries twice. What can one user action become?', 'c', [
+			choice('m7-sc-3', 'Your code allows 4 attempts, and the client library makes 3 attempts for each of those. What can one user action become?', 'c', [
 				['a', 'One request', 'Nested retries multiply.'],
 				['b', 'Zero requests', 'The retries still send requests.'],
-				['c', '12 model requests', '4 times 3 attempts, if the library’s two retries mean three attempts. Set one layer to zero.'],
+				['c', '12 model requests', '4 times 3 is 12. Set one layer to zero.'],
 			]),
 		],
 	},

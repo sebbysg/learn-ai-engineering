@@ -20,6 +20,10 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# Playwright
+test-results/
+playwright-report/
+
 # local Archify skill install and diagram receipts
 .agents/
 .archify/
