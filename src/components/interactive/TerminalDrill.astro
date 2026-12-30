@@ -1,0 +1,34 @@
+---
+interface Drill {
+	id: string;
+	situation: string;
+	mode: 'type' | 'pick';
+	accept: string[];
+	choices?: string[];
+	hint: string;
+	explain: string;
+}
+
+interface Props {
+	id: string;
+	title: string;
+	drills: Drill[];
+}
+
+const { id, title, drills } = Astro.props;
+const payload = JSON.stringify(drills);
+---
+
+<section class="ix" data-drill aria-labelledby={`${id}-title`}>
+	<p class="ix-kicker">Terminal drill</p>
+	<h2 id={`${id}-title`}>{title}</h2>
+	<p class="ix-help">Type the command, or pick it. The check ignores extra spaces. It does not run a real shell.</p>
+	<div data-drill-body></div>
+	<p class="ix-status" data-drill-status aria-live="polite"></p>
+	<script type="application/json" data-drill-data set:html={payload} />
+</section>
+
+<script>
+	import { mountDrills } from './drill-client';
+	mountDrills();
+</script>

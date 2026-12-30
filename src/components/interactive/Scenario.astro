@@ -1,0 +1,47 @@
+---
+interface Option {
+	id: string;
+	label: string;
+	feedback: string;
+	tone: 'good' | 'mixed' | 'poor';
+}
+
+interface Props {
+	id: string;
+	title: string;
+	prompt: string;
+	options: Option[];
+}
+
+const { id, title, prompt, options } = Astro.props;
+const payload = JSON.stringify({ id, options });
+---
+
+<section class="ix" data-scenario aria-labelledby={`${id}-title`}>
+	<p class="ix-kicker">Scenario</p>
+	<h2 id={`${id}-title`}>{title}</h2>
+	<p>{prompt}</p>
+	<form>
+		<fieldset>
+			<legend>Pick a design choice</legend>
+			{
+				options.map((option) => (
+					<label class="ix-choice">
+						<input type="radio" name={id} value={option.id} required />
+						{option.label}
+					</label>
+				))
+			}
+		</fieldset>
+		<div class="ix-row">
+			<button type="submit">See the trade-off</button>
+		</div>
+		<div class="ix-feedback" data-scenario-feedback hidden aria-live="polite"></div>
+	</form>
+	<script type="application/json" data-scenario-data set:html={payload} />
+</section>
+
+<script>
+	import { mountScenarios } from './scenario-client';
+	mountScenarios();
+</script>

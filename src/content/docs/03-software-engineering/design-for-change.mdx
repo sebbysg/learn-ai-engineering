@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+import Scenario from '../../../components/interactive/Scenario.astro';
+
 Software is never finished. It is changed. So the real cost of a design is the cost of the **next likely change**. Every idea on this page is a way of making that change local: one place to edit, one person to review it, and one test to show it worked.
 
 Three questions carry most of the weight.
@@ -36,6 +38,32 @@ class Loan:
 ```
 
 Three things improve at once. The rule has one home. Callers depend on behaviour, not on the dictionary key `"due"`. And `today` is passed in rather than read from the clock inside, so a test can check the boundary day exactly. That last point is a **seam** for testing.
+
+<Scenario
+	id="overdue-rule"
+	title="Where should the grace period live?"
+	prompt="A library system checks overdue loans in the report, the reminder email, and the fine calculator. A two-day grace period is now required. Pick the change you would make."
+	options={[
+		{
+			id: 'copy',
+			label: 'Edit the copied date check in all three places and add a comment',
+			tone: 'poor',
+			feedback: 'The next policy change still needs three edits. A missed copy makes the report and the fine disagree. A comment does not give the rule one home.',
+		},
+		{
+			id: 'helper',
+			label: 'Add one is_overdue operation and call it from all three places',
+			tone: 'good',
+			feedback: 'The grace period has one home. The next change is one edit, and a test can check the boundary day if today is passed in.',
+		},
+		{
+			id: 'report',
+			label: 'Fix only the report, because that is the page people see first',
+			tone: 'mixed',
+			feedback: 'The report may look right while reminders and fines still use the old rule. A visible page is not the same as a single home for the rule.',
+		},
+	]}
+/>
 
 ## The coupling ladder
 

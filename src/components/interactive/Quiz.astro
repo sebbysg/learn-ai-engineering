@@ -1,0 +1,24 @@
+---
+import type { LessonQuiz } from './types';
+
+interface Props {
+	quiz: LessonQuiz;
+}
+
+const { quiz } = Astro.props;
+const payload = JSON.stringify(quiz);
+---
+
+<section class="ix" data-quiz aria-labelledby={`quiz-${quiz.pageId}`}>
+	<p class="ix-kicker">Scored quiz</p>
+	<h2 id={`quiz-${quiz.pageId}`}>Check this lesson</h2>
+	<p class="ix-help">Answer in your own head first. A miss is saved on this device for later review. Nothing is sent to a server.</p>
+	<div data-quiz-body></div>
+	<p class="ix-status" data-quiz-score aria-live="polite"></p>
+	<script type="application/json" data-quiz-data set:html={payload} />
+</section>
+
+<script>
+	import { mountQuizzes } from './quiz-client';
+	mountQuizzes();
+</script>

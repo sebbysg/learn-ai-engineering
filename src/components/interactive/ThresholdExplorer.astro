@@ -1,0 +1,33 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="threshold"
+	title="Move the classification threshold"
+	help="Each row is a made-up case with a model score. The slider is the cut-off: scores at or above it are flagged positive. Watch the confusion matrix, precision, and recall move together."
+>
+	<div class="ix-row">
+		<label>
+			Threshold
+			<input data-threshold type="range" min="0.05" max="0.95" step="0.05" value="0.5" />
+		</label>
+		<p class="ix-status" data-threshold-value>0.50</p>
+	</div>
+	<table class="ix-matrix">
+		<caption>Confusion matrix for this threshold</caption>
+		<thead>
+			<tr><th></th><th>Predicted negative</th><th>Predicted positive</th></tr>
+		</thead>
+		<tbody>
+			<tr><th>Actually negative</th><td data-tn>0</td><td data-fp>0</td></tr>
+			<tr><th>Actually positive</th><td data-fn>0</td><td data-tp>0</td></tr>
+		</tbody>
+	</table>
+	<p data-threshold-metrics aria-live="polite"></p>
+</Explorable>
+
+<script>
+	import { mountThreshold } from './threshold-client';
+	mountThreshold();
+</script>

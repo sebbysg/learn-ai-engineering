@@ -1,0 +1,19 @@
+---
+---
+
+<section class="ix" data-review>
+	<p class="ix-kicker">Spaced review</p>
+	<h2>Questions due now</h2>
+	<p class="ix-help">Missed quiz questions stay in this browser. A correct review pushes the next date out. A miss brings the question back now. Nothing leaves this device.</p>
+	<p class="ix-status" data-review-status aria-live="polite"></p>
+	<div data-review-body></div>
+	<div class="ix-row">
+		<button type="button" data-review-export>Export review data</button>
+		<button type="button" data-review-reset>Reset review data</button>
+	</div>
+</section>
+
+<script>
+	import { mountReview } from './review-client';
+	mountReview();
+</script>

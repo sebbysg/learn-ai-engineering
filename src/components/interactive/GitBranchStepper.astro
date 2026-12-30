@@ -1,0 +1,88 @@
+---
+import Stepper from './Stepper.astro';
+
+const steps = [
+	{
+		title: 'Start from main',
+		body: 'main points at the latest shared commit. Your working tree matches that snapshot.',
+	},
+	{
+		title: 'Create a branch',
+		body: 'git switch -c fix-sales-path moves a new label to the same commit. main stays where it is.',
+	},
+	{
+		title: 'Commit on the branch',
+		body: 'The new commit belongs to fix-sales-path. main still points at the old commit until the change lands.',
+	},
+	{
+		title: 'Open a review request',
+		body: 'Push the branch and ask for review. The shared main branch is still unchanged.',
+	},
+	{
+		title: 'main moves',
+		body: 'Someone else lands a commit on main. Your branch and main now have different tips.',
+	},
+	{
+		title: 'Merge and resolve',
+		body: 'Merge main into the branch. If one line has two intentions, keep both, remove the markers, and rerun the checks.',
+	},
+	{
+		title: 'Land the change',
+		body: 'After review, main moves to the merge result. Delete the finished branch label. The commits stay in history.',
+	},
+];
+---
+
+<Stepper
+	id="git-branch"
+	title="Branch, review, and land a change"
+	help="Use Next and Back, or the arrow keys while this panel is focused. The labels move. The files are snapshots, not copies of a folder."
+	steps={steps}
+>
+	<div class="ix-git" data-step-visual data-step="0" aria-hidden="true">
+		<div><strong>main</strong>: <span data-git-main>A</span></div>
+		<div><strong>fix-sales-path</strong>: <span data-git-branch>not created</span></div>
+		<div><strong>review</strong>: <span data-git-review>none</span></div>
+	</div>
+</Stepper>
+
+<style>
+	.ix-git {
+		display: grid;
+		gap: 0.35rem;
+		margin-top: 0.6rem;
+		padding: 0.6rem 0.7rem;
+		border: 1px dashed var(--sl-color-hairline-light);
+		border-radius: 0.35rem;
+	}
+</style>
+
+<script>
+	const visual = document.querySelector<HTMLElement>('[data-stepper="git-branch"] [data-step-visual]');
+	const main = visual?.querySelector('[data-git-main]');
+	const branch = visual?.querySelector('[data-git-branch]');
+	const review = visual?.querySelector('[data-git-review]');
+	const frames = [
+		{ main: 'A', branch: 'not created', review: 'none' },
+		{ main: 'A', branch: 'A', review: 'none' },
+		{ main: 'A', branch: 'B', review: 'none' },
+		{ main: 'A', branch: 'B', review: 'open on B' },
+		{ main: 'C', branch: 'B', review: 'open on B' },
+		{ main: 'C', branch: 'D (merge of B and C)', review: 'open on D' },
+		{ main: 'D', branch: 'deleted label', review: 'landed' },
+	];
+
+	const paint = () => {
+		if (!visual || !main || !branch || !review) return;
+		const frame = frames[Number(visual.dataset.step || '0')] ?? frames[0];
+		main.textContent = frame.main;
+		branch.textContent = frame.branch;
+		review.textContent = frame.review;
+	};
+
+	visual?.addEventListener('transitionend', paint);
+	const root = document.querySelector('[data-stepper="git-branch"]');
+	root?.addEventListener('click', () => queueMicrotask(paint));
+	root?.addEventListener('keydown', () => queueMicrotask(paint));
+	paint();
+</script>

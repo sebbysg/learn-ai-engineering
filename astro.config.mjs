@@ -21,10 +21,17 @@ export default defineConfig({
 			description:
 				'A personal learning site: environment setup, software engineering, and the path toward building AI systems.',
 			customCss: ['./src/styles/custom.css'],
+			components: {
+				MarkdownContent: './src/components/MarkdownContent.astro',
+			},
 			sidebar: [
 				{
 					label: '0 · Start here',
-					items: [{ label: 'How this site works', slug: 'index' }],
+					items: [
+						{ label: 'How this site works', slug: 'index' },
+						{ label: 'Interactive practice and review', slug: 'interactive' },
+						{ label: 'Review missed questions', slug: 'review' },
+					],
 				},
 				{
 					label: '1 · Your developer environment',

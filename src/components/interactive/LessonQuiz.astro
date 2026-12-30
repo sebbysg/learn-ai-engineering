@@ -1,0 +1,13 @@
+---
+import Quiz from './Quiz.astro';
+import { quizForPage } from '../../data/quizzes';
+
+interface Props {
+	pageId: string;
+}
+
+const { pageId } = Astro.props;
+const quiz = quizForPage(pageId);
+---
+
+{quiz && <Quiz quiz={quiz} />}

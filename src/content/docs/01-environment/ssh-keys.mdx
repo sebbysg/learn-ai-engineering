@@ -5,6 +5,8 @@ sidebar:
   order: 5
 ---
 
+import TerminalDrill from '../../../components/interactive/TerminalDrill.astro';
+
 Git over SSH uses a key pair:
 
 - The **private** key stays on the machine that will connect. Never paste it into a chat, a ticket, or a repository.
@@ -90,3 +92,35 @@ If a helper command such as `coder gitssh` reports that you are not logged in, t
 - Do not put a private work email into examples you share. Use an address you are happy to show.
 
 When SSH works, you can clone with a URL such as `git@github.com:you/project.git` and push without typing a password each time.
+
+<TerminalDrill
+	id="drill-ssh"
+	title="Keys and access checks"
+	drills={[
+		{
+			id: 'ssh-1',
+			situation: 'Create an Ed25519 key and use you@example.com as the comment.',
+			mode: 'type',
+			accept: ['ssh-keygen -t ed25519 -C "you@example.com"', "ssh-keygen -t ed25519 -C 'you@example.com'", 'ssh-keygen -t ed25519 -C you@example.com'],
+			hint: 'ssh-keygen takes the type with -t.',
+			explain: 'Accept the default path. The private key stays on this machine.',
+		},
+		{
+			id: 'ssh-2',
+			situation: 'Print the public key so you can add it to the Git host.',
+			mode: 'pick',
+			accept: ['cat ~/.ssh/id_ed25519.pub'],
+			choices: ['cat ~/.ssh/id_ed25519.pub', 'cat ~/.ssh/id_ed25519', 'git status'],
+			hint: 'The public file ends in .pub.',
+			explain: 'Never print or paste the private key. git status does not test server access.',
+		},
+		{
+			id: 'ssh-3',
+			situation: 'Test SSH access to github.com.',
+			mode: 'type',
+			accept: ['ssh -T git@github.com'],
+			hint: 'The test uses ssh -T and the git user.',
+			explain: 'A success says you authenticated. Use the host that matches your remote URL.',
+		},
+	]}
+/>

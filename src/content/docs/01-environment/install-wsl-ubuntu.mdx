@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import TerminalDrill from '../../../components/interactive/TerminalDrill.astro';
+
 WSL (Windows Subsystem for Linux) lets a Windows laptop run a Linux system beside Windows. For this site, that Linux system should be **Ubuntu**.
 
 Installing "WSL" is not the same as having Ubuntu. Check both.
@@ -72,5 +74,37 @@ A generic "WSL" launcher sometimes starts in your Windows user folder. The Ubunt
 ## After Ubuntu works
 
 Stay in the Ubuntu window for the commands in the rest of this module. PowerShell is for Windows jobs, such as `wsl --list --verbose`. Linux commands typed into PowerShell fail in confusing ways.
+
+<TerminalDrill
+	id="drill-wsl"
+	title="Install checks"
+	drills={[
+		{
+			id: 'wsl-1',
+			situation: 'You are in PowerShell and want to see each WSL distro and its version.',
+			mode: 'type',
+			accept: ['wsl --list --verbose', 'wsl -l -v'],
+			hint: 'The list command has a verbose flag.',
+			explain: 'Run this in PowerShell. You want Ubuntu, version 2, marked as the default.',
+		},
+		{
+			id: 'wsl-2',
+			situation: 'Ubuntu is missing from that list. Which command installs it?',
+			mode: 'pick',
+			accept: ['wsl --install -d Ubuntu'],
+			choices: ['wsl --install -d Ubuntu', 'sudo apt install ubuntu', 'docker run ubuntu'],
+			hint: 'The distro name is passed with -d.',
+			explain: 'After it installs, set Ubuntu as the default and open the Ubuntu app.',
+		},
+		{
+			id: 'wsl-3',
+			situation: 'Ubuntu just opened. You want to confirm you are in your Linux home.',
+			mode: 'type',
+			accept: ['pwd'],
+			hint: 'Print the current folder.',
+			explain: 'pwd should print a path under /home, not /mnt/c/Users.',
+		},
+	]}
+/>
 
 Next: [Terminal basics and paths](/01-environment/terminal-and-paths/).

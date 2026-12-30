@@ -1,0 +1,16 @@
+---
+interface Props {
+	id: string;
+	title: string;
+	help: string;
+}
+
+const { id, title, help } = Astro.props;
+---
+
+<section class="ix" data-explorable={id} aria-labelledby={`${id}-title`}>
+	<p class="ix-kicker">Explorable</p>
+	<h2 id={`${id}-title`}>{title}</h2>
+	<p class="ix-help">{help}</p>
+	<slot />
+</section>

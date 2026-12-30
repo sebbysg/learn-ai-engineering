@@ -14,10 +14,11 @@ The goal is practical: set up a machine you can work on, write and change code w
 - Use the sidebar. Modules are numbered in the order they are meant to be read.
 - Each module from 1 onward starts with an overview, then a few lesson pages.
 - Self-checks and practice questions hide the answer until you open it. Write your own answer first, even a rough one.
+- Lesson quizzes, widgets, drills, and review are explained on [Interactive practice and review](/interactive/). Missed quiz questions come back on [Review missed questions](/review/).
 - Search is in the top bar. It covers every published page.
 - The [reference hub](/reference/) holds the glossary, formulas, further reading, and extra practice sets.
 
-You do not need an account. Nothing here tracks you.
+You do not need an account. Nothing here tracks you. Practice stays in this browser.
 
 ## Suggested learning path
 
