@@ -1,10 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import mermaid from 'astro-mermaid';
 
 // https://astro.build/config
 export default defineConfig({
 	integrations: [
+		mermaid({ autoTheme: true }),
 		starlight({
 			title: 'Learn to be an AI engineer',
 			description:
@@ -29,27 +31,22 @@ export default defineConfig({
 				},
 				{
 					label: '4 · Data wrangling and classical ML',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '04-data-ml' } }],
 				},
 				{
 					label: '5 · Neural networks, vision and time series',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '05-neural-nets' } }],
 				},
 				{
 					label: '6 · NLP and how transformers work',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '06-nlp-transformers' } }],
 				},
 				{
 					label: '7 · Calling LLMs',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '07-calling-llms' } }],
 				},
 				{
 					label: '8 · Retrieval-augmented generation',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '08-rag' } }],
 				},
 				{

@@ -24,7 +24,12 @@ You do not need an account. Nothing here tracks you.
 2. **Your developer environment** — Windows, WSL, Ubuntu, a remote workspace, and moving files between them.
 3. **Python, environments and Git** — the daily tools.
 4. **Software engineering for AI** — design, testing, debugging, and working with coding agents.
-5. Later modules cover data, neural networks, language models, retrieval, evaluation, agents, safety, deployment, and scoping a project.
+5. **Data wrangling and classical ML** — tables, cleaning, and models you can trust.
+6. **Neural networks, vision and time series** — training loops, images, and forecasting.
+7. **NLP and transformers** — tokens, embeddings, and attention.
+8. **Calling LLMs** — prompts, cost, and reliable output.
+9. **Retrieval-augmented generation** — answering from your own documents.
+10. Later modules cover evaluation, agents, safety, deployment, and scoping a project.
 
 If you already have a working Ubuntu terminal and can move a file into it, start at module 2. If any of that feels shaky, start at module 1. Most later confusion begins with paths and machines.
 
@@ -41,12 +46,11 @@ Answer these honestly. A "no" is useful: it tells you where to begin.
 
 If the first three are shaky, go to [Your developer environment](/01-environment/). If those are fine and the Git or testing questions are shaky, go to [Python, environments and Git](/02-python-git/) and [Software engineering for AI](/03-software-engineering/).
 
-## What is ready in this first milestone
+## What is ready
 
-- Module 1 is written: install, terminal, paths, file movement, VS Code Remote, and SSH keys.
-- Module 2 has Git and Python behaviour pages.
-- Module 3 has the software engineering lessons.
-- Other modules are stubs until their lessons are written.
+- Modules 1 to 3 cover the environment, Git, Python habits, and software engineering.
+- Modules 4 to 8 cover data, neural networks, transformers, model calls, and retrieval.
+- Modules 9 to 13 are stubs until their lessons are written.
 - The [reference and practice hub](/reference/) lists what will live there.
 
 Recorded walkthroughs are planned. They are not on the site yet.
