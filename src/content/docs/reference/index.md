@@ -1,24 +1,26 @@
 ---
 title: Reference and practice hub
-description: Glossary, formulas, flashcards, quizzes, and other practice material.
+description: Glossary, formulas, further reading, flashcards, and practice question sets.
 sidebar:
   order: 0
 ---
 
-This hub will hold the reference material that sits beside the modules: a glossary, a formula sheet, flashcards, quizzes, mock exams, a video library, and downloads.
+This hub holds the reference material that sits beside the modules.
 
-## Available now
+## Reference
 
-- [Concept flashcards](/practice/concept-flashcards.html) — 260 short concept cards on software engineering, neural networks, evaluation, time series, and basic MLOps. Progress lasts only while the page is open.
+- [Glossary](/reference/glossary/) — plain meanings for terms used across the site
+- [Formulas](/reference/formulas/) — the main formulas, with a worked number for each
+- [Further reading](/reference/further-reading/) — public articles and documentation
 
-## Coming later
+## Practice
 
-- Glossary of terms used across the modules
-- Formula reference with worked numbers
-- End-of-module self-checks. Modules 4 to 8 already end with a short self-check page.
-- A simple in-browser flashcard view per module
-- Mock exams built from rewritten questions
-- Recorded walkthroughs
-- Public or synthetic datasets for labs
+- [Concept flashcards](/practice/concept-flashcards.html) — short concept cards. Progress lasts only while the page is open.
+- [Practice: environment and software engineering](/reference/practice-foundations/)
+- [Practice: data, networks and time series](/reference/practice-models/)
+- [Practice: language models and retrieval](/reference/practice-llm/)
+- [Practice: evaluation, agents, safety and delivery](/reference/practice-systems/)
 
-Practice files are added only after a content review. Official assessment questions, course exercises, and private project material stay off this site.
+Each module from 4 onward also ends with its own self-check. Write an answer before you open the reveal.
+
+Recorded walkthroughs are not on the site yet.

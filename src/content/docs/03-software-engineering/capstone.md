@@ -36,4 +36,4 @@ Then ask a coding agent for slice 4, a monthly report, using the five-part reque
 ## Where to go next
 
 - [Git as a history of snapshots](/02-python-git/git-history/) if the Git checklist items are still shaky.
-- Later modules on deployment and agents reuse these ideas with models, data, and tools. Those pages are still stubs: [MLOps, model hosting and deployment](/12-mlops/) and [Agents and tool use](/10-agents/).
+- Later modules reuse these ideas with models, data, and tools: [Agents and tool use](/10-agents/) and [MLOps, model hosting and deployment](/12-mlops/).

@@ -1,10 +1,16 @@
 ---
 title: Scoping, system design and portfolio
-description: Coming soon.
+description: Turn a vague request into a testable scope, choose the simplest approach that fits, and describe portfolio projects.
 sidebar:
   order: 0
 ---
 
-This module will cover discovery, testable requirements, choosing an approach, architecture diagrams, system design building blocks, and portfolio projects.
+Coding agents can write much of the code. The scarce skill is judgement: knowing what to build and why, and telling whether what was built is any good. Scoping turns a vague request into an agreed outcome with evidence. Design chooses the least complex system that meets it.
 
-This page is a stub. The lessons are not written yet. Start with [Your developer environment](/01-environment/) or [Software engineering for AI](/03-software-engineering/) if you want a finished module.
+## Pages
+
+1. [Scoping and discovery](/13-scoping/scoping-and-discovery/)
+2. [Testable requirements and the approach ladder](/13-scoping/requirements-and-approach/)
+3. [System design building blocks](/13-scoping/system-design-blocks/)
+4. [Portfolio project ideas](/13-scoping/portfolio-projects/)
+5. [Self-check](/13-scoping/self-check/)

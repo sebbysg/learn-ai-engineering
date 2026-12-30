@@ -2,9 +2,18 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import mermaid from 'astro-mermaid';
+import { unified } from '@astrojs/markdown-remark';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 // https://astro.build/config
 export default defineConfig({
+	markdown: {
+		processor: unified({
+			remarkPlugins: [remarkMath],
+			rehypePlugins: [rehypeKatex],
+		}),
+	},
 	integrations: [
 		mermaid({ autoTheme: true }),
 		starlight({
@@ -51,27 +60,22 @@ export default defineConfig({
 				},
 				{
 					label: '9 · Evaluating AI systems',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '09-evaluation' } }],
 				},
 				{
 					label: '10 · Agents and tool use',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '10-agents' } }],
 				},
 				{
 					label: '11 · Safety, observability and cost',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '11-safety-observability' } }],
 				},
 				{
 					label: '12 · MLOps, model hosting and deployment',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '12-mlops' } }],
 				},
 				{
 					label: '13 · Scoping, system design and portfolio',
-					collapsed: true,
 					items: [{ autogenerate: { directory: '13-scoping' } }],
 				},
 				{
