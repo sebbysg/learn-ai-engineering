@@ -1,0 +1,19 @@
+name: Content error
+description: Report a factual mistake, typo, or wrong example on a page.
+title: "Content error: "
+labels: ["content"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      description: The page where you found the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Quote the sentence or example, and say what you expected.
+    validations:
+      required: true

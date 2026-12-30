@@ -1,0 +1,25 @@
+name: Broken widget or link
+description: Report a widget, diagram, or link that does not work.
+title: "Broken widget or link: "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Name the widget or link, and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: For example, Firefox on a phone.
+    validations:
+      required: false

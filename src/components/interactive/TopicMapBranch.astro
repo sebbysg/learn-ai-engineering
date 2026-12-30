@@ -1,0 +1,31 @@
+---
+import type { MapNode } from './topic-map';
+
+interface Props {
+	node: MapNode;
+	open?: boolean;
+}
+
+const { node, open = false } = Astro.props;
+---
+
+<li>
+	{
+		node.children ? (
+			<details open={open}>
+				<summary>{node.label}</summary>
+				{node.note && <p>{node.note}</p>}
+				<ul>
+					{node.children.map((child) => (
+						<Astro.self node={child} />
+					))}
+				</ul>
+			</details>
+		) : (
+			<>
+				{node.href ? <a href={node.href}>{node.label}</a> : <span>{node.label}</span>}
+				{node.note && <span class="topic-note"> — {node.note}</span>}
+			</>
+		)
+	}
+</li>

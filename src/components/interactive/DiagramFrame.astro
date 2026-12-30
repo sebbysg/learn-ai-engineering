@@ -1,0 +1,49 @@
+---
+interface Props {
+	src: string;
+	title: string;
+}
+
+const { src, title } = Astro.props;
+---
+
+<figure class="diagram-frame">
+	<div class="diagram-scroll">
+		<iframe src={src} title={title} loading="lazy"></iframe>
+	</div>
+	<figcaption>
+		Scroll sideways to see the rest of the diagram, or <a href={src}>open it on its own page</a>.
+	</figcaption>
+</figure>
+
+<style>
+	.diagram-frame {
+		margin: 1.2rem 0;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 0.5rem;
+		overflow: hidden;
+		background: var(--sl-color-bg-nav);
+	}
+	.diagram-scroll {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	iframe {
+		display: block;
+		width: 72rem;
+		max-width: none;
+		height: 46rem;
+		border: 0;
+		background: var(--sl-color-bg);
+	}
+	figcaption {
+		padding: 0.45rem 0.7rem;
+		font-size: 0.9rem;
+		color: var(--sl-color-gray-2);
+	}
+	@media (max-width: 40rem) {
+		iframe {
+			height: 36rem;
+		}
+	}
+</style>

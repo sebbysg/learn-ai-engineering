@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import EvalExplorer from '../../../components/interactive/EvalExplorer.astro';
+
 An evaluation runs fixed inputs through your system and scores the outputs. It has three parts: the inputs, the checks, and the score.
 
 ## Two sets, two jobs
@@ -17,6 +19,8 @@ An evaluation runs fixed inputs through your system and scores the outputs. It h
 Build the golden set by sampling, not by picking the easy cases. Then check coverage. Cross the dimensions you care about, such as question type, difficulty, language, and whether the question can be answered, and fill the empty cells. When some kinds matter more than their frequency, stratify so each kind has enough cases to measure. Split development and holdout the same way.
 
 Quote counts with every rate. On 42 cases, each answer is worth about 2.4 points. "84% against 80%" may be two answers.
+
+<EvalExplorer />
 
 Expected answers come from the source document or a person who owns the policy, not from the system's own output. A figure copied from the system makes the check circular.
 

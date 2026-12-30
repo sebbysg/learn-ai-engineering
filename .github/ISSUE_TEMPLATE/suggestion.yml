@@ -1,0 +1,18 @@
+name: Suggestion
+description: Suggest a topic, example, or practice exercise.
+title: "Suggestion: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      description: Leave blank if the suggestion is about the site as a whole.
+    validations:
+      required: false
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should change?
+    validations:
+      required: true

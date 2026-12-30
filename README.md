@@ -42,3 +42,9 @@ The script turns `[[Note]]` and `[[Note|label]]` into normal links, turns callou
 `.github/workflows/deploy-pages.yml` can publish to GitHub Pages, but it runs only when started by hand (`workflow_dispatch`). Do not enable GitHub Pages, and do not add a push trigger, until the content review is approved.
 
 This repository stays private until that review is done.
+
+## Report an issue
+
+Every page has a **Report an issue with this page** link. It opens a new GitHub issue with the page title and URL filled in. The link only works once this repository is public, because a private repository does not accept issues from visitors.
+
+Issue forms live in `.github/ISSUE_TEMPLATE/`: content error, unclear explanation, broken widget or link, and suggestion.

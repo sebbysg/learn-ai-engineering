@@ -1,0 +1,21 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="tokeniser"
+	title="Approximate tokeniser"
+	help="Type a sentence. This splitter is approximate: it breaks on spaces and punctuation, then cuts long pieces. A real model uses its own learned vocabulary, so the count here is only a first estimate."
+>
+	<label>
+		Sentence
+		<input data-token-input type="text" value="Staff on probation may not claim dental benefits." />
+	</label>
+	<p data-token-count aria-live="polite"></p>
+	<p data-token-list></p>
+</Explorable>
+
+<script>
+	import { mountTokeniser } from './tokeniser-client';
+	mountTokeniser();
+</script>

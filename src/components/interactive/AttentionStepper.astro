@@ -1,0 +1,33 @@
+---
+import Stepper from './Stepper.astro';
+
+const steps = [
+	{
+		title: 'Read the tokens',
+		body: 'The sentence is “I sat on the river bank”. Each token starts with its own vector.',
+	},
+	{
+		title: 'Build query, key and value',
+		body: 'The token bank produces a query: what sense do I need? river produces a key: I am a water word.',
+	},
+	{
+		title: 'Score the neighbours',
+		body: 'The query from bank matches the key from river more strongly than the key from sat. Softmax turns those scores into weights.',
+	},
+	{
+		title: 'Mix the values',
+		body: 'bank’s output moves toward the river sense. In “The bank raised its rates”, the same starting vector would move toward rates instead.',
+	},
+	{
+		title: 'Keep the causal mask in mind',
+		body: 'A decoder would block later tokens. This encoder-style step lets bank look at river, which sits earlier in the sentence.',
+	},
+];
+---
+
+<Stepper
+	id="attention"
+	title="Attention, token by token"
+	help="Step through one query. The weights are illustrative, not a measured model run."
+	steps={steps}
+/>

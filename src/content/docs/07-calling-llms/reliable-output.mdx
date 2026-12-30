@@ -5,6 +5,9 @@ sidebar:
   order: 3
 ---
 
+import SchemaCheck from '../../../components/interactive/SchemaCheck.astro';
+import Scenario from '../../../components/interactive/Scenario.astro';
+
 Code cannot reliably parse free prose. Ask for structure, then still check the result.
 
 | Approach | What it guarantees |
@@ -14,6 +17,19 @@ Code cannot reliably parse free prose. Ask for structure, then still check the r
 | Enforced schema | Fields and types match the schema on a completed reply |
 
 A schema does not check rules between fields, such as an end date after a start date, or business rules, such as a spending limit. Those checks belong in your code.
+
+<SchemaCheck />
+
+<Scenario
+	id="retry-choice"
+	title="Retry or fix the request?"
+	prompt="A model call returns HTTP 400. The JSON body is missing a required field. What do you do?"
+	options={[
+		{ id: 'retry', label: 'Retry the same request four times with backoff', tone: 'poor', feedback: '400 means the request itself is malformed. The same call will fail the same way. Backoff is for transient errors such as 429 or 503.' },
+		{ id: 'fix', label: 'Fix the request, then send it again', tone: 'good', feedback: 'A permanent error needs a changed request. Retrying unchanged wastes calls and hides the bug.' },
+		{ id: 'ignore', label: 'Treat the error as an empty answer and continue', tone: 'mixed', feedback: 'Continuing avoids a crash, but the missing field is still missing. The caller needs a clear failure, not a silent empty result.' },
+	]}
+/>
 
 Make a field optional when the input may not contain it. Otherwise the model invents a value to satisfy the schema. Restrict closed sets with a fixed list of allowed values, and include an `unclear` option when guessing would be worse than asking.
 

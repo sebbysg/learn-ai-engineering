@@ -1,0 +1,24 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="eval"
+	title="Golden-set pass rate and judge agreement"
+	help="Type counts from a toy evaluation. The pass rate uses the golden labels. Judge agreement is shown separately for answers people failed, because a lenient judge can look accurate and still let bad answers through."
+>
+	<div class="ix-row">
+		<label>Golden passes <input data-eval-pass type="number" min="0" value="40" /></label>
+		<label>Golden fails <input data-eval-fail type="number" min="0" value="10" /></label>
+	</div>
+	<div class="ix-row">
+		<label>Judge agreed on passes <input data-eval-jp type="number" min="0" value="40" /></label>
+		<label>Judge agreed on fails <input data-eval-jf type="number" min="0" value="4" /></label>
+	</div>
+	<p data-eval-readout aria-live="polite"></p>
+</Explorable>
+
+<script>
+	import { mountEval } from './eval-client';
+	mountEval();
+</script>
