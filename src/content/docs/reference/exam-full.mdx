@@ -1,0 +1,13 @@
+---
+title: Full mock exam
+description: A timed practice exam covering every module.
+sidebar:
+  order: 8
+---
+
+import ExamRunner from '../../../components/interactive/ExamRunner.astro';
+import { exams } from '../../../data/exams';
+
+Thirty-six original questions across the whole path, from the terminal to scoping a project. Choose a timer, then start. Feedback appears after you submit.
+
+<ExamRunner exam={exams.full} />

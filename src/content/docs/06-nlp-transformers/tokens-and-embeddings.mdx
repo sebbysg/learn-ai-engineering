@@ -7,6 +7,7 @@ sidebar:
 
 import Tokeniser from '../../../components/interactive/Tokeniser.astro';
 import EmbeddingExplorer from '../../../components/interactive/EmbeddingExplorer.astro';
+import CodeCell from '../../../components/interactive/CodeCell.astro';
 
 ## Why subword tokens
 
@@ -55,5 +56,42 @@ Vectors from two models cannot be compared just because they have the same lengt
 :::
 
 A fixed similarity cut-off such as 0.8 does not transfer between models. Rank by score, or calibrate a threshold on labelled pairs for that model.
+
+## Try cosine on toy vectors
+
+These vectors are invented. They are only long enough to show the angle.
+
+<CodeCell
+	id="cosine-demo"
+	title="Compare three toy embeddings"
+	code={`import math
+
+def cosine(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(y * y for y in b))
+    return dot / (na * nb)
+
+tea = [0.9, 0.1, 0.0]
+coffee = [0.8, 0.2, 0.1]
+invoice = [0.0, 0.1, 0.9]
+print(round(cosine(tea, coffee), 3))
+print(round(cosine(tea, invoice), 3))`}
+/>
+
+<CodeCell
+	id="cosine-exercise"
+	title="Exercise: write cosine"
+	code={`import math
+
+def cosine(a, b):
+    # Return the cosine of the angle between a and b.
+    return 0.0
+`}
+	check={`assert abs(cosine([1, 0], [1, 0]) - 1) < 1e-9
+assert abs(cosine([1, 0], [0, 1]) - 0) < 1e-9
+assert abs(cosine([1, 0], [-1, 0]) - (-1)) < 1e-9
+print("CHECK PASSED")`}
+/>
 
 Next: [Attention and transformer blocks](/06-nlp-transformers/attention-and-transformers/).

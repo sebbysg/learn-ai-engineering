@@ -57,4 +57,10 @@ If the workspace browser or VS Code cannot see the new kernel, restart the noteb
 3. Install the package into that environment: `uv add package-name`, or with venv, `python -m pip install package-name` after activating it.
 4. Restart the kernel and run the cells from the top. A notebook can keep an old import in memory after you install something.
 
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+I installed a package in the terminal and the notebook still said it was missing. The notebook was using a different Python. The kernel picker, not the install command, decides which environment the cells see.
+:::
+
 Next: [Git as a history of snapshots](/02-python-git/git-history/).

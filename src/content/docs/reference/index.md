@@ -20,6 +20,9 @@ This hub holds the reference material that sits beside the modules.
 - [Practice: data, networks and time series](/reference/practice-models/)
 - [Practice: language models and retrieval](/reference/practice-llm/)
 - [Practice: evaluation, agents, safety and delivery](/reference/practice-systems/)
+- [Foundations mock exam](/reference/exam-foundations/) — timed, modules 1 to 5
+- [LLM engineering mock exam](/reference/exam-llm/) — timed, modules 6 to 11
+- [Full mock exam](/reference/exam-full/) — timed, every module
 
 Every module from 1 to 13 ends with its own self-check. Write an answer before you open the reveal.
 

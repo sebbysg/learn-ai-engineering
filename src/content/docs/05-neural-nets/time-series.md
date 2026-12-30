@@ -73,4 +73,10 @@ Tree models can learn from this table of lags. They tend to flatten peaks and to
 
 Name the missing fact that would change the choice: how much labelled data exists, whether data may leave the organisation, and what a wrong answer costs.
 
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+A random split is a habit from ordinary tables. On dated rows it lets training data sit after the test day, so the score looks better than a real forecast. I now split by time before I compare models.
+:::
+
 Next: [Self-check](/05-neural-nets/self-check/).

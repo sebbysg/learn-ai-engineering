@@ -211,6 +211,108 @@
 	color: var(--ix-text);
 }
 
+.code-cell textarea {
+	width: 100%;
+	min-height: 10rem;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.92rem;
+	line-height: 1.45;
+	padding: 0.6rem;
+	border: 1px solid var(--ix-line);
+	border-radius: 0.35rem;
+	background: var(--sl-color-black);
+	color: var(--ix-text);
+	resize: vertical;
+}
+
+.code-output pre,
+.code-table {
+	overflow-x: auto;
+	padding: 0.6rem 0.7rem;
+	border-radius: 0.35rem;
+	background: var(--sl-color-black);
+	color: var(--ix-text);
+	white-space: pre;
+}
+
+.code-error {
+	color: var(--ix-bad);
+}
+
+.ix-status[data-tone='ok'] {
+	color: var(--ix-ok);
+}
+
+.ix-status[data-tone='bad'] {
+	color: var(--ix-bad);
+}
+
+.progress-meter {
+	height: 0.55rem;
+	border-radius: 999px;
+	background: var(--sl-color-gray-5);
+	overflow: hidden;
+	min-width: 6rem;
+	flex: 1;
+}
+
+.progress-meter span,
+.progress-meter [data-module-bar] {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: var(--sl-color-accent);
+}
+
+.progress-row {
+	display: flex;
+	gap: 0.6rem;
+	align-items: center;
+	margin: 0.35rem 0;
+}
+
+.progress-row a {
+	min-width: 9rem;
+}
+
+.nav-progress {
+	font-size: 0.75rem;
+	color: var(--sl-color-gray-2);
+}
+
+.draft-badge {
+	display: inline-block;
+	margin-right: 0.35rem;
+	padding: 0.05rem 0.4rem;
+	border: 1px solid var(--sl-color-accent);
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: lowercase;
+}
+
+.exam-card,
+.exam-review {
+	margin: 0.8rem 0;
+	padding: 0.7rem;
+	border: 1px solid var(--ix-line);
+	border-radius: 0.4rem;
+}
+
+.exam select {
+	margin-left: 0.4rem;
+	min-height: 2rem;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
 @media (max-width: 40rem) {
 	.ix {
 		padding: 0.8rem;

@@ -98,4 +98,10 @@ One trap: a tmux session keeps the environment it started with. After a workspac
 	]}
 />
 
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+Restarting a remote workspace felt like a clean reboot. A tmux server can survive that restart and keep the environment it started with, so later shells inherit stale settings. I now check whether I am inside tmux before I trust a fresh login.
+:::
+
 Next: [SSH keys](/01-environment/ssh-keys/).

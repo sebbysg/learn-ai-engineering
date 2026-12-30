@@ -54,4 +54,10 @@ def add(task, todo=None):
 
 </details>
 
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+A default list looked like a fresh empty list on every call. It is created once, when the function is defined, so later calls can keep adding to the same list. I now use `None` and create the list inside the function.
+:::
+
 Next: [Environments with uv](/02-python-git/uv-environments/).

@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import CodeCell from '../../../components/interactive/CodeCell.astro';
+
 Later modules assume you can read a short Python script and change it. This page is the minimum that makes those scripts readable. It is not a full language course.
 
 ## Values and names
@@ -79,5 +81,31 @@ Read the last line first. It names the error and the reason. Then move up to the
 | `ModuleNotFoundError` | The package is not installed in the environment this Python is using |
 
 `ModuleNotFoundError` after you installed a package usually means the notebook or terminal is using a different Python. That is the subject of [Jupyter notebooks and kernels](/02-python-git/jupyter-kernels/).
+
+## Try it
+
+<CodeCell
+	id="py-values"
+	title="Run a short script"
+	code={`prices = [4.5, 3.0, 6.25]
+print(sum(prices))
+print(len(prices))
+missing = None
+print(missing is None)`}
+/>
+
+<CodeCell
+	id="py-first"
+	title="Exercise: return the first item, or a default"
+	code={`def first_or_default(items, default):
+    # Return default when items is empty.
+    # Otherwise return the first item.
+    return None
+`}
+	check={`assert first_or_default([], "none") == "none"
+assert first_or_default(["a", "b"], "none") == "a"
+assert first_or_default([0], "none") == 0
+print("CHECK PASSED")`}
+/>
 
 Next: [Python behaviours to know cold](/02-python-git/python-behaviours/).

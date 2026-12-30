@@ -8,6 +8,7 @@ sidebar:
 import GradientExplorer from '../../../components/interactive/GradientExplorer.astro';
 import OverfitExplorer from '../../../components/interactive/OverfitExplorer.astro';
 import Stepper from '../../../components/interactive/Stepper.astro';
+import CodeCell from '../../../components/interactive/CodeCell.astro';
 
 Training repeats four ideas:
 
@@ -83,5 +84,51 @@ A stack of linear layers with nothing between them collapses into one linear fun
 - **Softmax** turns a vector of scores into probabilities that sum to 1.
 
 PyTorch's `CrossEntropyLoss` applies softmax internally. The model should output raw scores, called logits. Applying softmax twice squashes the gradients.
+
+## Try a tiny loop
+
+<CodeCell
+	id="train-loop-numpy"
+	title="A few numpy steps on one weight"
+	packages="numpy"
+	code={`import numpy as np
+
+x = np.array([2.0])
+y = np.array([10.0])
+w = np.array([3.0])
+lr = 0.05
+
+for step in range(5):
+    pred = w * x
+    loss = (pred - y) ** 2
+    grad = 2 * (pred - y) * x
+    w = w - lr * grad
+    print(step, float(loss[0]), float(w[0]))`}
+/>
+
+<CodeCell
+	id="train-one-step"
+	title="Exercise: one gradient step"
+	code={`w = 3.0
+x = 2.0
+y = 10.0
+lr = 0.05
+
+# Compute the prediction, the gradient of squared error, and the updated weight.
+pred = w * x
+grad = 0.0
+w = w
+`}
+	check={`assert abs(pred - 6.0) < 1e-9
+assert abs(grad - (-16.0)) < 1e-9
+assert abs(w - 3.8) < 1e-9
+print("CHECK PASSED")`}
+/>
+
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+A falling training loss felt like proof the model was useful. The validation curve is the one that says whether the next example will be better. I now look at both before I change the learning rate again.
+:::
 
 Next: [Images and convolutional networks](/05-neural-nets/vision/).

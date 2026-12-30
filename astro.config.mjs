@@ -33,6 +33,7 @@ export default defineConfig({
 						{ label: 'Interactive practice and review', slug: 'interactive' },
 						{ label: 'Review missed questions', slug: 'review' },
 						{ label: 'Topic maps', slug: 'topic-maps' },
+						{ label: 'About', slug: 'about' },
 					],
 				},
 				{

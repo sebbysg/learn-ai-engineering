@@ -1,0 +1,37 @@
+---
+interface Props {
+	pageId: string;
+	title: string;
+	href: string;
+}
+
+const { pageId, title, href } = Astro.props;
+const moduleId = pageId.match(/^(\d{2}-[^/]+)/)?.[1] ?? '';
+const isOverview = pageId === moduleId;
+---
+
+{
+	moduleId && (
+		<section class="ix lesson-progress" data-lesson-progress data-page-id={pageId} data-title={title} data-href={href}>
+			<label>
+				<input type="checkbox" />
+				Mark this lesson done
+			</label>
+			{isOverview && (
+				<div data-module-progress data-module={moduleId}>
+					<p data-module-label>0 lessons marked done</p>
+					<div class="progress-meter" aria-hidden="true">
+						<span data-module-bar></span>
+					</div>
+				</div>
+			)}
+		</section>
+	)
+}
+
+<script>
+	import { mountLessonProgress, mountModuleProgress, paintSidebar } from './progress-client';
+	mountLessonProgress();
+	mountModuleProgress();
+	paintSidebar();
+</script>

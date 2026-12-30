@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import ChunkSplitter from '../../../components/interactive/ChunkSplitter.astro';
+import CodeCell from '../../../components/interactive/CodeCell.astro';
 
 Whatever you put in the index can come back as an answer, with a citation that makes it look authoritative. Clean before you embed.
 
@@ -41,5 +42,22 @@ Choose the size by measuring retrieval on labelled questions, not by guessing. L
 Overlap makes Recall@1 harder to read. If the evidence sits in two overlapping chunks, a question can never score above 0.5 at k = 1, however good the ranking.
 
 If a rule still splits after careful chunking, retrieve a small child chunk for search and pass its larger parent section to the model.
+
+## Try a chunker
+
+<CodeCell
+	id="chunk-exercise"
+	title="Exercise: split text with overlap"
+	code={`def chunk(text, size, overlap):
+    # Return a list of slices.
+    # Each slice is at most size characters.
+    # The next slice starts size - overlap characters later.
+    # Stop once a slice reaches the end of the text.
+    return []
+`}
+	check={`assert chunk("abcdefghij", 4, 1) == ["abcd", "defg", "ghij"]
+assert chunk("abcd", 4, 1) == ["abcd"]
+print("CHECK PASSED")`}
+/>
 
 Next: [Vector search and retrieval metrics](/08-rag/retrieval-and-metrics/).

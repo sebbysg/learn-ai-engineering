@@ -83,4 +83,10 @@ docker run --gpus all -p 8000:8000 \
 
 Check the GPU with `nvidia-smi` before you start, and check the server's health endpoint after. Put nothing sensitive on a public port without authentication and a network control in front.
 
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+If the model file fit in GPU memory, I assumed the server would fit too. Serving also keeps a key-value cache for the tokens in flight. The weights can fit and the cache can still run the machine out of memory.
+:::
+
 Next: [Self-check](/12-mlops/self-check/).

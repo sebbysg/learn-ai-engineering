@@ -1,4 +1,5 @@
 import { normalizeAnswer, rememberMiss } from './review-store';
+import { noteQuizResult } from './progress-client';
 import type { LessonQuiz, QuizQuestion } from './types';
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -44,6 +45,7 @@ function mountOne(root: HTMLElement): void {
 	const render = () => {
 		body.replaceChildren();
 		if (index >= quiz.questions.length) {
+			noteQuizResult(quiz.pageId, score, quiz.questions.length, quiz.title, quiz.href);
 			const done = el('p', {}, `Score: ${score} / ${quiz.questions.length}.`);
 			body.append(done);
 			if (misses > 0) {

@@ -64,4 +64,10 @@ A typical split:
 
 For dated rows, split by time. A random split lets the model see next week's pattern while "predicting" this week.
 
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+Filling missing values before the split felt like harmless cleaning. The fill value had already seen the test rows. I now fit every cleaning step on the training rows only.
+:::
+
 Next: [Regression, classification and the main algorithms](/04-data-ml/models/).
