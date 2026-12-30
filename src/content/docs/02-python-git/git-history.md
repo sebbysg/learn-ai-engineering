@@ -2,7 +2,7 @@
 title: Git as a history of snapshots
 description: Working tree, staging, commits, remotes, conflicts, and safe undos.
 sidebar:
-  order: 1
+  order: 5
 ---
 
 Git is easier once you stop treating it as "save" and start treating it as a **graph of snapshots**. Each commit is a full snapshot plus a link to its parent or parents. A branch is not a copy of the files. It is a movable label that points at one commit. `HEAD` is the label for whatever you have checked out.
@@ -61,4 +61,4 @@ If every feature has to edit the same dispatcher or list, that file holds a resp
 
 </details>
 
-The design side of this idea continues in [Design for change](/03-software-engineering/design-for-change/).
+Next: [Branch and merge-request workflow](/02-python-git/git-workflow/). The design side of recurring conflicts continues in [Design for change](/03-software-engineering/design-for-change/).

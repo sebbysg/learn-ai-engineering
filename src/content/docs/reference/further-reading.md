@@ -18,21 +18,21 @@ These are public pages. They are optional. The lessons on this site are enough t
 
 - [pandas getting started](https://pandas.pydata.org/docs/getting_started/index.html)
 - [scikit-learn user guide](https://scikit-learn.org/stable/user_guide.html)
-- [PyTorch tutorials](https://pytorch.org/tutorials/)
-- [3Blue1Brown: neural networks](https://www.3blue1brown.com/topics/neural-networks)
+- [PyTorch tutorials](https://docs.pytorch.org/tutorials/)
+- [3Blue1Brown: neural networks](https://www.3blue1brown.com/?topic=neural-networks)
 
 ## Language models and agents
 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 - [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
 - [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents)
-- [Anthropic: Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Anthropic: Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
 - [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
 
 ## Serving and design
 
-- [vLLM documentation](https://docs.vllm.ai/)
+- [vLLM documentation](https://docs.vllm.ai/en/latest/)
 - [Docker documentation](https://docs.docker.com/)
 - [The C4 model](https://c4model.com/)
 - [FastAPI documentation](https://fastapi.tiangolo.com/)
