@@ -1,0 +1,15 @@
+---
+import Stepper from './Stepper.astro';
+---
+
+<Stepper
+	id="prefill"
+	title="Prefill, then decode"
+	help="Prefill reads the whole prompt and fills the cache. Decode writes one token at a time."
+	steps={[
+		{ title: 'Prefill', body: 'The server reads every prompt token and fills the key-value cache. This phase is usually limited by compute. It shows up as time to first token.' },
+		{ title: 'First token', body: 'The first output token can be returned. A long wait before this point is often queueing or prefill.' },
+		{ title: 'Decode', body: 'Each later step reads the weights and writes one token. This phase is usually limited by memory bandwidth. It shows up as time between tokens.' },
+		{ title: 'Batching', body: 'One read of the weights can produce a token for every request in the batch, which is why batching helps decode.' },
+	]}
+/>

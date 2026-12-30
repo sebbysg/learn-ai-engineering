@@ -15,6 +15,7 @@ The goal is practical: set up a machine you can work on, write and change code w
 - Each module from 1 onward starts with an overview, then a few lesson pages.
 - Self-checks and practice questions hide the answer until you open it. Write your own answer first, even a rough one.
 - Lesson quizzes, widgets, drills, and review are explained on [Interactive practice and review](/interactive/). Missed quiz questions come back on [Review missed questions](/review/).
+- Each module has a topic map. Start from [Topic maps](/topic-maps/).
 - Search is in the top bar. It covers every published page.
 - The [reference hub](/reference/) holds the glossary, formulas, further reading, and extra practice sets.
 

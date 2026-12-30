@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Model serving: gateway, vLLM, GPU",
+    "locale": "en",
+    "output": "serving.html",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    { "id": "edge", "label": "Edge" },
+    { "id": "serve", "label": "Serving" },
+    { "id": "EX", "label": "Stops", "variant": "exception" }
+  ],
+  "mainPath": ["client", "gateway", "vllm", "gpu", "stream"],
+  "nodes": [
+    { "id": "client", "lane": "edge", "col": 0, "type": "frontend", "label": "Client", "sublabel": "Authenticated" },
+    { "id": "gateway", "lane": "edge", "col": 1, "type": "backend", "label": "Gateway", "sublabel": "Auth and budget" },
+    { "id": "vllm", "lane": "serve", "col": 2, "type": "backend", "label": "vLLM", "sublabel": "Batch and cache" },
+    { "id": "gpu", "lane": "serve", "col": 3, "type": "backend", "label": "GPU", "sublabel": "Weights and KV cache" },
+    { "id": "stream", "lane": "edge", "col": 4, "type": "frontend", "label": "Stream tokens", "sublabel": "Back to client" },
+    { "id": "nofit", "lane": "EX", "col": 3, "type": "security", "label": "Does not fit", "sublabel": "Lower cap or quantise" },
+    { "id": "unauth", "lane": "EX", "col": 1, "type": "security", "label": "Rejected", "sublabel": "No public open port" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "client", "to": "gateway", "label": "Request", "variant": "emphasis" },
+    { "id": "e2", "from": "gateway", "to": "vllm", "label": "Forward", "variant": "emphasis" },
+    { "id": "e3", "from": "vllm", "to": "gpu", "label": "Prefill and decode", "variant": "emphasis" },
+    { "id": "e4", "from": "gpu", "to": "stream", "label": "Tokens", "variant": "emphasis" },
+    { "id": "e5", "from": "gpu", "to": "nofit", "label": "Memory full", "role": "error", "variant": "security" },
+    { "id": "e6", "from": "gateway", "to": "unauth", "label": "No auth", "role": "error", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Memory first", "items": ["Weights are paid once. The KV cache is paid per token per user, so concurrency and context length decide how many users fit."] }
+  ]
+}

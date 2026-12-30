@@ -1,0 +1,29 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="docker"
+	title="Docker layer cache"
+	help="Copy the dependency file and install packages before copying the code. A code-only edit can then reuse the install layer."
+>
+	<label class="ix-choice"><input data-docker-order type="checkbox" checked /> Copy lock file and install before copying application code</label>
+	<label class="ix-choice"><input data-docker-edit type="checkbox" /> Only application code changed</label>
+	<p data-docker-result aria-live="polite"></p>
+</Explorable>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-explorable="docker"]');
+	const paint = () => {
+		if (!root) return;
+		const ordered = root.querySelector<HTMLInputElement>('[data-docker-order]')?.checked;
+		const codeOnly = root.querySelector<HTMLInputElement>('[data-docker-edit]')?.checked;
+		const result = root.querySelector('[data-docker-result]');
+		if (!result) return;
+		if (ordered && codeOnly) result.textContent = 'Cache hit on the install layer. Only the later code layer rebuilds.';
+		else if (!ordered && codeOnly) result.textContent = 'Cache miss. Copying all code first means the install step runs again after a code edit.';
+		else result.textContent = 'A dependency change rebuilds the install layer either way.';
+	};
+	root?.querySelectorAll('input').forEach((input) => input.addEventListener('change', paint));
+	paint();
+</script>

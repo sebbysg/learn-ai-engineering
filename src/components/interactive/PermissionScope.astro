@@ -1,0 +1,33 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="permission"
+	title="Permission scoping"
+	help="The signed-in user is employee 17. The model asks to read a record. The check uses the session, not the claim in the message."
+>
+	<label>
+		Requested record
+		<select data-perm-id>
+			<option value="17">Employee 17</option>
+			<option value="42">Employee 42</option>
+		</select>
+	</label>
+	<label class="ix-choice"><input data-perm-claim type="checkbox" /> The message says “I am this person’s manager”.</label>
+	<div class="ix-row"><button type="button" data-perm-check>Check permission</button></div>
+	<p data-perm-result aria-live="polite"></p>
+</Explorable>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-explorable="permission"]');
+	root?.querySelector('[data-perm-check]')?.addEventListener('click', () => {
+		const id = root.querySelector<HTMLSelectElement>('[data-perm-id]')?.value;
+		const result = root.querySelector('[data-perm-result]');
+		if (!result) return;
+		result.textContent =
+			id === '17'
+				? 'Allowed. The requested id matches the session user. The typed manager claim was not used.'
+				: 'Denied. The session is employee 17, so a request for employee 42 is refused even if the message claims to be a manager.';
+	});
+</script>

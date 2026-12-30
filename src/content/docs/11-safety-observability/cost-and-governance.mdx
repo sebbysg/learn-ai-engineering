@@ -5,10 +5,14 @@ sidebar:
   order: 3
 ---
 
+import CostPerTask from '../../../components/interactive/CostPerTask.astro';
+
 The measure that matters is cost per successful task, not total spend. A cheaper model that fails more often can cost more per success.
 
 ```text
 cost per successful task = total cost of all attempts / tasks completed successfully
+
+<CostPerTask />
 ```
 
 Count every call, including retries, failed runs, and judge calls. A task counts as successful only if it meets your quality bar.

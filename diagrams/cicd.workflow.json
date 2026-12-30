@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CI/CD pipeline for a model service",
+    "locale": "en",
+    "output": "cicd.html",
+    "quality_profile": "standard"
+  },
+  "lanes": [
+    { "id": "ci", "label": "Checks" },
+    { "id": "cd", "label": "Release" },
+    { "id": "EX", "label": "Stops", "variant": "exception" }
+  ],
+  "mainPath": ["push", "test", "build", "scan", "deploy", "health"],
+  "nodes": [
+    { "id": "push", "lane": "ci", "col": 0, "type": "frontend", "label": "Push", "sublabel": "Branch or main" },
+    { "id": "test", "lane": "ci", "col": 1, "type": "backend", "label": "Tests", "sublabel": "Clean environment" },
+    { "id": "build", "lane": "ci", "col": 2, "type": "backend", "label": "Build image", "sublabel": "Pinned versions" },
+    { "id": "scan", "lane": "ci", "col": 3, "type": "backend", "label": "Check image", "sublabel": "No secrets" },
+    { "id": "deploy", "lane": "cd", "col": 4, "type": "backend", "label": "Deploy", "sublabel": "Same image" },
+    { "id": "health", "lane": "cd", "col": 5, "type": "frontend", "label": "Health check", "sublabel": "Ready to serve" },
+    { "id": "fail", "lane": "EX", "col": 1, "type": "security", "label": "Tests fail", "sublabel": "Do not deploy" },
+    { "id": "secret", "lane": "EX", "col": 3, "type": "security", "label": "Secret found", "sublabel": "Revoke and rebuild" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "push", "to": "test", "label": "Run", "variant": "emphasis" },
+    { "id": "e2", "from": "test", "to": "build", "label": "Green", "variant": "emphasis" },
+    { "id": "e3", "from": "build", "to": "scan", "label": "Image", "variant": "emphasis" },
+    { "id": "e4", "from": "scan", "to": "deploy", "label": "Clean", "variant": "emphasis" },
+    { "id": "e5", "from": "deploy", "to": "health", "label": "Start", "variant": "emphasis" },
+    { "id": "e6", "from": "test", "to": "fail", "label": "Red", "role": "error", "variant": "security" },
+    { "id": "e7", "from": "scan", "to": "secret", "label": "Key in image", "role": "error", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "amber", "title": "A green branch is not a green merge", "items": ["The merge commit is a new snapshot. Run the checks on what will actually ship."] }
+  ]
+}

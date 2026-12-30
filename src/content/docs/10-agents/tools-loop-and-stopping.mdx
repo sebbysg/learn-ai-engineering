@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+import AgentLoop from '../../../components/interactive/AgentLoop.astro';
+
 The model never runs anything. It requests a tool call. The harness decides whether that call runs.
 
 | Part of a tool | Sent to the model? | Purpose |
@@ -28,6 +30,8 @@ Never pass model-written text to `eval()`. A calculator parses expressions again
 3. If there are no tool calls, that reply is the answer. Stop.
 4. Otherwise run every requested tool through the harness.
 5. Append each result, tied to its call, and repeat.
+
+<AgentLoop />
 
 A reply cut off at the output limit is an error, not an answer. Every tool call must get a result, even an error, or the next request is malformed.
 

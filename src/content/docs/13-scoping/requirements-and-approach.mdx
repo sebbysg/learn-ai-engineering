@@ -5,13 +5,18 @@ sidebar:
   order: 2
 ---
 
+import AcceptanceExercise from '../../../components/interactive/AcceptanceExercise.astro';
+import LadderChooser from '../../../components/interactive/LadderChooser.astro';
+
 A requirement is specific enough that someone else could check whether it was met. For each priority requirement, state the input, the expected output, the check with a pass mark, and the owner.
 
 Functional requirements say what the system does. Non-functional ones say how well, and within which limits: speed, cost, data location, access, traceability.
 
 Input and output examples are the specification. Collect typical cases, hard cases, and cases that should be refused. They become the evaluation set.
 
-Words that hide untestable requirements include accurate, fast, user-friendly, robust, secure, and seamless. Each needs a number, a test, and an owner.
+Words that hide untestable requirements include accurate, fast, user-friendly, robust, secure, and seamless.
+
+<AcceptanceExercise /> Each needs a number, a test, and an owner.
 
 Write acceptance criteria as rates across a test set. One case can pass or fail by chance when the output varies.
 
@@ -34,7 +39,9 @@ A demo on three hand-picked examples is not evidence of feasibility.
 
 ## The approach ladder
 
-Start at the bottom and climb only as far as each requirement forces you. For every rung above the first, write why a lower one would not do.
+Start at the bottom and climb only as far as each requirement forces you.
+
+<LadderChooser /> For every rung above the first, write why a lower one would not do.
 
 | Rung | What it is | Fits when |
 | --- | --- | --- |

@@ -1,0 +1,31 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="acceptance"
+	title="Turn a requirement into a check"
+	help="“The assistant must be accurate” cannot be tested. Write a check with a set, a pass mark, and what happens to uncovered questions."
+>
+	<label>
+		Your acceptance check
+		<textarea data-acc-input rows="3"></textarea>
+	</label>
+	<div class="ix-row"><button type="button" data-acc-check>Compare with a model check</button></div>
+	<p data-acc-result aria-live="polite"></p>
+</Explorable>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-explorable="acceptance"]');
+	root?.querySelector('[data-acc-check]')?.addEventListener('click', () => {
+		const text = root.querySelector<HTMLTextAreaElement>('[data-acc-input]')?.value.toLowerCase() || '';
+		const result = root.querySelector('[data-acc-result]');
+		if (!result) return;
+		const hasNumber = /\d/.test(text);
+		const hasSet = text.includes('question') || text.includes('held-out') || text.includes('test');
+		result.textContent =
+			hasNumber && hasSet
+				? 'That check can be scored. A model version: on 40 held-out questions, at least 36 answers cite the right clause, and every uncovered question is passed to a person.'
+				: 'Add a test set and a number. A model version: on 40 held-out questions, at least 36 answers cite the right clause, and every uncovered question is passed to a person.';
+	});
+</script>

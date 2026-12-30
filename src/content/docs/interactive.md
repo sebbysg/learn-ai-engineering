@@ -41,9 +41,8 @@ A drill gives you a situation and asks for the command. You can type it or pick 
 - [Module 4](/04-data-ml/metrics-tuning-pipelines/) has a threshold explorer.
 - [Module 5](/05-neural-nets/training-loop/) has a learning-rate explorer and an overfitting explorer.
 
-Modules 6 to 9 add more of the same practice: an approximate tokeniser, an attention step-through, sampling and cost widgets, chunking and retrieval calculators, and an evaluation explorer. Each of those modules also has a topic map.
+Every module from 1 to 13 has a scored quiz on each lesson, a topic map, and at least one interactive piece. Modules 10 to 13 add an agent-loop stepper, an injection spotter, a permission check, a cost-per-task calculator, a trace explorer, a VRAM budget, a prefill and decode step-through, a Docker layer explorer, an acceptance-criteria exercise, an approach-ladder chooser, and a building-block picker.
 
-- [Module 6 topic map](/06-nlp-transformers/topic-map/)
-- [Module 7 topic map](/07-calling-llms/topic-map/)
-- [Module 8 topic map](/08-rag/topic-map/)
-- [Module 9 topic map](/09-evaluation/topic-map/)
+Missed quiz questions from every module, including modules 6 to 13, are saved in this browser and resurface on [Review missed questions](/review/).
+
+The [topic maps index](/topic-maps/) links every module map. Each map has four levels: Fundamentals, Going deeper, In production, and Out in the world.

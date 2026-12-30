@@ -5,7 +5,11 @@ sidebar:
   order: 0
 ---
 
-An agent is a loop. The model proposes the next step. The harness decides what actually runs, what the model may see, and when to stop. Most agent failures are harness failures: a rule left only in the prompt, a missing stopping rule, a result dropped from context, or a value trusted without checking.
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+
+An agent is a loop.
+
+<DiagramFrame src="/diagrams/agent-loop.html" title="Agent loop with tool calling and MCP" /> The model proposes the next step. The harness decides what actually runs, what the model may see, and when to stop. Most agent failures are harness failures: a rule left only in the prompt, a missing stopping rule, a result dropped from context, or a value trusted without checking.
 
 ## Pages
 
@@ -15,3 +19,5 @@ An agent is a loop. The model proposes the next step. The harness decides what a
 4. [Self-check](/10-agents/self-check/)
 
 Every cost and retry habit from [module 7](/07-calling-llms/) is multiplied by the number of loop steps. Retrieval from [module 8](/08-rag/) becomes one tool among several.
+
+5. [Topic map](/10-agents/topic-map/)
