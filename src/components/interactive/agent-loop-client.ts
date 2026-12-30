@@ -1,10 +1,8 @@
+// One entry is one step: one model call, plus the tool it asked for.
 const STEPS = [
-	'Think: the question needs the leave balance.',
-	'Call tool: look up the signed-in employee record.',
-	'Observe: the record says 12 days remain.',
-	'Think: the handbook rule is still missing.',
-	'Call tool: search the handbook for annual leave.',
-	'Observe: the handbook says 18 days. The answer can now be written.',
+	'Think: the question needs the leave balance. Call tool: look up the signed-in employee record. Observe: the record says 12 days remain.',
+	'Think: the handbook rule is still missing. Call tool: search the handbook for annual leave. Observe: the handbook says 18 days a year.',
+	'Think: both facts are here. No tool call, so this reply is the final answer.',
 ];
 
 export function mountLoop(): void {
@@ -25,7 +23,7 @@ export function mountLoop(): void {
 		budgetValue.textContent = String(cap);
 		if (used === 0) status.textContent = 'No steps yet.';
 		else if (used >= cap && used < STEPS.length) status.textContent = `Stopped: budget exhausted after ${used} steps. This run is not completed.`;
-		else if (used >= STEPS.length) status.textContent = 'The loop finished within the budget.';
+		else if (used >= STEPS.length) status.textContent = 'The model answered without asking for a tool, so the loop finished within the budget.';
 		else status.textContent = `Step ${used} of budget ${cap}.`;
 		stepBtn.disabled = used >= cap || used >= STEPS.length;
 	};

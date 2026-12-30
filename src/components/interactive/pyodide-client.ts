@@ -58,29 +58,28 @@ export async function ensurePackages(
 	for (const name of missing) loaded.add(name);
 }
 
+// The last line is compiled apart from the rest, so its value can be shown
+// without running it a second time.
 const RUNNER = `
-import io, contextlib
+import ast, contextlib, io
 _stdout = io.StringIO()
 _stderr = io.StringIO()
 _table = ""
 _error = ""
 try:
     with contextlib.redirect_stdout(_stdout), contextlib.redirect_stderr(_stderr):
-        _ns = {}
-        exec(_user_code, _ns, _ns)
-        _lines = [line for line in _user_code.splitlines() if line.strip() and not line.strip().startswith("#")]
-        if _lines:
-            _last = _lines[-1].strip()
-            _starters = ("def ", "class ", "if ", "for ", "while ", "with ", "try", "return", "import ", "from ", "print(", "raise ", "assert ")
-            if not _last.startswith(_starters) and "=" not in _last.split("#")[0]:
-                try:
-                    _value = eval(_last, _ns, _ns)
-                except Exception:
-                    _value = None
-                if _value is not None and hasattr(_value, "to_string"):
-                    _table = _value.to_string()
-                elif _value is not None:
-                    print(_value)
+        _ns = {"__name__": "__main__"}
+        _tree = ast.parse(_user_code)
+        _last = None
+        if _tree.body and isinstance(_tree.body[-1], ast.Expr):
+            _last = ast.Expression(_tree.body.pop().value)
+        exec(compile(_tree, "<cell>", "exec"), _ns, _ns)
+        if _last is not None:
+            _value = eval(compile(_last, "<cell>", "eval"), _ns, _ns)
+            if hasattr(_value, "to_string"):
+                _table = _value.to_string()
+            elif _value is not None:
+                print(_value)
 except Exception as exc:
     _error = type(exc).__name__ + ": " + str(exc)
 _stdout_text = _stdout.getvalue()

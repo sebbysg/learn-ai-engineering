@@ -27,6 +27,8 @@ cost = (
 
 Prices are usually quoted per million tokens.
 
+This version is for providers whose input count already includes the cached tokens. Others, such as Anthropic, report cached tokens in separate fields, so do not subtract them there. Some also charge more than the normal input price to write the cache. Read the usage fields in your provider's docs before you reuse a formula.
+
 <CostCalculator />
 
 Over a conversation, if `b` tokens are resent every turn and each turn adds about `c` tokens:

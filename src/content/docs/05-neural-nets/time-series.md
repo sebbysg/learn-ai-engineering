@@ -56,7 +56,7 @@ To predict day `t + 7` from day `t`:
 
 - Lag features must be at least 7 days before the target: lag 7, lag 14, and so on.
 - A trailing 7-day mean ending at day `t` cancels the weekly cycle and leaves the level.
-- Calendar features should describe the **target** date. The calendar is known in advance. A lag of 1 from the target date would be tomorrow's value, which does not exist yet.
+- Calendar features should describe the **target** date. The calendar is known in advance. A lag of 1 from the target date is day `t + 6`, which has not happened yet when you forecast on day `t`.
 
 A centred rolling window averages future days into the row. That is leakage.
 

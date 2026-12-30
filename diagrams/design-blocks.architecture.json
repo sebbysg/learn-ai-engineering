@@ -35,8 +35,8 @@
     { "id": "c8", "from": "serve", "to": "db", "label": "Save turn" },
     { "id": "c9", "from": "db", "to": "replica", "label": "Copy" },
     { "id": "c10", "from": "db", "to": "shard", "label": "If one machine is not enough" },
-    { "id": "c11", "from": "client", "to": "queue", "label": "Upload PDF" },
-    { "id": "c12", "from": "queue", "to": "objects", "label": "Store file" },
+    { "id": "c11", "from": "client", "to": "queue", "label": "Parse later" },
+    { "id": "c12", "from": "client", "to": "objects", "label": "Upload PDF" },
     { "id": "c13", "from": "serve", "to": "monitor", "label": "Metrics" }
   ],
   "cards": [

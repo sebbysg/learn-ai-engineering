@@ -1,0 +1,105 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+const REVIEW_KEY = 'learn-ai-engineering:review:v1';
+
+async function missStagedDiffQuestion(page: Page) {
+	await page.goto('/02-python-git/git-history/');
+	const quiz = page.locator('[data-quiz]');
+	await quiz.locator('input[value="c"]').check();
+	await quiz.getByRole('button', { name: 'Check answer' }).click();
+	await quiz.getByRole('button', { name: 'Next question' }).click();
+	await quiz.locator('input[type="text"]').fill('wrong on purpose');
+	await quiz.getByRole('button', { name: 'Check answer' }).click();
+}
+
+test('review accepts every answer the quiz accepts', async ({ page }) => {
+	await missStagedDiffQuestion(page);
+	await page.goto('/review/');
+	const review = page.locator('[data-review]');
+	await review.locator('input[type="text"]').fill('git diff --cached');
+	await review.getByRole('button', { name: 'Check', exact: true }).click();
+	await expect(review.locator('.ix-feedback')).toContainText('Correct.');
+});
+
+test('a review export can be imported on the dashboard', async ({ page }) => {
+	await missStagedDiffQuestion(page);
+	await page.goto('/review/');
+	const [download] = await Promise.all([page.waitForEvent('download'), page.locator('[data-review-export]').click()]);
+	const file = readFileSync(await download.path());
+	await page.evaluate(() => localStorage.clear());
+	await page.goto('/');
+	await page
+		.locator('[data-import-file]')
+		.setInputFiles({ name: 'review.json', mimeType: 'application/json', buffer: file });
+	await expect(page.locator('[data-progress-status]')).toHaveText('Imported review questions.');
+	const cards = await page.evaluate((key) => Object.keys(JSON.parse(localStorage.getItem(key) || '{}').cards), REVIEW_KEY);
+	expect(cards).toEqual(['m2-git-2']);
+});
+
+test('importing an unrelated file says so', async ({ page }) => {
+	await page.goto('/');
+	await page
+		.locator('[data-import-file]')
+		.setInputFiles({ name: 'other.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
+	await expect(page.locator('[data-progress-status]')).toHaveText('That file has no progress or review data in it.');
+});
+
+test('the exam clock is silent, warns at marks, and can restart', async ({ page }) => {
+	await page.clock.install();
+	await page.goto('/reference/exam-llm/');
+	await page.locator('[data-exam-minutes]').selectOption('15');
+	await page.locator('[data-exam-start]').click();
+	await expect(page.locator('[data-exam-clock]')).toHaveAttribute('aria-live', 'off');
+	const announce = page.locator('[data-exam-announce]');
+	await expect(announce).toHaveText('Exam started. 15 minutes.');
+	await page.clock.runFor(5 * 60 * 1000 + 1000);
+	await expect(announce).toHaveText('10 minutes left.');
+	await page.clock.runFor(10 * 60 * 1000);
+	await expect(announce).toContainText('Exam submitted.');
+	await page.getByRole('button', { name: 'Start again' }).click();
+	await expect(page.locator('.exam-card').first()).toBeVisible();
+});
+
+test('a flashcard marked Got it leaves the Again pile', async ({ page }) => {
+	await page.goto('/practice/concept-flashcards.html');
+	await expect(page.getByRole('link', { name: 'Back to the practice hub' })).toBeVisible();
+	await page.locator('#flip').click();
+	await page.locator('#again').click();
+	await expect(page.locator('#status')).toContainText('1 in Again pile');
+	await page.locator('#redoAgain').click();
+	await page.locator('#flip').click();
+	await page.locator('#good').click();
+	await expect(page.locator('#status')).toContainText('0 in Again pile');
+});
+
+test('the agent loop finishes only when the budget allows', async ({ page }) => {
+	await page.goto('/10-agents/tools-loop-and-stopping/');
+	const step = page.locator('[data-loop-step]');
+	await step.click();
+	await step.click();
+	await expect(page.locator('[data-loop-status]')).toContainText('budget exhausted after 2 steps');
+	await page.locator('[data-loop-budget]').fill('3');
+	for (let i = 0; i < 3; i += 1) await step.click();
+	await expect(page.locator('[data-loop-status]')).toContainText('finished within the budget');
+});
+
+test('the tokeniser keeps a space with its word', async ({ page }) => {
+	await page.goto('/06-nlp-transformers/tokens-and-embeddings/');
+	await expect(page.locator('[data-token-count]')).toContainText('9 approximate tokens');
+});
+
+test('the VRAM budget converts weights to GiB', async ({ page }) => {
+	await page.goto('/12-mlops/hosting-a-model/');
+	await expect(page.locator('[data-vram-result]')).toContainText('Weights about 13.0 GiB');
+	await expect(page.locator('[data-vram-result]')).toContainText('Estimated users: 15');
+});
+
+for (const route of ['/12-mlops/hosting-a-model/', '/reference/formulas/']) {
+	test(`${route} does not widen a phone screen`, async ({ page }) => {
+		await page.setViewportSize({ width: 375, height: 750 });
+		await page.goto(route);
+		const width = await page.evaluate(() => document.documentElement.scrollWidth);
+		expect(width).toBeLessThanOrEqual(375);
+	});
+}

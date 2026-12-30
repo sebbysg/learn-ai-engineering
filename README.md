@@ -4,7 +4,7 @@ A personal learning site built with [Astro Starlight](https://starlight.astro.bu
 
 ## Run locally
 
-You need Node.js 22 or newer.
+You need Node.js 22.23.4 or newer.
 
 ```bash
 npm install
@@ -37,14 +37,23 @@ The script turns `[[Note]]` and `[[Note|label]]` into normal links, turns callou
 - Practice HTML goes in `public/practice/` only after an IP check: no leftover programme branding, and questions must be generic concept questions in original framing. If a file looks like official test content, or you cannot tell, leave it out.
 - Before any public release, search the repo (case-insensitive) for programme names and fix every hit.
 
-## Deploy
+## Publish
 
-`.github/workflows/deploy-pages.yml` can publish to GitHub Pages, but it runs only when started by hand (`workflow_dispatch`). Do not enable GitHub Pages, and do not add a push trigger, until the content review is approved.
+The build in `dist/` is plain static files. Host it at the root of its own domain or subdomain. Links start at `/`, so a folder such as `example.com/learn/` will not work.
 
-This repository stays private until that review is done.
+Before the first release:
+
+1. Set `SITE_URL` in `src/site-settings.mjs`, so the sitemap and canonical links are right.
+2. Set `REPORT_FORM_URL` in the same file (see below).
+3. Run `npm run build`, then `npm test`.
+4. Upload the contents of `dist/` to the host.
+
+There is no automatic deploy. Someone decides when each version goes live.
 
 ## Report an issue
 
-Every page has a **Report an issue with this page** link. It opens a new GitHub issue with the page title and URL filled in. The link only works once this repository is public, because a private repository does not accept issues from visitors.
+Pages can show a **Report an issue with this page** link that opens a contact form on another site. The link stays hidden until `REPORT_FORM_URL` is set.
 
-Issue forms live in `.github/ISSUE_TEMPLATE/`: content error, unclear explanation, broken widget or link, and suggestion.
+The link adds two query parameters, `report_page` (the page title) and `report_url` (the page address). Set the form to fill its fields from them. This site is static, so it never receives or stores a report itself.
+
+The forms in `.github/ISSUE_TEMPLATE/` are for people who can open issues in this repository.

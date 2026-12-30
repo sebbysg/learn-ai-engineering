@@ -31,7 +31,7 @@ A rough English rule of thumb is about 4 characters, or about three quarters of 
 
 An embedding places each token, or a whole text, as a vector so that nearby means similar in the way the model learned.
 
-Early methods built that space from counts. word2vec and GloVe learned it directly. Those vectors are **static**: one vector per word, so `bank` is a blend of river and money. More data cannot give a static embedding two senses.
+Some methods start from counts of which words appear together. GloVe learns its vectors from those counts, while word2vec learns by predicting nearby words. Both kinds of vector are **static**: one vector per word, so `bank` is a blend of river and money. More data cannot give a static embedding two senses.
 
 Three ways to compare vectors:
 

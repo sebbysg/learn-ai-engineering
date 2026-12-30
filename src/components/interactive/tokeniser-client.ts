@@ -1,20 +1,11 @@
+// Toy rules that mimic common tokenisers: a single leading space stays with
+// its word, digits group in threes, and only long words are cut.
 function approximateTokens(text: string): string[] {
-	const pieces = text.match(/\s+|[A-Za-z]+|\d+|[^\sA-Za-z\d]/g) ?? [];
+	const pieces = text.match(/ ?[A-Za-z]+|\d+| ?[^\sA-Za-z\d]+|\s+/g) ?? [];
 	const tokens: string[] = [];
 	for (const piece of pieces) {
-		if (/^\s+$/.test(piece)) {
-			tokens.push(piece.replace(/ /g, '·'));
-			continue;
-		}
-		if (/^[A-Za-z]+$/.test(piece) && piece.length > 6) {
-			for (let i = 0; i < piece.length; i += 4) tokens.push(piece.slice(i, i + 4));
-			continue;
-		}
-		if (/^\d+$/.test(piece) && piece.length > 3) {
-			for (let i = 0; i < piece.length; i += 3) tokens.push(piece.slice(i, i + 3));
-			continue;
-		}
-		tokens.push(piece);
+		const size = /^\d+$/.test(piece) ? 3 : /^ ?[A-Za-z]{11,}$/.test(piece) ? 6 : piece.length;
+		for (let i = 0; i < piece.length; i += size) tokens.push(piece.slice(i, i + size).replace(/ /g, '·'));
 	}
 	return tokens;
 }

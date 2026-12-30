@@ -7,7 +7,10 @@ const TRAIN: Point[] = [0.08, 0.2, 0.32, 0.44, 0.56, 0.68, 0.8, 0.92].map((x, i)
 	y: truth(x) + [0.28, -0.22, 0.31, -0.26, 0.24, -0.3, 0.27, -0.21][i],
 }));
 
-const VALID: Point[] = [0.12, 0.26, 0.4, 0.54, 0.68, 0.82, 0.9].map((x) => ({ x, y: truth(x) }));
+const VALID: Point[] = [0.12, 0.26, 0.4, 0.54, 0.68, 0.82, 0.9].map((x, i) => ({
+	x,
+	y: truth(x) + [-0.24, 0.27, 0.22, -0.28, 0.25, -0.23, 0.26][i],
+}));
 
 function fit(points: Point[], degree: number): number[] {
 	const n = degree + 1;
@@ -62,6 +65,10 @@ export function mountOverfit(): void {
 	const readout = root.querySelector('[data-fit-readout]');
 	if (!slider || !degreeValue || !plot || !readout) return;
 
+	const validAt = (degree: number) => mse(fit(TRAIN, degree), VALID);
+	let best = Number(slider.min);
+	for (let d = best + 1; d <= Number(slider.max); d += 1) if (validAt(d) < validAt(best)) best = d;
+
 	const paint = () => {
 		const degree = Number(slider.value);
 		degreeValue.textContent = String(degree);
@@ -69,9 +76,11 @@ export function mountOverfit(): void {
 		const train = mse(coef, TRAIN);
 		const valid = mse(coef, VALID);
 		const note =
-			valid > train + 0.05
-				? 'Validation error is worse than training error. The curve is chasing noise.'
-				: 'Compare the two errors. A useful degree lowers validation error, not only training error.';
+			degree < best
+				? 'Validation error can still fall. The curve is too simple.'
+				: degree === best
+					? 'This degree has the lowest validation error.'
+					: `Validation error is higher than at degree ${best}, although training error is no worse. The curve is fitting noise.`;
 		readout.textContent = `Training MSE ${train.toFixed(3)}. Validation MSE ${valid.toFixed(3)}. ${note}`;
 
 		const samples = Array.from({ length: 61 }, (_, i) => predict(coef, i / 60));

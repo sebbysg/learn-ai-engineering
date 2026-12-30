@@ -13,3 +13,5 @@ It is a personal learning site. It is not a course catalogue, and it is not an o
 - [LinkedIn](https://www.linkedin.com/in/sebastian-cheok)
 
 Progress, quiz scores, and missed-question review stay in the browser. Nothing on this site asks for an account.
+
+The one exception is the report form, when a page links to it. It opens on [sebby.sg](https://sebby.sg) and sends only what you type, when you submit it. The link fills in the title and address of the page you came from.

@@ -5,9 +5,11 @@ import mermaid from 'astro-mermaid';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { SITE_URL } from './src/site-settings.mjs';
 
 // https://astro.build/config
 export default defineConfig({
+	site: SITE_URL || undefined,
 	markdown: {
 		processor: unified({
 			remarkPlugins: [remarkMath],

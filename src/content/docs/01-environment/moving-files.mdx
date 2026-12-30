@@ -112,27 +112,20 @@ That writes SSH host entries for your workspaces. List workspaces if you need th
 coder list
 ```
 
-Copy a file from the laptop to the workspace:
+`scp` does not create missing folders, so make the target folder first. Then copy the file from the laptop to the workspace:
 
 ```bash
+ssh coder.my-workspace 'mkdir -p ~/data'
 scp ~/data/sales.csv coder.my-workspace:~/data/sales.csv
 ```
 
-Or use Coder's copy command if your install provides it:
+Then check that it arrived:
 
 ```bash
-coder scp ~/data/sales.csv my-workspace:~/data/sales.csv
+ssh coder.my-workspace 'ls -l ~/data'
 ```
 
-Then connect and check:
-
-```bash
-ssh coder.my-workspace
-mkdir -p ~/data
-ls -l ~/data
-```
-
-Host names and flags vary slightly by Coder version. If a command fails, run `coder scp --help` or `coder config-ssh --help` and match the help text.
+The host name depends on your Coder version and site settings. It can look like `coder.my-workspace` or `my-workspace.coder`. Use the name that `coder config-ssh` wrote to `~/.ssh/config`.
 
 ### Git, when the file belongs in a repository
 

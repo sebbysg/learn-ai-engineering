@@ -31,6 +31,8 @@ Never pass model-written text to `eval()`. A calculator parses expressions again
 4. Otherwise run every requested tool through the harness.
 5. Append each result, tied to its call, and repeat.
 
+In this module, one step is one pass through that loop: one model call, plus any tools it asks for.
+
 <AgentLoop />
 
 A reply cut off at the output limit is an error, not an answer. Every tool call must get a result, even an error, or the next request is malformed.
