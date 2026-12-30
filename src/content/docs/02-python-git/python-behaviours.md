@@ -53,3 +53,5 @@ def add(task, todo=None):
 `0`, `""`, `[]` and `None` are all falsy, so a real zero is treated as missing. When you mean "not provided", write `if value is None:`.
 
 </details>
+
+Next: [Environments with uv](/02-python-git/uv-environments/).

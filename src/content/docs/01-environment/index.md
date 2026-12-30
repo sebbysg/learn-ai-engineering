@@ -20,6 +20,7 @@ A file is not "on your computer" in one sense. It is in one of those places. Thi
 3. [Moving files between Windows, WSL and a remote workspace](/01-environment/moving-files/)
 4. [VS Code Remote](/01-environment/vscode-remote/)
 5. [SSH keys](/01-environment/ssh-keys/)
+6. [Self-check](/01-environment/self-check/)
 
 Work through them in order the first time. After that, the file-movement page is the one people come back to.
 

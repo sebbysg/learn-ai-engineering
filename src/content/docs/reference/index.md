@@ -21,6 +21,6 @@ This hub holds the reference material that sits beside the modules.
 - [Practice: language models and retrieval](/reference/practice-llm/)
 - [Practice: evaluation, agents, safety and delivery](/reference/practice-systems/)
 
-Each module from 4 onward also ends with its own self-check. Write an answer before you open the reveal.
+Every module from 1 to 13 ends with its own self-check. Write an answer before you open the reveal.
 
 Recorded walkthroughs are not on the site yet.

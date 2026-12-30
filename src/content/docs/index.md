@@ -23,7 +23,7 @@ You do not need an account. Nothing here tracks you.
 
 1. [Start here](/) — you are on this page.
 2. [Your developer environment](/01-environment/) — Windows, WSL, Ubuntu, a remote workspace, and moving files.
-3. [Python, environments and Git](/02-python-git/) — Git as history, and Python behaviours that surprise people.
+3. [Python, environments and Git](/02-python-git/) — Python essentials, uv, notebooks, and a branch workflow.
 4. [Software engineering for AI](/03-software-engineering/) — design, testing, debugging, review, and coding agents.
 5. [Data wrangling and classical ML](/04-data-ml/) — tables, cleaning, and models you can trust.
 6. [Neural networks, vision and time series](/05-neural-nets/) — training loops, images, and forecasting.

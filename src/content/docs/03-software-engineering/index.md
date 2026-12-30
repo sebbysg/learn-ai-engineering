@@ -18,5 +18,6 @@ Git and a few Python behaviours sit in [module 2](/02-python-git/), because they
 5. [Requirements, teamwork and review](/03-software-engineering/requirements-review/)
 6. [Working with coding agents](/03-software-engineering/coding-agents/)
 7. [Capstone and checklist](/03-software-engineering/capstone/)
+8. [Self-check](/03-software-engineering/self-check/)
 
 Configuration, logging, and containers are taught in [MLOps, model hosting and deployment](/12-mlops/config-logging-containers/). The design and testing habits on these pages are the ones those later pages assume.
