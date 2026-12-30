@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import CostCalculator from '../../../components/interactive/CostCalculator.astro';
+
 ## The model does not remember
 
 Each call is independent. A conversation exists because your code sends the history again on the next turn. Input tokens therefore grow every turn.
@@ -24,6 +26,8 @@ cost = (
 ```
 
 Prices are usually quoted per million tokens.
+
+<CostCalculator />
 
 Over a conversation, if `b` tokens are resent every turn and each turn adds about `c` tokens:
 

@@ -1,0 +1,30 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="sampler"
+	title="Temperature and top-p on a toy distribution"
+	help="Five made-up next-token scores. Temperature rescales them before the probabilities are formed. Top-p then keeps the smallest set whose probabilities add up to p. This is a teaching sampler, not a model."
+>
+	<div class="ix-row">
+		<label>Temperature <input data-temp type="range" min="0.2" max="1.8" step="0.1" value="1" /></label>
+		<p class="ix-status" data-temp-value>1.0</p>
+		<label>Top-p <input data-topp type="range" min="0.3" max="1" step="0.05" value="1" /></label>
+		<p class="ix-status" data-topp-value>1.00</p>
+	</div>
+	<table class="ix-matrix">
+		<caption>Toy next-token probabilities</caption>
+		<thead><tr><th>Token</th><th>Probability</th><th>Kept by top-p</th></tr></thead>
+		<tbody data-sample-body></tbody>
+	</table>
+	<div class="ix-row">
+		<button type="button" data-sample-draw>Draw one token</button>
+		<p class="ix-status" data-sample-draw-result aria-live="polite"></p>
+	</div>
+</Explorable>
+
+<script>
+	import { mountSampler } from './sampler-client';
+	mountSampler();
+</script>

@@ -41,4 +41,9 @@ A drill gives you a situation and asks for the command. You can type it or pick 
 - [Module 4](/04-data-ml/metrics-tuning-pipelines/) has a threshold explorer.
 - [Module 5](/05-neural-nets/training-loop/) has a learning-rate explorer and an overfitting explorer.
 
-Later batches add the same kinds of practice to the remaining modules.
+Modules 6 to 9 add more of the same practice: an approximate tokeniser, an attention step-through, sampling and cost widgets, chunking and retrieval calculators, and an evaluation explorer. Each of those modules also has a topic map.
+
+- [Module 6 topic map](/06-nlp-transformers/topic-map/)
+- [Module 7 topic map](/07-calling-llms/topic-map/)
+- [Module 8 topic map](/08-rag/topic-map/)
+- [Module 9 topic map](/09-evaluation/topic-map/)

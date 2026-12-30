@@ -5,7 +5,11 @@ sidebar:
   order: 0
 ---
 
-A score is a claim. A claim needs a comparison and a fair test. A number means something only next to a baseline, on data you did not tune on, with enough cases that the difference is more than a couple of answers flipping, and with the costly errors counted on their own.
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+
+A score is a claim. A claim needs a comparison and a fair test.
+
+<DiagramFrame src="/diagrams/eval-pipeline.html" title="Evaluation pipeline from a golden set to a release decision" /> A number means something only next to a baseline, on data you did not tune on, with enough cases that the difference is more than a couple of answers flipping, and with the costly errors counted on their own.
 
 ## Pages
 
@@ -13,5 +17,6 @@ A score is a claim. A claim needs a comparison and a fair test. A number means s
 2. [Error analysis and model judges](/09-evaluation/error-analysis-and-judges/)
 3. [Benchmarks, text metrics and release decisions](/09-evaluation/benchmarks-and-release/)
 4. [Self-check](/09-evaluation/self-check/)
+5. [Topic map](/09-evaluation/topic-map/)
 
 Retrieval metrics from [module 8](/08-rag/retrieval-and-metrics/) are one kind of check. Agents in [module 10](/10-agents/) add whole trajectories to evaluate.

@@ -80,6 +80,8 @@
 	min-height: 1.6rem;
 }
 
+.ix select,
+.ix input[type='number'],
 .ix input[type='text'],
 .ix textarea {
 	width: min(100%, 28rem);

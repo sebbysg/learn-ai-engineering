@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Evaluation pipeline: golden set to release",
+    "locale": "en",
+    "output": "eval-pipeline.html",
+    "quality_profile": "standard",
+    "legend": {
+      "entries": {
+        "frontend": { "label": "People" },
+        "backend": { "label": "Checks" },
+        "security": { "label": "Stops" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "build", "label": "Build the set" },
+    { "id": "score", "label": "Score a run" },
+    { "id": "EX", "label": "Stops", "variant": "exception" }
+  ],
+  "mainPath": ["run", "checks", "judge", "agree", "decide"],
+  "nodes": [
+    { "id": "sample", "lane": "build", "col": 0, "type": "frontend", "icon": "person", "label": "Sample cases", "sublabel": "Not only easy ones" },
+    { "id": "label", "lane": "build", "col": 1, "type": "backend", "icon": "doc", "label": "Label answers", "sublabel": "From the source" },
+    { "id": "split", "lane": "build", "col": 2, "type": "backend", "icon": "tool", "label": "Split sets", "sublabel": "Dev and holdout" },
+    { "id": "run", "lane": "score", "col": 0, "type": "backend", "icon": "bot", "label": "Run system", "sublabel": "Fixed inputs" },
+    { "id": "checks", "lane": "score", "col": 1, "type": "backend", "icon": "tool", "label": "Code checks", "sublabel": "Match, schema" },
+    { "id": "judge", "lane": "score", "col": 2, "type": "backend", "icon": "eye", "label": "Model judge", "sublabel": "One rubric" },
+    { "id": "agree", "lane": "score", "col": 3, "type": "backend", "icon": "search", "label": "Compare people", "sublabel": "Agreement" },
+    { "id": "decide", "lane": "score", "col": 4, "type": "frontend", "icon": "person", "label": "Release call", "sublabel": "Holdout counts" },
+    { "id": "tuned", "lane": "EX", "col": 2, "type": "security", "icon": "stop", "label": "Holdout burned", "sublabel": "Need a fresh set" },
+    { "id": "lenient", "lane": "EX", "col": 3, "type": "security", "icon": "failure", "label": "Judge too kind", "sublabel": "Missed failures" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "sample", "to": "label", "label": "Write expected", "variant": "emphasis" },
+    { "id": "e2", "from": "label", "to": "split", "label": "Stratify", "variant": "emphasis" },
+    { "id": "e3", "from": "split", "to": "run", "label": "Dev set", "variant": "emphasis" },
+    { "id": "e4", "from": "run", "to": "checks", "label": "Outputs", "variant": "emphasis" },
+    { "id": "e5", "from": "checks", "to": "judge", "label": "Free text", "variant": "emphasis" },
+    { "id": "e6", "from": "judge", "to": "agree", "label": "Verdicts", "variant": "emphasis" },
+    { "id": "e7", "from": "agree", "to": "decide", "label": "Holdout once", "variant": "emphasis" },
+    { "id": "e8", "from": "split", "to": "tuned", "label": "Tuned on holdout", "role": "error", "variant": "security" },
+    { "id": "e9", "from": "agree", "to": "lenient", "label": "Fails missed", "role": "error", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Counts with every rate", "items": ["On a small set, a few answers can move the percentage. Report the counts beside the rate."] },
+    { "dot": "amber", "title": "Unsafe errors separately", "items": ["An overall pass rate can hide the errors that should block a release."] }
+  ]
+}

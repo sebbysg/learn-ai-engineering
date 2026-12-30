@@ -5,6 +5,9 @@ sidebar:
   order: 3
 ---
 
+import RerankView from '../../../components/interactive/RerankView.astro';
+import Scenario from '../../../components/interactive/Scenario.astro';
+
 Every extra technique fixes one failure and costs something. Diagnose first, apply the matching fix, then measure again.
 
 | Technique | Fixes | Cost |
@@ -16,6 +19,19 @@ Every extra technique fixes one failure and costs something. Diagnose first, app
 | Hybrid search | Exact codes, names, and numbers that embeddings blur | A keyword index plus a vector index, then a merge |
 
 A **bi-encoder** embeds the question and the chunks separately, so chunk vectors are computed once and search is fast. A **cross-encoder** reads the question and one chunk together. It is slower and more accurate, so it reranks a short list rather than the whole collection.
+
+<RerankView />
+
+<Scenario
+	id="rag-fix"
+	title="Which retrieval fix matches the symptom?"
+	prompt="The right passage is usually in the top 10, but at rank 7 to 9. The answer model never sees it because you only pass the top 3. What do you try first?"
+	options={[
+		{ id: 'rerank', label: 'Rerank the top 10, then pass the new top 3', tone: 'good', feedback: 'Coverage is already there. The order is the problem, so a reranker on the short list matches the symptom.' },
+		{ id: 'rechunk', label: 'Throw away the index and start with a new embedding model', tone: 'poor', feedback: 'The passage is already being retrieved. Changing the embedder is a larger change than the symptom calls for, and you have not measured the ranking fix.' },
+		{ id: 'topk', label: 'Pass all 10 chunks to the model and skip reranking', tone: 'mixed', feedback: 'A wider context can help, and it also adds cost and distraction. Measure it. If the right chunk is present but low, reranking is the more targeted first fix.' },
+	]}
+/>
 
 A wider shortlist can score worse. More candidates give the reranker more chances to promote a chunk that only shares a few words.
 

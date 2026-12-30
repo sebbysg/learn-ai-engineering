@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+import AttentionStepper from '../../../components/interactive/AttentionStepper.astro';
+
 Attention lets each token's vector move towards the neighbours that matter for it.
 
 Each token produces three vectors:
@@ -22,6 +24,8 @@ Attention(Q, K, V) = softmax(Q Kᵀ / sqrt(d_k)) V
 Dividing by the square root of the key dimension keeps scores from growing so large that softmax saturates.
 
 In "I sat on the river bank", the query from `bank` matches the key from `river`, so `bank`'s output moves towards the river sense. In "The bank raised its rates", it matches `rates`. Same starting vector, two outputs. That is contextual meaning.
+
+<AttentionStepper />
 
 ## Masks
 

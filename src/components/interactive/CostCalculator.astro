@@ -1,0 +1,26 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="cost"
+	title="Token cost calculator"
+	help="Prices are per million tokens and are yours to type. Cached tokens use the cached price. This does not call a provider."
+>
+	<div class="ix-row">
+		<label>Input tokens <input data-cost-in type="number" min="0" value="12000" /></label>
+		<label>Cached tokens <input data-cost-cached type="number" min="0" value="8000" /></label>
+		<label>Output tokens <input data-cost-out type="number" min="0" value="400" /></label>
+	</div>
+	<div class="ix-row">
+		<label>Input price <input data-cost-pin type="number" min="0" step="0.01" value="1" /></label>
+		<label>Cached price <input data-cost-pcache type="number" min="0" step="0.01" value="0.1" /></label>
+		<label>Output price <input data-cost-pout type="number" min="0" step="0.01" value="4" /></label>
+	</div>
+	<p data-cost-readout aria-live="polite"></p>
+</Explorable>
+
+<script>
+	import { mountCost } from './cost-client';
+	mountCost();
+</script>

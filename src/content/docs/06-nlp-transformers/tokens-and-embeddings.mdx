@@ -5,6 +5,9 @@ sidebar:
   order: 1
 ---
 
+import Tokeniser from '../../../components/interactive/Tokeniser.astro';
+import EmbeddingExplorer from '../../../components/interactive/EmbeddingExplorer.astro';
+
 ## Why subword tokens
 
 A word-level vocabulary explodes and cannot handle unseen words. A character-level sequence is very long. Subword tokens sit between the two.
@@ -20,6 +23,8 @@ Consequences you can derive from that rule:
 - Do not casually lower-case or strip accents in front of a generator that must reproduce the text.
 
 A rough English rule of thumb is about 4 characters, or about three quarters of a word, per token. Use it for a first estimate, then measure with the model's own tokeniser.
+
+<Tokeniser />
 
 ## Embeddings
 
@@ -40,6 +45,8 @@ cosine(a, b) = (a · b) / (length(a) × length(b))
 ```
 
 If every vector is scaled to length 1, the three measures give the same ranking.
+
+<EmbeddingExplorer />
 
 **Pooling** turns several word vectors into one text vector, often by averaging. Averaging ignores order. A sentence and the same words swapped can score as identical. A single "not" barely moves a long vector. A decisive word in a long chunk is drowned. That is one reason retrieval systems chunk documents instead of embedding a whole book as one vector.
 

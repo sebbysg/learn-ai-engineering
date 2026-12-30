@@ -5,6 +5,8 @@ sidebar:
   order: 3
 ---
 
+import Scenario from '../../../components/interactive/Scenario.astro';
+
 Modern language models are usually built in stages.
 
 1. **Pretraining** predicts the next token over a huge mixed corpus. This gives knowledge and fluency. It does not, by itself, make a helpful assistant.
@@ -38,5 +40,16 @@ QLoRA does the same on a frozen model stored at lower precision, which cuts memo
 | A one-off task with a clear instruction | Prompting | No training run is needed |
 
 Fine-tuning is a poor way to add a private handbook. Retrieval is a poor way to force a rigid output format if the model keeps ignoring the instruction. Try the cheaper option first, and measure.
+
+<Scenario
+	id="adapt-choice"
+	title="Prompt, retrieve, or fine-tune?"
+	prompt="A staff handbook changes every month. Answers must quote the current rule. Pick the first approach."
+	options={[
+		{ id: 'finetune', label: 'Fine-tune the model on last month’s handbook', tone: 'poor', feedback: 'The weights will hold last month’s rules. A monthly change would need another training run, and the answer still could not cite a passage.' },
+		{ id: 'retrieve', label: 'Retrieve the current handbook passages and answer from them', tone: 'good', feedback: 'The current text can be swapped without retraining, and a citation can point at the rule.' },
+		{ id: 'prompt', label: 'Paste the whole handbook into every prompt and hope it fits', tone: 'mixed', feedback: 'A short handbook can fit in a prompt. A long or changing one is costly, and the model can still miss the relevant rule. Retrieval is the more reliable first choice here.' },
+	]}
+/>
 
 Next: [Self-check](/06-nlp-transformers/self-check/).

@@ -1,0 +1,18 @@
+name: Unclear explanation
+description: Report a passage that is hard to follow.
+title: "Unclear explanation: "
+labels: ["content"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+    validations:
+      required: true
+  - type: textarea
+    id: passage
+    attributes:
+      label: Which passage is unclear?
+      description: Quote it, and say what you expected it to explain.
+    validations:
+      required: true

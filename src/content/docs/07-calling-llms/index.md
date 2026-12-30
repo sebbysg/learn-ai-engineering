@@ -13,5 +13,6 @@ A model call is an unreliable, metered function. It forgets everything between c
 2. [Prompting and choosing the next token](/07-calling-llms/prompting/)
 3. [Structured output, retries and choosing a model](/07-calling-llms/reliable-output/)
 4. [Self-check](/07-calling-llms/self-check/)
+5. [Topic map](/07-calling-llms/topic-map/)
 
 Tokens and context limits come from [module 6](/06-nlp-transformers/). Retrieval, in [module 8](/08-rag/), is what you add when the model must answer from your documents.

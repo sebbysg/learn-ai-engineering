@@ -15,5 +15,6 @@ Most surprising behaviour follows from one of those steps: a conversation that c
 2. [Attention and transformer blocks](/06-nlp-transformers/attention-and-transformers/)
 3. [Training, fine-tuning and alignment](/06-nlp-transformers/training-and-adaptation/)
 4. [Self-check](/06-nlp-transformers/self-check/)
+5. [Topic map](/06-nlp-transformers/topic-map/)
 
 The training loop from [module 5](/05-neural-nets/training-loop/) is the same loop. Here the target is the next token.

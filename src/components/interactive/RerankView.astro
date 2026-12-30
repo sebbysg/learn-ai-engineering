@@ -1,0 +1,19 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="rerank"
+	title="Reranking before and after"
+	help="The first list is a toy vector ranking. Reranking moves the passage that actually answers the question. A reranker cannot rescue a passage that was never retrieved."
+>
+	<div class="ix-row">
+		<button type="button" data-rerank-toggle>Show reranked order</button>
+	</div>
+	<ol data-rerank-list></ol>
+</Explorable>
+
+<script>
+	import { mountRerank } from './rerank-client';
+	mountRerank();
+</script>

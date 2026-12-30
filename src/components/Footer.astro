@@ -1,0 +1,37 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const route = Astro.locals.starlightRoute;
+const title = route.entry.data.title;
+const pageUrl = Astro.url.pathname;
+const issue = new URL('https://github.com/sebbysg/learn-ai-engineering/issues/new');
+issue.searchParams.set('template', 'content-error.yml');
+issue.searchParams.set('title', `Page issue: ${title}`);
+issue.searchParams.set('page', pageUrl);
+---
+
+<p class="report-issue">
+	<a id="report-issue" href={issue.toString()} data-page-title={title}>Report an issue with this page</a>
+</p>
+<script>
+	const link = document.querySelector<HTMLAnchorElement>('#report-issue');
+	if (link) {
+		const issue = new URL(link.href);
+		issue.searchParams.set('page', window.location.href);
+		link.href = issue.toString();
+	}
+</script>
+<Default />
+
+<style>
+	.report-issue {
+		margin: 2rem 0 0;
+		font-size: var(--sl-text-sm);
+	}
+	.report-issue a {
+		color: var(--sl-color-gray-2);
+	}
+	.report-issue a:hover {
+		color: var(--sl-color-white);
+	}
+</style>

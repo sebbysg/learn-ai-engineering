@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "RAG pipeline: ingestion, retrieval, generation",
+    "locale": "en",
+    "output": "rag-pipeline.html",
+    "quality_profile": "standard",
+    "legend": {
+      "entries": {
+        "frontend": { "label": "People and questions" },
+        "backend": { "label": "Pipeline steps" },
+        "security": { "label": "Stops and refusals" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "ingest", "label": "Ingestion" },
+    { "id": "ask", "label": "Question time" },
+    { "id": "EX", "label": "Stops", "variant": "exception" }
+  ],
+  "mainPath": ["question", "search", "prompt", "answer", "check"],
+  "nodes": [
+    { "id": "docs", "lane": "ingest", "col": 0, "type": "frontend", "icon": "doc", "label": "Documents", "sublabel": "PDF, HTML, notes" },
+    { "id": "clean", "lane": "ingest", "col": 1, "type": "backend", "icon": "tool", "label": "Clean", "sublabel": "Drop noise" },
+    { "id": "chunk", "lane": "ingest", "col": 2, "type": "backend", "icon": "tool", "label": "Chunk", "sublabel": "Keep ids" },
+    { "id": "embed", "lane": "ingest", "col": 3, "type": "backend", "icon": "bot", "label": "Embed", "sublabel": "One model" },
+    { "id": "store", "lane": "ingest", "col": 4, "type": "backend", "icon": "database", "label": "Vector store", "sublabel": "Text and ids" },
+    { "id": "question", "lane": "ask", "col": 0, "type": "frontend", "icon": "person", "label": "Question", "sublabel": "From a reader" },
+    { "id": "search", "lane": "ask", "col": 1, "type": "backend", "icon": "search", "label": "Retrieve top k", "sublabel": "Same embedder" },
+    { "id": "prompt", "lane": "ask", "col": 2, "type": "backend", "icon": "doc", "label": "Build prompt", "sublabel": "Chunks and ids" },
+    { "id": "answer", "lane": "ask", "col": 3, "type": "backend", "icon": "bot", "label": "Generate", "sublabel": "Cite or refuse" },
+    { "id": "check", "lane": "ask", "col": 4, "type": "backend", "icon": "eye", "label": "Check citations", "sublabel": "Ids were retrieved" },
+    { "id": "miss", "lane": "EX", "col": 1, "type": "security", "icon": "failure", "label": "Evidence missing", "sublabel": "Fix retrieval" },
+    { "id": "refuse", "lane": "EX", "col": 3, "type": "security", "icon": "stop", "label": "Refuse", "sublabel": "Not in excerpts" },
+    { "id": "badcite", "lane": "EX", "col": 4, "type": "security", "icon": "lock", "label": "Hide answer", "sublabel": "Citation failed" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "docs", "to": "clean", "label": "Parse", "variant": "emphasis" },
+    { "id": "e2", "from": "clean", "to": "chunk", "label": "Split", "variant": "emphasis" },
+    { "id": "e3", "from": "chunk", "to": "embed", "label": "Encode", "variant": "emphasis" },
+    { "id": "e4", "from": "embed", "to": "store", "label": "Index", "variant": "emphasis" },
+    { "id": "e5", "from": "question", "to": "search", "label": "Ask", "variant": "emphasis" },
+    { "id": "e6", "from": "store", "to": "search", "label": "Search", "variant": "emphasis" },
+    { "id": "e7", "from": "search", "to": "prompt", "label": "Passages", "variant": "emphasis" },
+    { "id": "e8", "from": "prompt", "to": "answer", "label": "Call model", "variant": "emphasis" },
+    { "id": "e9", "from": "answer", "to": "check", "label": "Cited ids", "variant": "emphasis" },
+    { "id": "e10", "from": "search", "to": "miss", "label": "No evidence", "role": "error", "variant": "security" },
+    { "id": "e11", "from": "answer", "to": "refuse", "label": "Cannot answer", "role": "error", "variant": "security" },
+    { "id": "e12", "from": "check", "to": "badcite", "label": "Unknown id", "role": "error", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Same embedding model", "items": ["Chunks and the question must use the same embedding model. A cosine across two models is meaningless."] },
+    { "dot": "amber", "title": "Refusal is a correct result", "items": ["If the excerpts do not contain the answer, a refusal should be scored as success."] }
+  ]
+}

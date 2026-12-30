@@ -5,7 +5,11 @@ sidebar:
   order: 0
 ---
 
-RAG is two systems joined together. Retrieval finds passages. Generation writes from those passages. If retrieval misses the evidence, a better prompt cannot invent it. If generation ignores the evidence, perfect retrieval does not save the answer. Measure and debug the two halves separately.
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+
+RAG is two systems joined together. Retrieval finds passages. Generation writes from those passages.
+
+<DiagramFrame src="/diagrams/rag-pipeline.html" title="RAG pipeline from ingestion to a checked answer" /> If retrieval misses the evidence, a better prompt cannot invent it. If generation ignores the evidence, perfect retrieval does not save the answer. Measure and debug the two halves separately.
 
 A model remembers what training put in its weights. That memory stops at a date, and it never saw your private documents. When it does not know, it still produces something plausible. RAG adds text at question time. Change the documents and the answers can change, with no retraining.
 
@@ -15,6 +19,7 @@ A model remembers what training put in its weights. That memory stops at a date,
 2. [Vector search and retrieval metrics](/08-rag/retrieval-and-metrics/)
 3. [Reranking, hybrid search and diagnosing answers](/08-rag/improving-rag/)
 4. [Self-check](/08-rag/self-check/)
+5. [Topic map](/08-rag/topic-map/)
 
 ```mermaid
 flowchart TD

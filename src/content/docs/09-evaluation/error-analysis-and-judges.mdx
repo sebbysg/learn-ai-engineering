@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+import Scenario from '../../../components/interactive/Scenario.astro';
+
 Categories chosen in advance find only what they name. Start from the failures themselves.
 
 1. Rate the answers and write a free-form note on each failure.
@@ -35,5 +37,16 @@ If verdicts differ by one answer between runs, that is variance. Re-running unti
 ## A worked agreement check
 
 50 answers labelled by people: 40 pass and 10 fail. Judge A agrees on 44, all 40 passes but only 4 of the 10 fails. Judge B agrees on 43: 34 of 40 passes and 9 of 10 fails. Judge A looks better overall and would let 6 bad answers through. When a missed failure is the costly error, Judge B is the safer choice.
+
+<Scenario
+	id="judge-choice"
+	title="Which judge should gate the release?"
+	prompt="People labelled 50 answers: 40 pass and 10 fail. Judge A agrees on 44, including only 4 of the 10 fails. Judge B agrees on 43, including 9 of the 10 fails. A missed failure is the costly error. Which judge do you use?"
+	options={[
+		{ id: 'a', label: 'Judge A, because overall agreement is higher', tone: 'poor', feedback: 'Judge A lets 6 bad answers through. Overall agreement hides that, because passes are the majority.' },
+		{ id: 'b', label: 'Judge B, because it catches more of the answers people failed', tone: 'good', feedback: 'When a missed failure is costly, agreement on the failed answers matters more than the overall rate.' },
+		{ id: 'either', label: 'Either judge, because both agree on more than 40 answers', tone: 'mixed', feedback: 'Both clear a raw count, but they fail in different places. The costly error decides, and here that points to Judge B.' },
+	]}
+/>
 
 Next: [Benchmarks, text metrics and release decisions](/09-evaluation/benchmarks-and-release/).

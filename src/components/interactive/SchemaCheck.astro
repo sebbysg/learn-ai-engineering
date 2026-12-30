@@ -1,0 +1,21 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="schema"
+	title="Structured output check"
+	help="The expected object needs a string name, a number amount, and a status of approved, rejected, or unclear. A schema check is not a business-rule check."
+>
+	<label>
+		Model output
+		<textarea data-schema-input rows="6" set:text={'{"name":"Ada","amount":40,"status":"approved"}'} />
+	</label>
+	<div class="ix-row"><button type="button" data-schema-check>Check the object</button></div>
+	<p data-schema-result aria-live="polite"></p>
+</Explorable>
+
+<script>
+	import { mountSchema } from './schema-client';
+	mountSchema();
+</script>

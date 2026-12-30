@@ -1,0 +1,21 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="metrics"
+	title="Retrieval metrics on a toy ranking"
+	help="Five retrieved chunks. Mark which ones are relevant, then choose k. Recall, MRR, and nDCG are computed on this list only."
+>
+	<div data-metric-rows></div>
+	<div class="ix-row">
+		<label>k <input data-metric-k type="range" min="1" max="5" step="1" value="3" /></label>
+		<p class="ix-status" data-metric-k-value>3</p>
+	</div>
+	<p data-metric-readout aria-live="polite"></p>
+</Explorable>
+
+<script>
+	import { mountMetrics } from './metrics-client';
+	mountMetrics();
+</script>

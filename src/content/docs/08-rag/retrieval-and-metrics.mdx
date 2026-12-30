@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+import MetricsCalculator from '../../../components/interactive/MetricsCalculator.astro';
+
 ## The answer path
 
 1. Embed every chunk with one embedding model and store the vectors with the chunk text and id.
@@ -39,6 +41,8 @@ MRR = average of 1 / rank of the first relevant chunk
 ```
 
 nDCG discounts hits that appear lower in the list, then divides by the score of the best possible ordering, so the result sits between 0 and 1.
+
+<MetricsCalculator />
 
 ### One question, worked
 

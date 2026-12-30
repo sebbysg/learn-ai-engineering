@@ -5,11 +5,15 @@ sidebar:
   order: 2
 ---
 
+import Sampler from '../../../components/interactive/Sampler.astro';
+
 At each step the model scores every token in its vocabulary. Softmax turns those scores into probabilities. A decoding rule then picks one token.
 
 **Temperature** rescales the scores before softmax. Below 1, the top choice dominates. Above 1, less likely tokens get more chance. Near 0, the model almost always picks the top token. Use a low temperature for extraction, classification, and code. Use a higher one when you want variety.
 
 **Top-k** keeps a fixed number of likely tokens. **Top-p** keeps the smallest set whose probabilities add up to p, so the set shrinks when the model is confident. Adjust temperature or top-p, not both at once, or the effects become hard to reason about.
+
+<Sampler />
 
 Reasoning models often reject temperature and offer a reasoning-effort setting instead.
 

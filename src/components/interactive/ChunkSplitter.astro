@@ -1,0 +1,26 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="chunk"
+	title="Chunk size and overlap"
+	help="The splitter cuts by character count so you can see the trade. A real pipeline should split on headings first. Overlap repeats boundary text in the next chunk."
+>
+	<label>
+		Document
+		<textarea data-chunk-text rows="5">Staff on probation may not claim dental benefits. After probation, dental claims need a receipt. Optical claims use form HR-27B.</textarea>
+	</label>
+	<div class="ix-row">
+		<label>Chunk size <input data-chunk-size type="range" min="40" max="160" step="10" value="80" /></label>
+		<p class="ix-status" data-chunk-size-value>80</p>
+		<label>Overlap <input data-chunk-overlap type="range" min="0" max="40" step="5" value="10" /></label>
+		<p class="ix-status" data-chunk-overlap-value>10</p>
+	</div>
+	<ol data-chunk-list></ol>
+</Explorable>
+
+<script>
+	import { mountChunk } from './chunk-client';
+	mountChunk();
+</script>

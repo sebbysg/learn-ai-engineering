@@ -1,0 +1,42 @@
+---
+import TopicMapBranch from './TopicMapBranch.astro';
+import type { MapNode } from './topic-map';
+
+interface Props {
+	title: string;
+	nodes: MapNode[];
+}
+
+const { title, nodes } = Astro.props;
+---
+
+<section class="topic-map" aria-label={title}>
+	<p>Open a branch to go deeper. Lesson links stay on this site. Source links open a public page.</p>
+	<ul>
+		{nodes.map((node) => <TopicMapBranch node={node} open={true} />)}
+	</ul>
+</section>
+
+<style>
+	.topic-map :global(ul) {
+		list-style: none;
+		padding-left: 0.9rem;
+		border-left: 2px solid var(--sl-color-hairline-light);
+	}
+	.topic-map > ul {
+		padding-left: 0;
+		border-left: 0;
+	}
+	.topic-map :global(li) {
+		margin: 0.35rem 0;
+	}
+	.topic-map :global(summary) {
+		cursor: pointer;
+		font-weight: 650;
+		color: var(--sl-color-white);
+	}
+	.topic-map :global(p),
+	.topic-map :global(.topic-note) {
+		color: var(--sl-color-gray-2);
+	}
+</style>

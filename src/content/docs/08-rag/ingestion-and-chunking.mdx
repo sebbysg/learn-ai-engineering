@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import ChunkSplitter from '../../../components/interactive/ChunkSplitter.astro';
+
 Whatever you put in the index can come back as an answer, with a citation that makes it look authoritative. Clean before you embed.
 
 ## Prepare the text
@@ -30,7 +32,9 @@ A score near 1 means the texts are almost the same.
 | Smaller chunks | Each embedding is sharper | A rule can be split from its exception |
 | Overlap | Boundary text appears in both chunks | The same evidence exists twice, which skews labels and metrics |
 
-Split on headings first when the document has sections. Then split long sections by size. A fixed character cut across the whole file often separates "Staff on probation may not claim dental benefits" from the next sentence that creates an exception.
+Split on headings first when the document has sections. Then split long sections by size.
+
+<ChunkSplitter /> A fixed character cut across the whole file often separates "Staff on probation may not claim dental benefits" from the next sentence that creates an exception.
 
 Choose the size by measuring retrieval on labelled questions, not by guessing. Label the evidence as **text**, not as chunk ids. "This sentence must be retrieved" stays valid after you re-chunk. A chunk id does not.
 
