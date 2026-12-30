@@ -19,6 +19,4 @@ Git and a few Python behaviours sit in [module 2](/02-python-git/), because they
 6. [Working with coding agents](/03-software-engineering/coding-agents/)
 7. [Capstone and checklist](/03-software-engineering/capstone/)
 
-## Still to add later
-
-Config files, logging, Conventional Commits, repository structure, and a longer look at coding assistants will join this module as those notes are rewritten.
+Configuration, logging, and containers are taught in [MLOps, model hosting and deployment](/12-mlops/config-logging-containers/). The design and testing habits on these pages are the ones those later pages assume.

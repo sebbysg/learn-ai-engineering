@@ -1,3 +1,5 @@
+@import 'katex/dist/katex.min.css';
+
 /* Neutral accent only. Leave Starlight’s gray, white, and black tokens alone
    so light and dark text stay readable. */
 :root {
