@@ -1,0 +1,24 @@
+<section class="ix" data-progress-dashboard>
+	<h2>Your progress</h2>
+	<p data-continue>Open a lesson and this panel will remember it.</p>
+	<p data-progress-summary>Progress is stored in this browser only.</p>
+	<div data-module-list></div>
+	<h3>Quiz scores</h3>
+	<div data-score-list></div>
+	<p>
+		Due review items are the missed questions waiting on <a href="/review/">Review missed questions</a>.
+	</p>
+	<div class="ix-row">
+		<button type="button" data-export>Export progress</button>
+		<button type="button" data-import>Import progress</button>
+		<button type="button" data-reset>Reset progress</button>
+		<input type="file" accept="application/json" data-import-file hidden />
+	</div>
+	<p class="ix-status" data-progress-status role="status"></p>
+</section>
+
+<script>
+	import { mountDashboard, paintSidebar } from './progress-client';
+	mountDashboard();
+	paintSidebar();
+</script>

@@ -1,0 +1,31 @@
+---
+interface Props {
+	id: string;
+	title: string;
+	code: string;
+	packages?: string;
+	check?: string;
+}
+
+const { id, title, code, packages = '', check = '' } = Astro.props;
+---
+
+<section class="ix code-cell" data-code-cell data-packages={packages} aria-labelledby={`${id}-title`}>
+	{check && <pre hidden data-check-src>{check}</pre>}
+	<h3 id={`${id}-title`}>{title}</h3>
+	<p class="ix-muted">Python runs in this browser. The first run downloads the runtime. Nothing is sent to a server.</p>
+	<label class="visually-hidden" for={`${id}-editor`}>Python code</label>
+	<textarea id={`${id}-editor`} spellcheck="false" rows="10">{code}</textarea>
+	<div class="ix-row">
+		<button type="button" data-run>Run</button>
+		<button type="button" data-reset>Reset</button>
+		{check && <button type="button" data-check>Check my answer</button>}
+	</div>
+	<p class="ix-status" data-status role="status" aria-live="polite"></p>
+	<div class="code-output" data-output aria-live="polite"></div>
+</section>
+
+<script>
+	import { mountCodeCells } from './pyodide-client';
+	mountCodeCells();
+</script>

@@ -1,11 +1,15 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import LessonQuiz from './interactive/LessonQuiz.astro';
+import LessonProgress from './interactive/LessonProgress.astro';
 
 const route = Astro.locals.starlightRoute;
 const rawId = route.entry.id.replace(/\.(md|mdx)$/i, '');
 const pageId = rawId.endsWith('/index') ? rawId.slice(0, -'/index'.length) : rawId;
+const resolvedId = pageId === '' ? 'index' : pageId;
+const href = resolvedId === 'index' ? '/' : `/${resolvedId}/`;
 ---
 
 <Default><slot /></Default>
-<LessonQuiz pageId={pageId === '' ? 'index' : pageId} />
+<LessonProgress pageId={resolvedId} title={route.entry.data.title} href={href} />
+<LessonQuiz pageId={resolvedId} />

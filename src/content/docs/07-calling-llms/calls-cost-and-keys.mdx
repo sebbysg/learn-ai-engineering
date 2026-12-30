@@ -60,4 +60,10 @@ Pin a dated model version when results must stay comparable. A short deployment 
 
 A low output limit combined with high reasoning effort can return an empty string and no exception. Read the status or stop reason. If generation hit the length limit, do not parse the partial JSON.
 
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+I put a timestamp at the top of the system prompt so each call was unique. Prompt caching keys on an unchanged prefix, so that one line made every later token look new. Stable instructions go first. The changing question goes last.
+:::
+
 Next: [Prompting and choosing the next token](/07-calling-llms/prompting/).

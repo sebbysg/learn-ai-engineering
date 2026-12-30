@@ -1,0 +1,38 @@
+---
+import type { Exam } from './exam-types';
+
+interface Props {
+	exam: Exam;
+}
+
+const { exam } = Astro.props;
+---
+
+<section class="ix exam" data-exam>
+	<script type="application/json" data-exam-data set:html={JSON.stringify(exam)} />
+	<p>
+		This is a timed practice exam. Choose a length, then start. Answers stay hidden until you submit.
+		Unanswered questions count as wrong.
+	</p>
+	<label>
+		Timer
+		<select data-exam-minutes>
+			<option value="15">15 minutes</option>
+			<option value="20">20 minutes</option>
+			<option value="30" selected={exam.minutes === 30}>30 minutes</option>
+			<option value="40" selected={exam.minutes === 40}>40 minutes</option>
+			<option value="45" selected={exam.minutes === 45}>45 minutes</option>
+			<option value="60">60 minutes</option>
+		</select>
+	</label>
+	<div class="ix-row">
+		<button type="button" data-exam-start>Start exam</button>
+	</div>
+	<p class="ix-status" data-exam-clock role="timer" aria-live="polite"></p>
+	<div data-exam-body></div>
+</section>
+
+<script>
+	import { mountExams } from './exam-client';
+	mountExams();
+</script>

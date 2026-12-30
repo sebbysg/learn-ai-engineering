@@ -46,3 +46,13 @@ Every module from 1 to 13 has a scored quiz on each lesson, a topic map, and at 
 Missed quiz questions from every module, including modules 6 to 13, are saved in this browser and resurface on [Review missed questions](/review/).
 
 The [topic maps index](/topic-maps/) links every module map. Each map has four levels: Fundamentals, Going deeper, In production, and Out in the world.
+
+## Runnable Python
+
+Some lessons have a code cell. The first **Run** downloads a Python runtime into this browser. Later runs reuse it. **Reset** restores the starter code. An exercise can also offer **Check my answer**.
+
+## Progress and mock exams
+
+Mark a lesson done yourself, or finish its quiz with every answer correct. [Start here](/) shows the dashboard, a continue link, quiz scores, and review items due. Export, import, and reset live on that panel.
+
+The [practice hub](/reference/) links three timed mock exams. They hide feedback until you submit, then send misses to review.

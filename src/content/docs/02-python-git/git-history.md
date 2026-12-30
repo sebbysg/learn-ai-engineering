@@ -61,4 +61,16 @@ If every feature has to edit the same dispatcher or list, that file holds a resp
 
 </details>
 
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+`git status` looked like a health check for the remote. It never contacts the server. I now use `git fetch` or `git pull` when I need to know that access works.
+:::
+
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+I treated `git add` as "save what I have now". It stores the file as it was at that moment. An edit after `git add` stays out of the commit until I add the file again.
+:::
+
 Next: [Branch and merge-request workflow](/02-python-git/git-workflow/). The design side of recurring conflicts continues in [Design for change](/03-software-engineering/design-for-change/).

@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import CodeCell from '../../../components/interactive/CodeCell.astro';
+
 Exploratory data analysis, or EDA, means looking at the data before you model it. The goal is not a pretty chart. The goal is to notice the problems that would otherwise show up as a mysterious model score.
 
 Use a small public or made-up table while you learn. Keep the file in your project folder, not in Downloads. If the file arrived on Windows, copy it into Linux first, as in [Moving files](/01-environment/moving-files/).
@@ -62,5 +64,41 @@ If two columns are almost copies of each other, a linear model will struggle to 
 :::caution[Do not clean in place while exploring]
 Keep a raw copy. Write cleaning steps in a script or notebook cells you can rerun from the top. Exploring and silently editing the only copy is how mistakes become invisible.
 :::
+
+## Try it
+
+The cell builds a tiny table in memory, so you do not need a CSV on disk. The last line is a DataFrame, so the runner shows it as a table.
+
+<CodeCell
+	id="pandas-look"
+	title="Look at a tiny table"
+	packages="pandas"
+	code={`import pandas as pd
+
+df = pd.DataFrame({
+    "drink": ["tea", "coffee", "tea", "tea"],
+    "price": [3.5, 4.0, None, 3.5],
+    "size_ml": [250, 300, 250, 250],
+})
+print(df.shape)
+print(df.isna().sum())
+df`}
+/>
+
+<CodeCell
+	id="pandas-missing"
+	title="Exercise: count missing prices"
+	packages="pandas"
+	code={`import pandas as pd
+
+df = pd.DataFrame({"price": [3.5, None, 4.0, None]})
+
+def missing_prices(frame):
+    # Return how many price values are missing.
+    return 0
+`}
+	check={`assert missing_prices(df) == 2
+print("CHECK PASSED")`}
+/>
 
 Next: [Cleaning and features](/04-data-ml/cleaning-and-features/).

@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import MetricsCalculator from '../../../components/interactive/MetricsCalculator.astro';
+import CodeCell from '../../../components/interactive/CodeCell.astro';
 
 ## The answer path
 
@@ -59,5 +60,55 @@ If each question has one relevant chunk, a retriever that always puts that chunk
 :::
 
 A fixed similarity threshold is a weak filter. Scores depend on the model, the store, and the wording of the question. A cut-off that looks safe on one easy example can drop the right chunk for a harder one.
+
+## Try a tiny retriever
+
+This is TF-IDF in plain Python. It is small enough to read, and it is not a production search engine.
+
+<CodeCell
+	id="tfidf-retriever"
+	title="Rank three passages for one question"
+	code={`import math
+from collections import Counter
+
+docs = {
+    "leave": "staff may take unpaid leave with manager approval",
+    "dental": "dental claims need a receipt and a clinic name",
+    "travel": "travel claims need a receipt and the trip dates",
+}
+query = "dental receipt"
+
+def tokens(text):
+    return text.lower().split()
+
+df = Counter()
+for text in docs.values():
+    df.update(set(tokens(text)))
+
+def tfidf(text):
+    counts = Counter(tokens(text))
+    vec = {}
+    for term, count in counts.items():
+        vec[term] = count * math.log((1 + len(docs)) / (1 + df[term]))
+    return vec
+
+def cosine(a, b):
+    keys = set(a) | set(b)
+    dot = sum(a.get(k, 0) * b.get(k, 0) for k in keys)
+    na = math.sqrt(sum(v * v for v in a.values()))
+    nb = math.sqrt(sum(v * v for v in b.values()))
+    return 0.0 if na == 0 or nb == 0 else dot / (na * nb)
+
+q = tfidf(query)
+ranked = sorted(docs, key=lambda doc_id: cosine(q, tfidf(docs[doc_id])), reverse=True)
+for doc_id in ranked:
+    print(doc_id, round(cosine(q, tfidf(docs[doc_id])), 3))`}
+/>
+
+:::note[What tripped me up]
+<span class="draft-badge">draft</span>
+
+A citation that named a real chunk felt like proof the answer was grounded. The id check only shows the model pointed at a retrieved passage. I still have to read whether that passage supports the sentence.
+:::
 
 Next: [Reranking, hybrid search and diagnosing answers](/08-rag/improving-rag/).

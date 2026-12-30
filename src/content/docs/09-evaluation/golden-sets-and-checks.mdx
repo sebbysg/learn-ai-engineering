@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import EvalExplorer from '../../../components/interactive/EvalExplorer.astro';
+import CodeCell from '../../../components/interactive/CodeCell.astro';
 
 An evaluation runs fixed inputs through your system and scores the outputs. It has three parts: the inputs, the checks, and the score.
 
@@ -47,5 +48,29 @@ A refusal counter that matches one exact string will mark an honest refusal in o
 | The current system | Whether the change is an improvement |
 
 A policy bot scores 62% (26 of 42). An always-refuse dummy scores 14%, because 6 questions cannot be answered and refusing is correct for them. A human-written reference also scores 14%, for the opposite reason: it fails the format checks. With retrieval removed, the bot scores 0%. Retrieval is carrying the system. The checks over-reward format, so they need fixing before the human reference can serve as a ceiling.
+
+## Try the retrieval metrics
+
+<CodeCell
+	id="recall-exercise"
+	title="Exercise: Recall@k"
+	code={`def recall_at_k(ranked, relevant, k):
+    # Share of relevant ids that appear in the first k ranked ids.
+    return 0.0
+`}
+	check={`assert recall_at_k(["a", "b", "c", "d"], ["b", "d"], 3) == 0.5
+assert recall_at_k(["a", "b", "c"], ["a"], 1) == 1.0
+print("CHECK PASSED")`}
+/>
+
+<CodeCell
+	id="eval-counts"
+	title="Turn pass counts into a rate"
+	code={`passed = 26
+total = 42
+print(passed, "of", total)
+print(round(passed / total, 3))
+print("each case is worth", round(100 / total, 1), "points")`}
+/>
 
 Next: [Error analysis and model judges](/09-evaluation/error-analysis-and-judges/).

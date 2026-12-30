@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import ThresholdExplorer from '../../../components/interactive/ThresholdExplorer.astro';
+import CodeCell from '../../../components/interactive/CodeCell.astro';
 
 A score is only useful if it matches the decision the model will feed. Accuracy is a poor lead metric when one class is rare: a model that never predicts the rare class can still look accurate.
 
@@ -83,5 +84,20 @@ The test set is scored once, at the end, with `search.best_estimator_`.
 Clustering looks for groups when you have no labels. k-means is fast and assumes round clusters. DBSCAN finds dense regions and marks sparse points as noise. Scale first. A cluster is a hypothesis until someone who knows the domain agrees it means something.
 
 PCA compresses columns into fewer axes. t-SNE and UMAP are for pictures: they keep neighbours near each other, and the gaps between groups on the plot are not reliable distances.
+
+## Try the metric
+
+<CodeCell
+	id="metric-precision"
+	title="Exercise: precision from counts"
+	code={`def precision(tp, fp):
+    # Precision is true positives divided by predicted positives.
+    # If there are no predicted positives, return 0.0.
+    return 0.0
+`}
+	check={`assert precision(8, 2) == 0.8
+assert precision(0, 0) == 0.0
+print("CHECK PASSED")`}
+/>
 
 Next: [Self-check](/04-data-ml/self-check/).

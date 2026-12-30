@@ -1,0 +1,13 @@
+---
+title: LLM engineering mock exam
+description: A timed practice exam covering modules 6 to 11.
+sidebar:
+  order: 7
+---
+
+import ExamRunner from '../../../components/interactive/ExamRunner.astro';
+import { exams } from '../../../data/exams';
+
+Thirty-two original questions on tokens, prompting, retrieval, evaluation, agents, and safety. Choose a timer, then start. Feedback appears after you submit.
+
+<ExamRunner exam={exams.llm} />
