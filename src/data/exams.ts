@@ -34,7 +34,7 @@ const foundationsQuestions: ExamQuestion[] = [
 		['b', 'Rename the file to remove the extension'],
 		['c', 'Install a second copy of Windows'],
 		['d', 'Commit the Downloads folder'],
-	], 'Windows and Linux do not share one filesystem view by default. Copy the file into the Linux side before you load it.', '/01-environment/moving-files/', 'Moving files'),
+	], 'From Ubuntu the download is visible under /mnt/c, but project work should use a copy in the Linux home folder.', '/01-environment/moving-files/', 'Moving files'),
 	q('f3', 'Environment', 'VS Code looks the same after you connect to Ubuntu. What tells you where the files actually live?', 'c', [
 		['a', 'The colour of the editor theme'],
 		['b', 'The font size'],

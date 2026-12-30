@@ -56,3 +56,5 @@ Some lessons have a code cell. The first **Run** downloads a Python runtime into
 Mark a lesson done yourself, or finish its quiz with every answer correct. [Start here](/) shows the dashboard, a continue link, quiz scores, and review items due. Export, import, and reset live on that panel.
 
 The [practice hub](/reference/) links three timed mock exams. They hide feedback until you submit, then send misses to review.
+
+Each [capstone](/capstones/) ends with a self-review checklist. Ticks are saved in the same progress store as lesson marks.

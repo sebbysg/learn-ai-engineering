@@ -13,7 +13,7 @@ export function mountMetrics(): void {
 	const kValue = root.querySelector('[data-metric-k-value]');
 	const readout = root.querySelector('[data-metric-readout]');
 	if (!rows || !kInput || !kValue || !readout) return;
-	const relevant = [true, false, false, true, false];
+	const relevant = [false, true, false, false, true];
 	LABELS.forEach((label, index) => {
 		const wrap = document.createElement('label');
 		wrap.className = 'ix-choice';

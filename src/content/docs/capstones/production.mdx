@@ -1,0 +1,57 @@
+---
+title: Production capstone
+description: Build a containerised agent with tools, guardrails, tracing, a cost budget, and CI.
+sidebar:
+  order: 3
+---
+
+import RubricChecklist from '../../../components/interactive/RubricChecklist.astro';
+
+## Brief
+
+Build a small agent that uses tools to complete a narrow task. The harness owns permissions, stopping rules, traces, and a cost budget. Ship it in a container, run checks in CI, and write a short design doc.
+
+## Learning goals
+
+- Choose a workflow or an agent from the task, not from habit.
+- Validate tool arguments and deny actions outside the granted scope.
+- Trace each step, and stop on a budget.
+- Package the service and describe the design in a few pages.
+
+## Milestones
+
+1. **Task and design doc.** Write the task, the tools, the failure costs, and the acceptance check. Checkpoint: a stranger can tell what a successful run looks like. See [Scoping and discovery](/13-scoping/scoping-and-discovery/) and [Testable requirements](/13-scoping/requirements-and-approach/).
+2. **Tools and loop.** Implement the tools and a loop with a step limit. Checkpoint: a bad tool argument is rejected before the tool runs. See [Tools, the loop and stopping rules](/10-agents/tools-loop-and-stopping/).
+3. **Guardrails.** Treat tool results and retrieved text as data. Checkpoint: an injected instruction in a tool result does not widen permissions. See [Injection and permissions](/11-safety-observability/injection-and-permissions/).
+4. **Traces and budget.** Log each step, token use, and the stop reason. Checkpoint: a run that hits the cost or step budget stops and says so. See [Traces and privacy](/11-safety-observability/traces-and-privacy/) and [Cost per success](/11-safety-observability/cost-and-governance/).
+5. **Container and CI.** Build an image, keep secrets out of it, and run tests on each pull request. Checkpoint: CI fails if a test fails. See [Configuration, logging and containers](/12-mlops/config-logging-containers/).
+6. **Design review.** Update the design doc with the memory or cost limit you actually measured, and the risks that remain. See [System design building blocks](/13-scoping/system-design-blocks/).
+
+## Stretch goals
+
+- Add a second tool and show that the permission check still denies a write the task does not need.
+- Record cost per successful task across a small batch of runs.
+- Add a health endpoint and a documented way to read recent traces.
+
+## Suggested public data and tools
+
+- A local JSON or SQLite file of made-up records, so the tools have something safe to read
+- [pytest](https://docs.pytest.org/)
+- [Docker](https://docs.docker.com/)
+- [GitHub Actions documentation](https://docs.github.com/en/actions)
+- [OpenTelemetry documentation](https://opentelemetry.io/docs/), if you want a standard trace format
+
+## Self-review
+
+<RubricChecklist
+	id="capstone-production"
+	title="Production rubric"
+	items={[
+		{ id: 'doc', text: 'The design doc states the task, tools, stop rules, and acceptance check.' },
+		{ id: 'validate', text: 'Tool arguments are checked in code before a tool runs.' },
+		{ id: 'scope', text: 'A write or delete is denied unless the task was granted that action.' },
+		{ id: 'trace', text: 'Each run leaves a trace with steps, usage, and the stop reason.' },
+		{ id: 'budget', text: 'A step or cost budget stops the loop.' },
+		{ id: 'ci', text: 'The container builds, secrets stay out of the image, and CI runs the tests.' },
+	]}
+/>

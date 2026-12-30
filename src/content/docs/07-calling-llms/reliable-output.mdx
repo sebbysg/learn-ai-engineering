@@ -50,7 +50,7 @@ A refusal or a content-filter block returns no parsed object. Give that case its
 
 Exponential backoff doubles the wait. Jitter adds randomness so many clients do not retry in the same instant. Honour a `Retry-After` header, and cap the attempts.
 
-Retries multiply when they are nested. If your code retries 4 times and the client library also retries twice, one user action can become 12 model requests. Set one layer to zero.
+Retries multiply when they are nested. If your code allows 4 attempts, and the client library makes 3 attempts for each of those (the first try plus 2 retries), one user action can become 12 model requests. Set one layer to zero.
 
 Retry only the model call. If a function calls the model and then sends an email, a timeout after the send can send the email twice. Make side effects safe to repeat, for example with a unique request id.
 
