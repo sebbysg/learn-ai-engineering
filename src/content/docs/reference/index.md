@@ -23,4 +23,6 @@ This hub holds the reference material that sits beside the modules.
 
 Every module from 1 to 13 ends with its own self-check. Write an answer before you open the reveal.
 
+Missed lesson-quiz questions are reviewed on [Review missed questions](/review/). That store lives in this browser only.
+
 Recorded walkthroughs are not on the site yet.

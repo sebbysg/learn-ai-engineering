@@ -1,0 +1,94 @@
+type Point = { x: number; y: number };
+
+const truth = (x: number) => 0.25 + 0.55 * Math.sin(Math.PI * x);
+
+const TRAIN: Point[] = [0.08, 0.2, 0.32, 0.44, 0.56, 0.68, 0.8, 0.92].map((x, i) => ({
+	x,
+	y: truth(x) + [0.28, -0.22, 0.31, -0.26, 0.24, -0.3, 0.27, -0.21][i],
+}));
+
+const VALID: Point[] = [0.12, 0.26, 0.4, 0.54, 0.68, 0.82, 0.9].map((x) => ({ x, y: truth(x) }));
+
+function fit(points: Point[], degree: number): number[] {
+	const n = degree + 1;
+	const ata = Array.from({ length: n }, () => Array(n).fill(0));
+	const aty = Array(n).fill(0);
+	for (const point of points) {
+		const powers = Array.from({ length: n }, (_, i) => point.x ** i);
+		for (let i = 0; i < n; i += 1) {
+			aty[i] += powers[i] * point.y;
+			for (let j = 0; j < n; j += 1) ata[i][j] += powers[i] * powers[j];
+		}
+	}
+	return solve(ata, aty);
+}
+
+function solve(matrix: number[][], vector: number[]): number[] {
+	const n = vector.length;
+	const a = matrix.map((row, i) => [...row, vector[i]]);
+	for (let col = 0; col < n; col += 1) {
+		let pivot = col;
+		for (let row = col + 1; row < n; row += 1) {
+			if (Math.abs(a[row][col]) > Math.abs(a[pivot][col])) pivot = row;
+		}
+		[a[col], a[pivot]] = [a[pivot], a[col]];
+		const div = a[col][col] || 1e-12;
+		for (let j = col; j <= n; j += 1) a[col][j] /= div;
+		for (let row = 0; row < n; row += 1) {
+			if (row === col) continue;
+			const factor = a[row][col];
+			for (let j = col; j <= n; j += 1) a[row][j] -= factor * a[col][j];
+		}
+	}
+	return a.map((row) => row[n]);
+}
+
+function predict(coef: number[], x: number): number {
+	return coef.reduce((sum, c, i) => sum + c * x ** i, 0);
+}
+
+function mse(coef: number[], points: Point[]): number {
+	const total = points.reduce((sum, point) => sum + (predict(coef, point.x) - point.y) ** 2, 0);
+	return total / points.length;
+}
+
+export function mountOverfit(): void {
+	const root = document.querySelector<HTMLElement>('[data-explorable="overfit"]');
+	if (!root || root.dataset.ready === 'true') return;
+	root.dataset.ready = 'true';
+	const slider = root.querySelector<HTMLInputElement>('[data-degree]');
+	const degreeValue = root.querySelector('[data-degree-value]');
+	const plot = root.querySelector<SVGSVGElement>('[data-fit-plot]');
+	const readout = root.querySelector('[data-fit-readout]');
+	if (!slider || !degreeValue || !plot || !readout) return;
+
+	const paint = () => {
+		const degree = Number(slider.value);
+		degreeValue.textContent = String(degree);
+		const coef = fit(TRAIN, degree);
+		const train = mse(coef, TRAIN);
+		const valid = mse(coef, VALID);
+		const note =
+			valid > train + 0.05
+				? 'Validation error is worse than training error. The curve is chasing noise.'
+				: 'Compare the two errors. A useful degree lowers validation error, not only training error.';
+		readout.textContent = `Training MSE ${train.toFixed(3)}. Validation MSE ${valid.toFixed(3)}. ${note}`;
+
+		const samples = Array.from({ length: 61 }, (_, i) => predict(coef, i / 60));
+		const ys = [...TRAIN.map((point) => point.y), ...samples];
+		const yMin = Math.min(...ys) - 0.08;
+		const yMax = Math.max(...ys) + 0.08;
+		const xOf = (x: number) => 8 + x * 304;
+		const yOf = (y: number) => 150 - ((y - yMin) / (yMax - yMin)) * 136;
+		let d = '';
+		for (let i = 0; i <= 60; i += 1) {
+			const x = i / 60;
+			d += `${i === 0 ? 'M' : 'L'}${xOf(x).toFixed(1)},${yOf(predict(coef, x)).toFixed(1)} `;
+		}
+		const dots = TRAIN.map((point) => `<circle cx="${xOf(point.x)}" cy="${yOf(point.y)}" r="3" fill="currentColor"></circle>`).join('');
+		plot.innerHTML = `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2"></path>${dots}`;
+	};
+
+	slider.addEventListener('input', paint);
+	paint();
+}

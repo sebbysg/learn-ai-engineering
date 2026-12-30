@@ -1,0 +1,51 @@
+---
+interface Step {
+	title: string;
+	body: string;
+}
+
+interface Props {
+	id: string;
+	title: string;
+	help: string;
+	steps: Step[];
+}
+
+const { id, title, help, steps } = Astro.props;
+---
+
+<section class="ix" data-stepper={id} tabindex="0" aria-labelledby={`${id}-title`}>
+	<p class="ix-kicker">Step through</p>
+	<h2 id={`${id}-title`}>{title}</h2>
+	<p class="ix-help">{help}</p>
+	<div class="ix-steps" data-step-pills>
+		{
+			steps.map((step, index) => (
+				<span class="ix-pill" data-step-pill={index} data-on={index === 0 ? 'true' : 'false'}>
+					{index + 1}. {step.title}
+				</span>
+			))
+		}
+	</div>
+	<div data-step-panels>
+		{
+			steps.map((step, index) => (
+				<div data-step-panel={index} hidden={index !== 0}>
+					<h3>{step.title}</h3>
+					<p>{step.body}</p>
+				</div>
+			))
+		}
+	</div>
+	<slot />
+	<div class="ix-row">
+		<button type="button" data-step-back>Back</button>
+		<button type="button" data-step-next>Next</button>
+		<p class="ix-status" data-step-status aria-live="polite"></p>
+	</div>
+</section>
+
+<script>
+	import { mountSteppers } from './stepper-client';
+	mountSteppers();
+</script>

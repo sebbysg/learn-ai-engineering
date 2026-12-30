@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+import TerminalDrill from '../../../components/interactive/TerminalDrill.astro';
+
 A terminal is a text window where you type a command and read the result. The hard part at the start is knowing **which** terminal you are in.
 
 ## Which one am I in?
@@ -95,5 +97,37 @@ A name that starts with a dot, such as `.bashrc` or `.ssh`, is hidden from plain
 :::caution[Do not do project work in /mnt/c]
 You can read Windows files from Ubuntu. Daily coding is happier in `~/projects` or another folder under your Linux home. The Windows drive is slower from WSL, and mixed paths cause more mistakes.
 :::
+
+<TerminalDrill
+	id="drill-paths"
+	title="Paths and listing"
+	drills={[
+		{
+			id: 'path-1',
+			situation: 'You need to see hidden files, including names that start with a dot.',
+			mode: 'type',
+			accept: ['ls -la', 'ls -al'],
+			hint: 'Plain ls hides dotfiles.',
+			explain: 'ls -la lists hidden files as well as the visible ones.',
+		},
+		{
+			id: 'path-2',
+			situation: 'You are deep in a project and want to return to your Linux home.',
+			mode: 'pick',
+			accept: ['cd ~'],
+			choices: ['cd ~', 'cd /mnt/c', 'pwd'],
+			hint: 'Home has a short alias.',
+			explain: 'cd ~ goes home. cd /mnt/c moves onto the Windows drive.',
+		},
+		{
+			id: 'path-3',
+			situation: 'From Ubuntu, print the path of the Windows Downloads folder for user you. Type the path, not a command.',
+			mode: 'type',
+			accept: ['/mnt/c/Users/you/Downloads', '/mnt/c/Users/you/Downloads/'],
+			hint: 'The Windows drive is under /mnt/c.',
+			explain: 'Replace you with the Windows username. Then copy the file into your Linux home.',
+		},
+	]}
+/>
 
 Next: [Moving files between Windows, WSL and a remote workspace](/01-environment/moving-files/).

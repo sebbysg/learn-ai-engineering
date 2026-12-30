@@ -5,6 +5,8 @@ sidebar:
   order: 4
 ---
 
+import ThresholdExplorer from '../../../components/interactive/ThresholdExplorer.astro';
+
 A score is only useful if it matches the decision the model will feed. Accuracy is a poor lead metric when one class is rare: a model that never predicts the rare class can still look accurate.
 
 ## Classification metrics
@@ -34,6 +36,8 @@ When the positive class is rare:
 Resample **training data only**. Validation and test sets must keep the real class balance, or the score describes a world that does not exist.
 
 The decision threshold is separate from training. A model can output a probability; 0.5 is only a default cut-off. Choose the threshold on validation data, using the cost of each error and the number of cases a team can actually handle.
+
+<ThresholdExplorer />
 
 ## Tuning without leakage
 

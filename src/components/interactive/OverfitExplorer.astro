@@ -1,0 +1,24 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="overfit"
+	title="Capacity, training loss, and validation loss"
+	help="The points come from a smooth curve plus noise. Raise the polynomial degree. Training loss can keep falling after validation loss has started to rise. That gap is overfitting."
+>
+	<div class="ix-row">
+		<label>
+			Polynomial degree
+			<input data-degree type="range" min="1" max="7" step="1" value="1" />
+		</label>
+		<p class="ix-status" data-degree-value>1</p>
+	</div>
+	<svg class="ix-plot" data-fit-plot viewBox="0 0 320 160" role="img" aria-label="Training points and the fitted curve"></svg>
+	<p data-fit-readout aria-live="polite"></p>
+</Explorable>
+
+<script>
+	import { mountOverfit } from './overfit-client';
+	mountOverfit();
+</script>

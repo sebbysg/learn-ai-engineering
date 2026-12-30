@@ -5,6 +5,8 @@ sidebar:
   order: 3
 ---
 
+import TerminalDrill from '../../../components/interactive/TerminalDrill.astro';
+
 This is the page for the usual first snag: a CSV (or any file) lands in Windows Downloads, and the work happens in Linux.
 
 There are two hops, and they are different:
@@ -153,5 +155,37 @@ hostname
 ```
 
 If `hostname` and the prompt still look like your laptop, you never left WSL. Connect to the workspace and look again.
+
+<TerminalDrill
+	id="drill-move"
+	title="Move the file on purpose"
+	drills={[
+		{
+			id: 'move-1',
+			situation: 'Copy sales.csv from Windows Downloads for user you into ~/data/sales.csv.',
+			mode: 'type',
+			accept: ['cp /mnt/c/Users/you/Downloads/sales.csv ~/data/sales.csv'],
+			hint: 'The source path starts at /mnt/c.',
+			explain: 'Copy from the Windows path into your Linux home, then work on the copy.',
+		},
+		{
+			id: 'move-2',
+			situation: 'You are in an Ubuntu folder and want File Explorer to open that folder.',
+			mode: 'pick',
+			accept: ['explorer.exe .'],
+			choices: ['explorer.exe .', 'open .', 'cd Downloads'],
+			hint: 'The Windows program name ends in .exe.',
+			explain: 'explorer.exe . opens the current Linux folder in File Explorer.',
+		},
+		{
+			id: 'move-3',
+			situation: 'After coder config-ssh, copy ~/data/sales.csv to the workspace host coder.my-workspace, into ~/data/sales.csv.',
+			mode: 'type',
+			accept: ['scp ~/data/sales.csv coder.my-workspace:~/data/sales.csv'],
+			hint: 'scp takes a local path and a host:path.',
+			explain: 'A laptop path does not reach the workspace. Copy the file, then check with ls on the workspace.',
+		},
+	]}
+/>
 
 Next: [VS Code Remote](/01-environment/vscode-remote/).

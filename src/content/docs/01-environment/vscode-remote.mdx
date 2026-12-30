@@ -5,6 +5,8 @@ sidebar:
   order: 4
 ---
 
+import TerminalDrill from '../../../components/interactive/TerminalDrill.astro';
+
 VS Code can edit files that are not on the Windows side of the laptop. The window looks the same. The label in the bottom-left corner tells you where the files and the terminal actually are.
 
 Install the **Windows** build of VS Code from [code.visualstudio.com](https://code.visualstudio.com/). The Linux tools then run in Ubuntu or on the remote workspace.
@@ -63,5 +65,37 @@ tmux attach -t work
 One trap: a tmux session keeps the environment it started with. After a workspace restart, rebuild, or rename, an old session can still hold stale variables. New windows inherit that old environment. If Git or the workspace agent suddenly fails after a restart, list sessions with `tmux ls`, stop work that matters, then `tmux kill-server` and reconnect.
 
 `echo $TMUX` is non-empty when you are inside tmux. For `screen`, check `echo $STY` and `screen -ls`.
+
+<TerminalDrill
+	id="drill-code"
+	title="Open the right window"
+	drills={[
+		{
+			id: 'code-1',
+			situation: 'You are in the Ubuntu project folder and want VS Code to open it on the Ubuntu side.',
+			mode: 'type',
+			accept: ['code .'],
+			hint: 'The command is the editor name plus the current folder.',
+			explain: 'After it opens, the bottom-left label should read WSL: Ubuntu.',
+		},
+		{
+			id: 'code-2',
+			situation: 'On the laptop, you want SSH host entries for your Coder workspaces.',
+			mode: 'pick',
+			accept: ['coder config-ssh'],
+			choices: ['coder config-ssh', 'git status', 'wsl --shutdown'],
+			hint: 'The Coder command writes SSH config.',
+			explain: 'Then VS Code can connect with Remote-SSH to the coder.workspace-name host.',
+		},
+		{
+			id: 'code-3',
+			situation: 'A long job must survive a closed browser tab on the workspace. Start a tmux session named work.',
+			mode: 'type',
+			accept: ['tmux new -s work'],
+			hint: 'tmux new takes a session name with -s.',
+			explain: 'Detach with Ctrl+B, then D. Reattach with tmux attach -t work.',
+		},
+	]}
+/>
 
 Next: [SSH keys](/01-environment/ssh-keys/).

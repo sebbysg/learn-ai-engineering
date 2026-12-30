@@ -5,6 +5,10 @@ sidebar:
   order: 1
 ---
 
+import GradientExplorer from '../../../components/interactive/GradientExplorer.astro';
+import OverfitExplorer from '../../../components/interactive/OverfitExplorer.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+
 Training repeats four ideas:
 
 1. Run the inputs through the current weights. That is the forward pass.
@@ -25,6 +29,20 @@ A single weight predicts `ŷ = w × x`, with squared error `L = (ŷ - y)²`. Let
 - Step: `w = 3 - 0.05 × (-16) = 3.8`. The new prediction is `7.6`, and the loss falls to `5.76`.
 
 With a learning rate of `0.5`, the same gradient would jump `w` to `11`, the prediction to `22`, and the loss to `144`. That one calculation is why the learning rate matters.
+
+<GradientExplorer />
+
+<Stepper
+	id="train-loop"
+	title="One turn of the training loop"
+	help="Step through the four jobs. Backpropagation computes the slopes. The optimiser step is what changes the weights."
+	steps={[
+		{ title: 'Forward pass', body: 'Run the inputs through the current weights and keep the prediction.' },
+		{ title: 'Loss', body: 'Turn the mistakes into one number. Without that number there is no direction to move.' },
+		{ title: 'Backward pass', body: 'Compute the gradient of the loss for each weight. This does not change the weights.' },
+		{ title: 'Optimiser step', body: 'Nudge every weight a small step against its gradient. The learning rate sets the step size.' },
+	]}
+/>
 
 ## The PyTorch loop
 
@@ -51,6 +69,8 @@ PyTorch adds new gradients to old ones on purpose. That lets you accumulate seve
 | Training loss falls smoothly but very slowly | Learning rate too low | Raise it stepwise |
 | Training loss jumps and ends worse than it started | Learning rate too high | Lower it by a factor of 3 to 10 |
 | Training loss keeps falling while validation loss rises | Overfitting | Early stopping, more data, regularisation, or a smaller model |
+
+<OverfitExplorer />
 
 Keep three splits: training to fit weights, validation to choose settings, test for one final estimate. If you pick the best of 40 settings by looking at the test score, that score is no longer a fair estimate.
 
