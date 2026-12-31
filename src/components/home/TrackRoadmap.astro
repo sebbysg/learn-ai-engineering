@@ -1,0 +1,291 @@
+---
+const tracks = [
+	{
+		id: 'foundations',
+		tag: 'Track 1 · Modules 1–5',
+		title: 'Engineering & ML Foundations',
+		summary: 'Build a reliable Linux workflow, clean Python habits, classical ML discipline, and core neural net intuition.',
+		tone: 'teal',
+		capstone: { label: 'Foundations capstone', href: '/capstones/foundations/' },
+		modules: [
+			{ num: '01', title: 'Your developer environment', desc: 'Windows, WSL, Ubuntu, remote workspaces, and moving files.', href: '/01-environment/' },
+			{ num: '02', title: 'Python, environments and Git', desc: 'Python essentials, uv, notebooks, and a branch workflow.', href: '/02-python-git/' },
+			{ num: '03', title: 'Software engineering for AI', desc: 'Design, testing, debugging, review, and coding agents.', href: '/03-software-engineering/' },
+			{ num: '04', title: 'Data wrangling and classical ML', desc: 'Tables, cleaning, splits, and models you can trust.', href: '/04-data-ml/' },
+			{ num: '05', title: 'Neural networks, vision and time series', desc: 'Training loops, overfitting, images, and forecasting.', href: '/05-neural-nets/' },
+		],
+	},
+	{
+		id: 'llm-apps',
+		tag: 'Track 2 · Modules 6–9',
+		title: 'Transformers, RAG & Evals',
+		summary: 'Understand how language models work under the hood, ground them in your own documents, and measure quality.',
+		tone: 'blue',
+		capstone: { label: 'LLM application capstone', href: '/capstones/llm-apps/' },
+		modules: [
+			{ num: '06', title: 'NLP and transformers', desc: 'Tokens, embeddings, cosine similarity, and attention.', href: '/06-nlp-transformers/' },
+			{ num: '07', title: 'Calling LLMs', desc: 'Prompts, sampling, cost, and reliable structured output.', href: '/07-calling-llms/' },
+			{ num: '08', title: 'Retrieval-augmented generation', desc: 'Chunking, search, reranking, and cited answers.', href: '/08-rag/' },
+			{ num: '09', title: 'Evaluating AI systems', desc: 'Golden sets, code checks, judges, and release gates.', href: '/09-evaluation/' },
+		],
+	},
+	{
+		id: 'production',
+		tag: 'Track 3 · Modules 10–13',
+		title: 'Agents, Safety & Production',
+		summary: 'Turn prototypes into safe, observable, budgeted systems that survive real traffic and showcase your work.',
+		tone: 'warm',
+		capstone: { label: 'Production capstone', href: '/capstones/production/' },
+		modules: [
+			{ num: '10', title: 'Agents and tool use', desc: 'Workflows, tool harnesses, budgets, and stopping rules.', href: '/10-agents/' },
+			{ num: '11', title: 'Safety, observability and cost', desc: 'Injection defence, permissions, traces, and cost per task.', href: '/11-safety-observability/' },
+			{ num: '12', title: 'MLOps, hosting and deployment', desc: 'Containers, data gates, prefill/decode, and VRAM budgets.', href: '/12-mlops/' },
+			{ num: '13', title: 'Scoping, system design and portfolio', desc: 'Turning a vague request into a testable architecture.', href: '/13-scoping/' },
+		],
+	},
+];
+
+const quickLinks = [
+	{ title: 'Interactive practice', desc: 'How explorables, step-throughs, drills, and Python cells work.', href: '/interactive/' },
+	{ title: 'Review missed questions', desc: 'Spaced repetition queue saved locally in your browser.', href: '/review/' },
+	{ title: 'Topic maps', desc: 'Four-level visual maps for every module.', href: '/topic-maps/' },
+	{ title: 'Reference & mock exams', desc: 'Glossary, formulas, flashcards, and timed practice exams.', href: '/reference/' },
+];
+---
+
+<section class="lae-tracks" aria-label="Learning tracks">
+	<div class="lae-track-grid">
+		{
+			tracks.map((track) => (
+				<article class={`lae-track-card lae-tone-${track.tone}`}>
+					<div class="lae-track-top">
+						<span class="lae-track-tag">{track.tag}</span>
+						<h3>{track.title}</h3>
+						<p class="lae-track-summary">{track.summary}</p>
+					</div>
+					<ol class="lae-module-list">
+						{track.modules.map((mod) => (
+							<li>
+								<a href={mod.href} class="lae-module-link">
+									<span class="lae-module-num">{mod.num}</span>
+									<span class="lae-module-text">
+										<strong>{mod.title}</strong>
+										<span>{mod.desc}</span>
+									</span>
+								</a>
+							</li>
+						))}
+					</ol>
+					<div class="lae-track-foot">
+						<a href={track.capstone.href} class="lae-capstone-link">
+							Build: {track.capstone.label} &rarr;
+						</a>
+					</div>
+				</article>
+			))
+		}
+	</div>
+
+	<div class="lae-hub-strip" aria-label="Practice and reference tools">
+		{
+			quickLinks.map((item) => (
+				<a href={item.href} class="lae-hub-card">
+					<strong>{item.title}</strong>
+					<span>{item.desc}</span>
+				</a>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.lae-tracks {
+		margin: 1.25rem 0 2rem;
+	}
+
+	.lae-track-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.15rem;
+	}
+
+	.lae-track-card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 0.9rem;
+		background: var(--sl-color-bg-nav);
+		overflow: hidden;
+		box-shadow: var(--lae-shadow-sm);
+		transition: transform 180ms var(--lae-ease), box-shadow 200ms var(--lae-ease), border-color 180ms var(--lae-ease);
+	}
+
+	.lae-track-card:hover {
+		box-shadow: var(--lae-shadow-md);
+	}
+
+	.lae-tone-teal {
+		--track-accent: var(--sl-color-accent);
+		--track-soft: var(--sl-color-accent-low);
+	}
+
+	.lae-tone-blue {
+		--track-accent: var(--lae-blue);
+		--track-soft: var(--lae-blue-soft);
+	}
+
+	.lae-tone-warm {
+		--track-accent: var(--lae-warm);
+		--track-soft: var(--lae-warm-soft);
+	}
+
+	.lae-track-top {
+		padding: 1.1rem 1.25rem 0.9rem;
+		border-top: 4px solid var(--track-accent);
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+	}
+
+	.lae-track-tag {
+		display: inline-block;
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		padding: 0.14rem 0.55rem;
+		border-radius: 999px;
+		background: var(--track-soft);
+		color: var(--track-accent);
+	}
+
+	.lae-track-top h3 {
+		margin: 0.5rem 0 0.3rem;
+		font-size: 1.18rem;
+		color: var(--sl-color-white);
+	}
+
+	.lae-track-summary {
+		margin: 0;
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+
+	.lae-module-list {
+		list-style: none;
+		margin: 0;
+		padding: 0.55rem 0.7rem;
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	.lae-module-list li {
+		margin: 0;
+	}
+
+	.lae-module-link {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.75rem;
+		padding: 0.55rem 0.6rem;
+		border-radius: 0.55rem;
+		text-decoration: none;
+		transition: background-color 150ms var(--lae-ease), transform 150ms var(--lae-ease);
+	}
+
+	.lae-module-link:hover {
+		background: var(--sl-color-black);
+		transform: translateX(3px);
+	}
+
+	.lae-module-num {
+		flex: 0 0 auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.85rem;
+		height: 1.85rem;
+		border-radius: 0.45rem;
+		font-size: 0.78rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		background: var(--track-soft);
+		color: var(--track-accent);
+		margin-top: 0.1rem;
+	}
+
+	.lae-module-text {
+		display: grid;
+		gap: 0.12rem;
+	}
+
+	.lae-module-text strong {
+		color: var(--sl-color-white);
+		font-size: 0.95rem;
+		line-height: 1.3;
+	}
+
+	.lae-module-text span {
+		color: var(--sl-color-gray-2);
+		font-size: 0.86rem;
+		line-height: 1.4;
+	}
+
+	.lae-track-foot {
+		margin-top: auto;
+		padding: 0.75rem 1.25rem;
+		border-top: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+
+	.lae-capstone-link {
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--track-accent);
+		text-decoration: none;
+	}
+
+	.lae-capstone-link:hover {
+		text-decoration: underline;
+	}
+
+	.lae-hub-strip {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem;
+		margin-top: 1.1rem;
+	}
+
+	@media (max-width: 36rem) {
+		.lae-hub-strip {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.lae-hub-card {
+		display: grid;
+		gap: 0.25rem;
+		padding: 0.85rem 1rem;
+		border-radius: 0.7rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		text-decoration: none;
+		box-shadow: var(--lae-shadow-sm);
+		transition: border-color 160ms var(--lae-ease), transform 150ms var(--lae-ease), box-shadow 180ms var(--lae-ease);
+	}
+
+	.lae-hub-card:hover {
+		border-color: var(--sl-color-accent);
+		transform: translateY(-2px);
+		box-shadow: var(--lae-shadow-md);
+	}
+
+	.lae-hub-card strong {
+		font-size: 0.92rem;
+		color: var(--sl-color-white);
+	}
+
+	.lae-hub-card span {
+		font-size: 0.82rem;
+		line-height: 1.4;
+		color: var(--sl-color-gray-2);
+	}
+</style>

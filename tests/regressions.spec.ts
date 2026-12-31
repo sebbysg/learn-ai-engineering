@@ -95,7 +95,7 @@ test('the VRAM budget converts weights to GiB', async ({ page }) => {
 	await expect(page.locator('[data-vram-result]')).toContainText('Estimated users: 15');
 });
 
-for (const route of ['/12-mlops/hosting-a-model/', '/reference/formulas/']) {
+for (const route of ['/', '/08-rag/', '/12-mlops/hosting-a-model/', '/reference/formulas/']) {
 	test(`${route} does not widen a phone screen`, async ({ page }) => {
 		await page.setViewportSize({ width: 375, height: 750 });
 		await page.goto(route);
@@ -103,3 +103,26 @@ for (const route of ['/12-mlops/hosting-a-model/', '/reference/formulas/']) {
 		expect(width).toBeLessThanOrEqual(375);
 	});
 }
+
+test('home path finder updates recommendation as skills are ticked', async ({ page }) => {
+	await page.goto('/');
+	const title = page.locator('[data-finder-title]');
+	await expect(title).toContainText('Module 1');
+	await page.locator('[data-finder-idx="0"]').check();
+	await page.locator('[data-finder-idx="1"]').check();
+	await expect(title).toContainText('Module 2');
+	await page.locator('[data-finder-reset]').click();
+	await expect(title).toContainText('Module 1');
+});
+
+test('diagram frame expands, closes on Escape, and syncs theme', async ({ page }) => {
+	await page.goto('/08-rag/');
+	const frame = page.locator('[data-diagram-frame]').first();
+	const expand = frame.locator('[data-diagram-expand]');
+	const iframe = frame.locator('[data-diagram-iframe]');
+	await expect(iframe).toHaveAttribute('src', /theme=(light|dark)/);
+	await expand.click();
+	await expect(frame).toHaveAttribute('data-expanded', 'true');
+	await page.keyboard.press('Escape');
+	await expect(frame).toHaveAttribute('data-expanded', 'false');
+});

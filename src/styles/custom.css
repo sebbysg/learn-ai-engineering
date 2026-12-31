@@ -1,34 +1,99 @@
 @import 'katex/dist/katex.min.css';
 @import './interactive.css';
 
-/* Neutral accent only. Leave Starlight’s gray, white, and black tokens alone
-   so light and dark text stay readable. */
+/* Warm, friendly neutral palette (deep teal + warm terracotta highlight).
+   Leaves Starlight's core gray/white/black contrast tokens readable in both themes. */
 :root {
-	--sl-color-accent-low: #d9e4ee;
-	--sl-color-accent: #3d5a73;
-	--sl-color-accent-high: #1e3344;
-	--sl-content-width: 48rem;
+	--sl-color-accent-low: #ddf2ef;
+	--sl-color-accent: #0f766e;
+	--sl-color-accent-high: #114b46;
+	--sl-content-width: 50rem;
+
+	--lae-warm: #c2592b;
+	--lae-warm-soft: #fdf2eb;
+	--lae-warm-border: #ebbda2;
+	--lae-blue: #25638b;
+	--lae-blue-soft: #eaf4fa;
+	--lae-surface: var(--sl-color-bg-nav);
+	--lae-surface-raised: var(--sl-color-black);
+	--lae-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+	--lae-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07), 0 12px 28px rgba(15, 23, 42, 0.06);
+	--lae-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-theme='dark'] {
-	--sl-color-accent-low: #1b2c3a;
-	--sl-color-accent: #9bb4c7;
-	--sl-color-accent-high: #d7e4ee;
+	--sl-color-accent-low: #123331;
+	--sl-color-accent: #3cb8ad;
+	--sl-color-accent-high: #ccf4ef;
+
+	--lae-warm: #f09567;
+	--lae-warm-soft: #2c1c14;
+	--lae-warm-border: #6b3b24;
+	--lae-blue: #6fb6e3;
+	--lae-blue-soft: #142633;
+	--lae-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.16);
+	--lae-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.28), 0 14px 30px rgba(0, 0, 0, 0.22);
 }
 
+html {
+	scroll-behavior: smooth;
+}
+
+/* Crisp heading tracking and refined prose rhythm */
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+	letter-spacing: -0.015em;
+}
+
+.sl-markdown-content a {
+	transition: color 160ms var(--lae-ease), text-decoration-color 160ms var(--lae-ease);
+}
+
+/* Sidebar link polish */
+nav.sidebar a {
+	transition: background-color 160ms var(--lae-ease), color 160ms var(--lae-ease);
+}
+
+/* Friendly disclosure / self-check reveal cards */
 .sl-markdown-content details {
 	border: 1px solid var(--sl-color-hairline-light);
-	border-radius: 0.4rem;
-	padding: 0.6rem 0.9rem;
-	margin: 1rem 0;
-	background: var(--sl-color-bg-nav);
+	border-radius: 0.65rem;
+	padding: 0.7rem 1rem;
+	margin: 1.1rem 0;
+	background: var(--lae-surface);
 	color: var(--sl-color-white);
+	box-shadow: var(--lae-shadow-sm);
+	transition: border-color 180ms var(--lae-ease), box-shadow 180ms var(--lae-ease);
+}
+
+.sl-markdown-content details:hover {
+	border-color: var(--sl-color-accent);
+}
+
+.sl-markdown-content details[open] {
+	border-color: var(--sl-color-accent);
 }
 
 .sl-markdown-content details summary {
 	cursor: pointer;
 	font-weight: 600;
 	color: var(--sl-color-white);
+	transition: color 160ms var(--lae-ease);
+}
+
+.sl-markdown-content details summary:hover {
+	color: var(--sl-color-accent-high);
+}
+
+.sl-markdown-content details[open] > :not(summary) {
+	animation: laeReveal 220ms var(--lae-ease) both;
+}
+
+/* Starlight aside warmth */
+.starlight-aside {
+	border-radius: 0.65rem;
+	box-shadow: var(--lae-shadow-sm);
 }
 
 /* Long formulas scroll inside their own box instead of widening the page. */
@@ -36,4 +101,28 @@
 	overflow-x: auto;
 	overflow-y: hidden;
 	padding-block: 0.25rem;
+}
+
+@keyframes laeReveal {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }

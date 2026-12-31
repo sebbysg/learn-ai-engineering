@@ -1,14 +1,23 @@
-<section class="ix" data-progress-dashboard>
-	<h2>Your progress</h2>
-	<p data-continue>Open a lesson and this panel will remember it.</p>
-	<p data-progress-summary>Progress is stored in this browser only.</p>
-	<div data-module-list></div>
-	<h3>Quiz scores</h3>
-	<div data-score-list></div>
-	<p>
-		Due review items are the missed questions waiting on <a href="/review/">Review missed questions</a>.
-	</p>
-	<div class="ix-row">
+<section class="ix progress-card" data-progress-dashboard>
+	<div class="progress-head">
+		<div>
+			<p class="ix-kicker">Your browser, your pace</p>
+			<h2>Your progress</h2>
+		</div>
+		<p class="progress-continue" data-continue>Open a lesson and this panel will remember it.</p>
+	</div>
+	<p class="progress-summary" data-progress-summary>Progress is stored in this browser only.</p>
+	<div class="progress-grid" data-module-list></div>
+	<details class="progress-scores-drawer">
+		<summary>Quiz scores &amp; review queue</summary>
+		<div class="progress-scores-body">
+			<div data-score-list></div>
+			<p class="ix-help">
+				Due review items are the missed questions waiting on <a href="/review/">Review missed questions</a>.
+			</p>
+		</div>
+	</details>
+	<div class="ix-row progress-actions">
 		<button type="button" data-export>Export progress</button>
 		<button type="button" data-import>Import progress</button>
 		<button type="button" data-reset>Reset progress</button>
@@ -16,6 +25,45 @@
 	</div>
 	<p class="ix-status" data-progress-status role="status"></p>
 </section>
+
+<style>
+	.progress-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 0.5rem 1rem;
+		margin-bottom: 0.5rem;
+	}
+	.progress-head h2 {
+		margin: 0;
+	}
+	.progress-continue {
+		margin: 0;
+		font-size: 0.92rem;
+		color: var(--ix-muted);
+	}
+	.progress-summary {
+		margin: 0.25rem 0 0.75rem;
+		font-weight: 500;
+	}
+	.progress-scores-drawer {
+		margin: 0.9rem 0 0.75rem;
+		background: var(--sl-color-black);
+		box-shadow: none;
+	}
+	.progress-scores-body {
+		margin-top: 0.65rem;
+	}
+	.progress-actions {
+		margin-bottom: 0.35rem;
+	}
+	.progress-actions button {
+		height: 2.35rem;
+		font-size: 0.88rem;
+		padding: 0.35rem 0.75rem;
+	}
+</style>
 
 <script>
 	import { mountDashboard, paintSidebar } from './progress-client';

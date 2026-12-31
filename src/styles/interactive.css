@@ -3,23 +3,30 @@
 	--ix-muted: var(--sl-color-gray-2);
 	--ix-line: var(--sl-color-hairline-light);
 	--ix-panel: var(--sl-color-bg-nav);
-	--ix-ok: #1b5e34;
-	--ix-bad: #8d2424;
-	--ix-ok-bg: #e5f4ea;
-	--ix-bad-bg: #f8e8e8;
-	margin: 1.4rem 0;
-	padding: 1rem;
+	--ix-ok: #14633a;
+	--ix-bad: #9f2626;
+	--ix-ok-bg: #e7f6ee;
+	--ix-bad-bg: #fcebeb;
+	margin: 1.5rem 0;
+	padding: 1.2rem 1.25rem;
 	border: 1px solid var(--ix-line);
-	border-radius: 0.55rem;
+	border-radius: 0.8rem;
 	background: var(--ix-panel);
 	color: var(--ix-text);
+	box-shadow: var(--lae-shadow-sm);
+	transition: border-color 200ms var(--lae-ease), box-shadow 200ms var(--lae-ease);
+}
+
+.ix:focus-within {
+	border-color: var(--sl-color-accent);
+	box-shadow: var(--lae-shadow-md);
 }
 
 :root[data-theme='dark'] .ix {
-	--ix-ok: #9ddeb4;
-	--ix-bad: #f0b0b0;
-	--ix-ok-bg: #163224;
-	--ix-bad-bg: #3a1c1c;
+	--ix-ok: #8fe3b2;
+	--ix-bad: #f6b0b0;
+	--ix-ok-bg: #133124;
+	--ix-bad-bg: #3b1c1c;
 }
 
 .ix h2,
@@ -39,11 +46,16 @@
 }
 
 .ix-kicker {
-	margin: 0 0 0.35rem;
-	font-size: 0.8rem;
-	letter-spacing: 0.04em;
+	display: inline-block;
+	margin: 0 0 0.45rem;
+	padding: 0.14rem 0.55rem;
+	border-radius: 999px;
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
 	text-transform: uppercase;
-	color: var(--ix-muted);
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-accent-high);
 }
 
 .ix-help,
@@ -54,9 +66,9 @@
 .ix-row {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.6rem;
+	gap: 0.65rem;
 	align-items: stretch;
-	margin: 0.8rem 0;
+	margin: 0.85rem 0;
 }
 
 .ix-row > label {
@@ -71,13 +83,21 @@
 
 .ix label:not(.ix-choice) {
 	display: grid;
-	gap: 0.25rem;
+	gap: 0.3rem;
 	font-weight: 600;
 }
 
 .ix input[type='range'] {
 	width: 100%;
 	min-height: 1.6rem;
+	accent-color: var(--sl-color-accent);
+	cursor: pointer;
+}
+
+.ix input[type='checkbox'],
+.ix input[type='radio'] {
+	accent-color: var(--sl-color-accent);
+	cursor: pointer;
 }
 
 .ix select,
@@ -85,12 +105,20 @@
 .ix input[type='text'],
 .ix textarea {
 	width: min(100%, 28rem);
-	padding: 0.45rem 0.55rem;
+	padding: 0.5rem 0.65rem;
 	border: 1px solid var(--ix-line);
-	border-radius: 0.35rem;
+	border-radius: 0.45rem;
 	background: var(--sl-color-black);
 	color: var(--ix-text);
 	font: inherit;
+	transition: border-color 160ms var(--lae-ease), box-shadow 160ms var(--lae-ease);
+}
+
+.ix select:hover,
+.ix input[type='number']:hover,
+.ix input[type='text']:hover,
+.ix textarea:hover {
+	border-color: var(--sl-color-accent);
 }
 
 .ix button,
@@ -101,16 +129,42 @@
 .ix button {
 	cursor: pointer;
 	border: 1px solid var(--sl-color-accent);
-	border-radius: 0.35rem;
-	padding: 0.45rem 0.75rem;
+	border-radius: 0.5rem;
+	padding: 0.45rem 0.9rem;
 	height: 2.75rem;
 	white-space: nowrap;
+	font-weight: 600;
 	background: var(--sl-color-accent-low);
-	color: var(--ix-text);
+	color: var(--sl-color-accent-high);
+	transition:
+		background-color 160ms var(--lae-ease),
+		color 160ms var(--lae-ease),
+		transform 120ms var(--lae-ease),
+		box-shadow 160ms var(--lae-ease),
+		border-color 160ms var(--lae-ease);
+}
+
+.ix button:hover:not([disabled]) {
+	background: var(--sl-color-accent);
+	color: var(--sl-color-black);
+	transform: translateY(-1px);
+	box-shadow: var(--lae-shadow-sm);
+}
+
+:root[data-theme='light'] .ix button:hover:not([disabled]),
+:root:not([data-theme='dark']) .ix button:hover:not([disabled]) {
+	color: #ffffff;
+}
+
+.ix button:active:not([disabled]) {
+	transform: translateY(0);
+	box-shadow: none;
 }
 
 .ix button:focus-visible,
 .ix input:focus-visible,
+.ix select:focus-visible,
+.ix textarea:focus-visible,
 .ix .ix-choice:focus-within {
 	outline: 2px solid var(--sl-color-accent);
 	outline-offset: 2px;
@@ -118,31 +172,50 @@
 
 .ix button[disabled] {
 	cursor: not-allowed;
-	opacity: 0.65;
+	opacity: 0.55;
+	transform: none;
+	box-shadow: none;
 }
 
 .ix label.ix-choice {
 	display: flex;
 	flex-direction: row;
-	gap: 0.55rem;
+	gap: 0.6rem;
 	align-items: flex-start;
-	margin: 0.35rem 0;
-	padding: 0.45rem 0.55rem;
+	margin: 0.4rem 0;
+	padding: 0.55rem 0.7rem;
 	border: 1px solid var(--ix-line);
-	border-radius: 0.35rem;
+	border-radius: 0.5rem;
+	background: var(--sl-color-black);
 	font-weight: 400;
+	cursor: pointer;
+	transition:
+		border-color 160ms var(--lae-ease),
+		background-color 160ms var(--lae-ease),
+		transform 140ms var(--lae-ease);
+}
+
+.ix label.ix-choice:hover {
+	border-color: var(--sl-color-accent);
+	background: var(--sl-color-accent-low);
+}
+
+.ix label.ix-choice:has(input:checked) {
+	border-color: var(--sl-color-accent);
+	background: var(--sl-color-accent-low);
 }
 
 .ix label.ix-choice input {
-	margin-top: 0.2rem;
+	margin-top: 0.22rem;
 	flex: 0 0 auto;
 }
 
 .ix-feedback {
-	margin-top: 0.7rem;
-	padding: 0.65rem 0.75rem;
-	border-radius: 0.35rem;
+	margin-top: 0.8rem;
+	padding: 0.75rem 0.9rem;
+	border-radius: 0.55rem;
 	border: 1px solid var(--ix-line);
+	animation: laeReveal 220ms var(--lae-ease) both;
 }
 
 .ix-feedback[data-tone='ok'] {
@@ -166,13 +239,13 @@
 .ix-matrix {
 	width: 100%;
 	border-collapse: collapse;
-	margin: 0.6rem 0;
+	margin: 0.65rem 0;
 }
 
 .ix-matrix th,
 .ix-matrix td {
 	border: 1px solid var(--ix-line);
-	padding: 0.35rem 0.5rem;
+	padding: 0.4rem 0.55rem;
 	text-align: left;
 }
 
@@ -181,32 +254,49 @@
 	height: auto;
 	background: var(--sl-color-black);
 	border: 1px solid var(--ix-line);
-	border-radius: 0.35rem;
+	border-radius: 0.5rem;
 }
 
 .ix-steps {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.4rem;
-	margin: 0.6rem 0;
+	gap: 0.45rem;
+	margin: 0.7rem 0;
 }
 
 .ix-pill {
 	border: 1px solid var(--ix-line);
 	border-radius: 999px;
-	padding: 0.15rem 0.55rem;
-	font-size: 0.85rem;
+	padding: 0.22rem 0.65rem;
+	font-size: 0.84rem;
+	cursor: pointer;
+	background: var(--sl-color-black);
+	transition:
+		background-color 180ms var(--lae-ease),
+		border-color 180ms var(--lae-ease),
+		color 180ms var(--lae-ease),
+		transform 140ms var(--lae-ease);
+}
+
+.ix-pill:hover {
+	border-color: var(--sl-color-accent);
 }
 
 .ix-pill[data-on='true'] {
 	border-color: var(--sl-color-accent);
 	background: var(--sl-color-accent-low);
+	color: var(--sl-color-accent-high);
+	font-weight: 600;
+}
+
+[data-step-panel]:not([hidden]) {
+	animation: laeReveal 220ms var(--lae-ease) both;
 }
 
 .ix pre.ix-term {
 	overflow-x: auto;
-	padding: 0.6rem 0.7rem;
-	border-radius: 0.35rem;
+	padding: 0.65rem 0.8rem;
+	border-radius: 0.5rem;
 	background: var(--sl-color-black);
 	color: var(--ix-text);
 }
@@ -217,9 +307,9 @@
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 0.92rem;
 	line-height: 1.45;
-	padding: 0.6rem;
+	padding: 0.65rem;
 	border: 1px solid var(--ix-line);
-	border-radius: 0.35rem;
+	border-radius: 0.45rem;
 	background: var(--sl-color-black);
 	color: var(--ix-text);
 	resize: vertical;
@@ -228,8 +318,8 @@
 .code-output pre,
 .code-table {
 	overflow-x: auto;
-	padding: 0.6rem 0.7rem;
-	border-radius: 0.35rem;
+	padding: 0.65rem 0.8rem;
+	border-radius: 0.45rem;
 	background: var(--sl-color-black);
 	color: var(--ix-text);
 	white-space: pre;
@@ -247,12 +337,44 @@
 	color: var(--ix-bad);
 }
 
+/* Lesson progress milestone styling */
+.lesson-progress {
+	display: grid;
+	gap: 0.7rem;
+}
+
+.lesson-progress > label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	cursor: pointer;
+	padding: 0.35rem 0.65rem;
+	width: fit-content;
+	border-radius: 0.5rem;
+	border: 1px solid transparent;
+	transition: background-color 180ms var(--lae-ease), border-color 180ms var(--lae-ease);
+}
+
+.lesson-progress > label:hover {
+	background: var(--sl-color-accent-low);
+}
+
+.lesson-progress:has(input:checked) {
+	border-color: var(--ix-ok);
+	background: var(--ix-ok-bg);
+}
+
+.lesson-progress:has(input:checked) > label {
+	color: var(--ix-ok);
+}
+
+/* Progress dashboard and animated meters */
 .progress-meter {
 	height: 0.55rem;
 	border-radius: 999px;
 	background: var(--sl-color-gray-5);
 	overflow: hidden;
-	min-width: 6rem;
+	min-width: 5rem;
 	flex: 1;
 }
 
@@ -261,29 +383,64 @@
 	display: block;
 	height: 100%;
 	width: 0;
-	background: var(--sl-color-accent);
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--sl-color-accent), var(--lae-warm));
+	transition: width 550ms var(--lae-ease);
+}
+
+.progress-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+	gap: 0.5rem 1.25rem;
+	margin: 0.75rem 0;
 }
 
 .progress-row {
 	display: flex;
 	gap: 0.6rem;
 	align-items: center;
-	margin: 0.35rem 0;
+	margin: 0;
+	padding: 0.3rem 0.45rem;
+	border-radius: 0.45rem;
+	transition: background-color 150ms var(--lae-ease);
+}
+
+.progress-row:hover {
+	background: var(--sl-color-black);
 }
 
 .progress-row a {
-	min-width: 9rem;
+	min-width: 9.25rem;
+	font-size: 0.9rem;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.progress-row a:hover {
+	text-decoration: underline;
+}
+
+.progress-row > span:last-child {
+	font-size: 0.82rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--ix-muted);
+	min-width: 2.2rem;
+	text-align: right;
 }
 
 .nav-progress {
-	font-size: 0.75rem;
-	color: var(--sl-color-gray-2);
+	font-size: 0.72rem;
+	font-variant-numeric: tabular-nums;
+	padding: 0.05rem 0.38rem;
+	border-radius: 999px;
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-accent-high);
 }
 
 .draft-badge {
 	display: inline-block;
 	margin-right: 0.35rem;
-	padding: 0.05rem 0.4rem;
+	padding: 0.05rem 0.45rem;
 	border: 1px solid var(--sl-color-accent);
 	border-radius: 999px;
 	font-size: 0.75rem;
@@ -295,9 +452,10 @@
 .exam-card,
 .exam-review {
 	margin: 0.8rem 0;
-	padding: 0.7rem;
+	padding: 0.85rem;
 	border: 1px solid var(--ix-line);
-	border-radius: 0.4rem;
+	border-radius: 0.55rem;
+	background: var(--sl-color-black);
 }
 
 .exam select {
@@ -315,7 +473,7 @@
 
 @media (max-width: 40rem) {
 	.ix {
-		padding: 0.8rem;
+		padding: 0.95rem;
 	}
 
 	.ix-row {
@@ -326,5 +484,9 @@
 	.ix input[type='text'] {
 		width: 100%;
 		min-height: 2rem;
+	}
+
+	.progress-grid {
+		grid-template-columns: 1fr;
 	}
 }
