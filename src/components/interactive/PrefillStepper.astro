@@ -5,11 +5,111 @@ import Stepper from './Stepper.astro';
 <Stepper
 	id="prefill"
 	title="Prefill, then decode"
-	help="Prefill reads the whole prompt and fills the cache. Decode writes one token at a time."
+	help="Prefill reads the whole prompt in parallel and fills the KV cache. Decode writes one token at a time."
 	steps={[
 		{ title: 'Prefill', body: 'The server reads every prompt token and fills the key-value cache. This phase is usually limited by compute. It shows up as time to first token.' },
 		{ title: 'First token', body: 'The first output token can be returned. A long wait before this point is often queueing or prefill.' },
 		{ title: 'Decode', body: 'Each later step reads the weights and writes one token. This phase is usually limited by memory bandwidth. It shows up as time between tokens.' },
 		{ title: 'Batching', body: 'One read of the weights can produce a token for every request in the batch, which is why batching helps decode.' },
 	]}
-/>
+>
+	<div class="ix-prefill-stage" data-step-visual data-step="0" aria-hidden="true">
+		<svg class="ix-prefill-svg" data-prefill-svg viewBox="0 0 540 165" role="img" aria-label="Visual timeline comparing prefill, first token, decode, and batching"></svg>
+	</div>
+</Stepper>
+
+<style>
+	.ix-prefill-stage {
+		margin-top: 0.75rem;
+		padding: 0.85rem;
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+	.ix-prefill-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-stepper="prefill"]');
+	const visual = root?.querySelector<HTMLElement>('[data-step-visual]');
+	const svg = visual?.querySelector<SVGSVGElement>('[data-prefill-svg]');
+	if (root && visual && svg) {
+		const paint = () => {
+			const step = Number(visual.dataset.step || '0');
+			const promptTokens = ['Sys', 'Docs', 'User', 'Q1', 'Q2', 'Q3'];
+			const outTokens = ['The', 'policy', 'allows', '18'];
+
+			if (step === 3) {
+				svg.innerHTML = `
+					<text x="16" y="22" fill="var(--sl-color-accent)" font-size="11" font-weight="700" font-family="system-ui, sans-serif">BATCHING DURING DECODE — 1 WEIGHT READ SERVES 4 USERS AT ONCE</text>
+					<rect x="16" y="42" width="124" height="96" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="2" />
+					<text x="78" y="84" text-anchor="middle" fill="var(--sl-color-white)" font-size="12" font-weight="700" font-family="system-ui, sans-serif">Model Weights</text>
+					<text x="78" y="102" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10" font-family="system-ui, sans-serif">Read once per tick</text>
+					${[0, 1, 2, 3]
+						.map((u) => {
+							const y = 38 + u * 28;
+							return `
+								<line x1="142" y1="90" x2="196" y2="${y + 11}" stroke="var(--lae-warm)" stroke-width="2" />
+								<rect x="200" y="${y}" width="110" height="22" rx="6" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+								<text x="255" y="${y + 14.5}" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10" font-family="ui-monospace, monospace">User ${u + 1} KV cache</text>
+								<line x1="312" y1="${y + 11}" x2="348" y2="${y + 11}" stroke="var(--sl-color-accent)" stroke-width="1.8" />
+								<rect x="352" y="${y}" width="166" height="22" rx="6" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+								<text x="435" y="${y + 14.5}" text-anchor="middle" fill="var(--lae-warm)" font-size="10" font-weight="700" font-family="ui-monospace, monospace">+1 new token (same step)</text>
+							`;
+						})
+						.join('')}
+				`;
+				return;
+			}
+
+			const promptSvg = promptTokens
+				.map((t, i) => {
+					const x = 18 + i * 40;
+					const lit = step === 0;
+					return `<rect x="${x}" y="38" width="34" height="28" rx="6" fill="${lit ? 'var(--sl-color-accent)' : 'var(--sl-color-accent-low)'}" stroke="var(--sl-color-accent)" stroke-width="1.4" />
+						<text x="${x + 17}" y="56" text-anchor="middle" fill="${lit ? '#ffffff' : 'var(--sl-color-white)'}" font-size="10" font-weight="700" font-family="ui-monospace, monospace">${t}</text>`;
+				})
+				.join('');
+
+			const visibleOut = step === 0 ? 0 : step === 1 ? 1 : outTokens.length;
+			const outSvg = outTokens
+				.map((t, i) => {
+					const x = 282 + i * 60;
+					const shown = i < visibleOut;
+					const isNewest = i === visibleOut - 1;
+					return `<rect x="${x}" y="38" width="52" height="28" rx="6" fill="${shown ? (isNewest ? 'var(--lae-warm)' : 'var(--lae-warm-soft)') : 'var(--sl-color-bg-nav)'}" stroke="${shown ? 'var(--lae-warm)' : 'var(--sl-color-hairline-light)'}" stroke-dasharray="${shown ? '' : '3 3'}" stroke-width="1.5" />
+						<text x="${x + 26}" y="56" text-anchor="middle" fill="${shown ? (isNewest ? '#ffffff' : 'var(--lae-warm)') : 'var(--sl-color-gray-3)'}" font-size="10" font-weight="700" font-family="ui-monospace, monospace">${shown ? t : '…'}</text>`;
+				})
+				.join('');
+
+			const ttftLine =
+				step >= 1
+					? `<line x1="268" y1="22" x2="268" y2="104" stroke="var(--lae-warm)" stroke-width="2" stroke-dasharray="4 3" />
+						<rect x="234" y="4" width="68" height="16" rx="8" fill="var(--lae-warm)" />
+						<text x="268" y="15" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">TTFT</text>`
+					: '';
+
+			const kvWidth = step === 0 ? 228 : step === 1 ? 268 : 420;
+			const bottleneck = step === 0 ? 'Compute-bound (parallel matrix multiply across all prompt tokens)' : step === 1 ? 'First token emitted — user starts seeing text stream' : 'Memory-bandwidth-bound (re-reading weights once per generated token)';
+
+			svg.innerHTML = `
+				<text x="18" y="28" fill="var(--sl-color-accent)" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">PREFILL (parallel)</text>
+				<text x="312" y="28" fill="var(--lae-warm)" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">DECODE (1 token / step)</text>
+				${promptSvg}
+				${outSvg}
+				${ttftLine}
+				<text x="18" y="96" fill="var(--sl-color-gray-2)" font-size="10" font-weight="600" font-family="system-ui, sans-serif">KV Cache memory</text>
+				<rect x="18" y="104" width="504" height="14" rx="7" fill="var(--sl-color-gray-5)" />
+				<rect x="18" y="104" width="${kvWidth}" height="14" rx="7" fill="${step === 0 ? 'var(--sl-color-accent)' : 'var(--lae-warm)'}" />
+				<text x="18" y="144" fill="var(--sl-color-white)" font-size="11" font-weight="600" font-family="system-ui, sans-serif">${bottleneck}</text>
+			`;
+		};
+
+		root.addEventListener('stepper-change', paint);
+		paint();
+	}
+</script>

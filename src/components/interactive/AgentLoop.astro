@@ -11,13 +11,84 @@ import Explorable from './Explorable.astro';
 		<label>Step budget <input data-loop-budget type="range" min="1" max="5" step="1" value="2" /></label>
 		<p class="ix-status" data-loop-budget-value>2</p>
 	</div>
+
+	<div class="ix-loop-visual" aria-hidden="true">
+		<svg class="ix-loop-svg" data-loop-svg viewBox="0 0 520 124" role="img" aria-label="Agent loop diagram: Think, Call Tool, Observe, or Final Answer"></svg>
+		<div class="ix-budget-bar">
+			<span class="ix-budget-label">Budget used:</span>
+			<div class="ix-budget-slots" data-loop-slots></div>
+		</div>
+	</div>
+
 	<p data-loop-status aria-live="polite"></p>
-	<ol data-loop-log></ol>
+	<ol class="ix-loop-log" data-loop-log></ol>
 	<div class="ix-row">
 		<button type="button" data-loop-step>Take one step</button>
 		<button type="button" data-loop-reset>Reset</button>
 	</div>
 </Explorable>
+
+<style>
+	.ix-loop-visual {
+		margin: 0.75rem 0;
+		padding: 0.8rem;
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+	.ix-loop-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.ix-budget-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		margin-top: 0.6rem;
+		padding-top: 0.55rem;
+		border-top: 1px solid var(--sl-color-hairline-light);
+	}
+	.ix-budget-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--ix-muted);
+	}
+	.ix-budget-slots {
+		display: flex;
+		gap: 0.35rem;
+		flex: 1;
+	}
+	.ix-budget-slots :global(.budget-slot) {
+		height: 0.55rem;
+		flex: 1;
+		border-radius: 999px;
+		background: var(--sl-color-gray-5);
+		transition: background-color 220ms var(--lae-ease);
+	}
+	.ix-budget-slots :global(.budget-slot[data-state='used']) {
+		background: var(--sl-color-accent);
+	}
+	.ix-budget-slots :global(.budget-slot[data-state='ok']) {
+		background: var(--ix-ok);
+	}
+	.ix-budget-slots :global(.budget-slot[data-state='capped']) {
+		background: var(--ix-bad);
+	}
+	.ix-loop-log {
+		display: grid;
+		gap: 0.4rem;
+		padding-left: 1.25rem;
+	}
+	.ix-loop-log :global(li) {
+		padding: 0.45rem 0.65rem;
+		border-radius: 0.45rem;
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-hairline-light);
+		font-size: 0.9rem;
+		animation: laeReveal 200ms var(--lae-ease) both;
+	}
+</style>
 
 <script>
 	import { mountLoop } from './agent-loop-client';

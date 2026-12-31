@@ -36,53 +36,161 @@ const steps = [
 <Stepper
 	id="git-branch"
 	title="Branch, review, and land a change"
-	help="Use Next and Back, or the arrow keys while this panel is focused. The labels move. The files are snapshots, not copies of a folder."
+	help="Use Next and Back, click any step pill, or use the arrow keys while this panel is focused. The labels move; commits are immutable snapshots."
 	steps={steps}
 >
-	<div class="ix-git" data-step-visual data-step="0" aria-hidden="true">
-		<div><strong>main</strong>: <span data-git-main>A</span></div>
-		<div><strong>fix-sales-path</strong>: <span data-git-branch>not created</span></div>
-		<div><strong>review</strong>: <span data-git-review>none</span></div>
+	<div class="ix-git-stage" data-step-visual data-step="0">
+		<svg class="ix-git-svg" viewBox="0 0 540 195" role="img" aria-label="Animated Git commit graph showing branches and merge">
+			<!-- Lanes -->
+			<line x1="36" y1="62" x2="504" y2="62" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 5" stroke-width="1.2" />
+			<line x1="36" y1="138" x2="504" y2="138" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 5" stroke-width="1.2" />
+			<text x="14" y="66" fill="var(--sl-color-gray-2)" font-size="10" font-weight="600" font-family="ui-monospace, monospace">main</text>
+			<text x="14" y="142" fill="var(--sl-color-gray-2)" font-size="10" font-weight="600" font-family="ui-monospace, monospace">feat</text>
+
+			<!-- Edges -->
+			<path class="git-edge" data-git-edge="ab" d="M 96 62 C 142 62, 152 138, 210 138" fill="none" stroke="var(--lae-blue)" stroke-width="3" stroke-linecap="round" />
+			<path class="git-edge" data-git-edge="ac" d="M 96 62 L 296 62" fill="none" stroke="var(--sl-color-accent)" stroke-width="3" stroke-linecap="round" />
+			<path class="git-edge" data-git-edge="bd" d="M 210 138 L 418 138" fill="none" stroke="var(--lae-blue)" stroke-width="3" stroke-linecap="round" />
+			<path class="git-edge" data-git-edge="cd" d="M 296 62 C 356 62, 366 138, 418 138" fill="none" stroke="var(--lae-warm)" stroke-width="3" stroke-linecap="round" />
+
+			<!-- Commit Nodes -->
+			<g class="git-node" data-git-node="A" transform="translate(96 62)">
+				<circle r="16" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="3" />
+				<text text-anchor="middle" dy="5" fill="var(--sl-color-white)" font-size="13" font-weight="700" font-family="ui-monospace, monospace">A</text>
+			</g>
+			<g class="git-node" data-git-node="B" transform="translate(210 138)">
+				<circle r="16" fill="var(--sl-color-black)" stroke="var(--lae-blue)" stroke-width="3" />
+				<text text-anchor="middle" dy="5" fill="var(--sl-color-white)" font-size="13" font-weight="700" font-family="ui-monospace, monospace">B</text>
+			</g>
+			<g class="git-node" data-git-node="C" transform="translate(296 62)">
+				<circle r="16" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="3" />
+				<text text-anchor="middle" dy="5" fill="var(--sl-color-white)" font-size="13" font-weight="700" font-family="ui-monospace, monospace">C</text>
+			</g>
+			<g class="git-node" data-git-node="D" transform="translate(418 138)">
+				<circle r="17" fill="var(--sl-color-black)" stroke="var(--lae-warm)" stroke-width="3.2" />
+				<text text-anchor="middle" dy="5" fill="var(--sl-color-white)" font-size="13" font-weight="700" font-family="ui-monospace, monospace">D</text>
+			</g>
+
+			<!-- Sliding Branch Pointers -->
+			<g class="git-ptr" data-ptr-main transform="translate(96 22)">
+				<rect x="-26" y="-12" width="52" height="22" rx="6" fill="var(--sl-color-accent)" />
+				<text text-anchor="middle" dy="3" fill="#ffffff" font-size="11" font-weight="700" font-family="ui-monospace, monospace">main</text>
+				<path d="M 0 10 L 0 22" stroke="var(--sl-color-accent)" stroke-width="2" />
+			</g>
+
+			<g class="git-ptr" data-ptr-branch transform="translate(96 176)">
+				<rect x="-56" y="-11" width="112" height="22" rx="6" fill="var(--lae-blue)" />
+				<text text-anchor="middle" dy="3.5" fill="#ffffff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">fix-sales-path</text>
+			</g>
+
+			<g class="git-ptr" data-ptr-review transform="translate(210 102)">
+				<rect x="-34" y="-11" width="68" height="20" rx="10" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.4" />
+				<text data-ptr-review-text text-anchor="middle" dy="3" fill="var(--lae-warm)" font-size="10" font-weight="700" font-family="system-ui, sans-serif">PR open</text>
+			</g>
+		</svg>
+
+		<div class="ix-git-meta" aria-hidden="true">
+			<span><strong>main</strong>: <code data-git-main>A</code></span>
+			<span><strong>fix-sales-path</strong>: <code data-git-branch>not created</code></span>
+			<span><strong>review</strong>: <code data-git-review>none</code></span>
+		</div>
 	</div>
 </Stepper>
 
 <style>
-	.ix-git {
-		display: grid;
-		gap: 0.35rem;
-		margin-top: 0.6rem;
-		padding: 0.6rem 0.7rem;
-		border: 1px dashed var(--sl-color-hairline-light);
-		border-radius: 0.35rem;
+	.ix-git-stage {
+		margin-top: 0.75rem;
+		padding: 0.85rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 0.65rem;
+		background: var(--sl-color-black);
+	}
+
+	.ix-git-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.git-node,
+	.git-edge,
+	.git-ptr {
+		transition: transform 380ms var(--lae-ease), opacity 280ms var(--lae-ease);
+	}
+
+	.ix-git-stage [data-visible='false'] {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.ix-git-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+		margin-top: 0.65rem;
+		padding-top: 0.6rem;
+		border-top: 1px solid var(--sl-color-hairline-light);
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+	}
+
+	.ix-git-meta code {
+		color: var(--sl-color-white);
 	}
 </style>
 
 <script>
-	const visual = document.querySelector<HTMLElement>('[data-stepper="git-branch"] [data-step-visual]');
-	const main = visual?.querySelector('[data-git-main]');
-	const branch = visual?.querySelector('[data-git-branch]');
-	const review = visual?.querySelector('[data-git-review]');
-	const frames = [
-		{ main: 'A', branch: 'not created', review: 'none' },
-		{ main: 'A', branch: 'A', review: 'none' },
-		{ main: 'A', branch: 'B', review: 'none' },
-		{ main: 'A', branch: 'B', review: 'open on B' },
-		{ main: 'C', branch: 'B', review: 'open on B' },
-		{ main: 'C', branch: 'D (merge of B and C)', review: 'open on D' },
-		{ main: 'D', branch: 'deleted label', review: 'landed' },
-	];
+	const root = document.querySelector<HTMLElement>('[data-stepper="git-branch"]');
+	const visual = root?.querySelector<HTMLElement>('[data-step-visual]');
+	if (root && visual) {
+		const mainTxt = visual.querySelector('[data-git-main]');
+		const branchTxt = visual.querySelector('[data-git-branch]');
+		const reviewTxt = visual.querySelector('[data-git-review]');
+		const ptrMain = visual.querySelector<SVGGElement>('[data-ptr-main]');
+		const ptrBranch = visual.querySelector<SVGGElement>('[data-ptr-branch]');
+		const ptrReview = visual.querySelector<SVGGElement>('[data-ptr-review]');
+		const ptrReviewText = visual.querySelector('[data-ptr-review-text]');
 
-	const paint = () => {
-		if (!visual || !main || !branch || !review) return;
-		const frame = frames[Number(visual.dataset.step || '0')] ?? frames[0];
-		main.textContent = frame.main;
-		branch.textContent = frame.branch;
-		review.textContent = frame.review;
-	};
+		const node = (id: string) => visual.querySelector<SVGElement>(`[data-git-node="${id}"]`);
+		const edge = (id: string) => visual.querySelector<SVGElement>(`[data-git-edge="${id}"]`);
 
-	visual?.addEventListener('transitionend', paint);
-	const root = document.querySelector('[data-stepper="git-branch"]');
-	root?.addEventListener('click', () => queueMicrotask(paint));
-	root?.addEventListener('keydown', () => queueMicrotask(paint));
-	paint();
+		const frames = [
+			{ main: 'A', branch: 'not created', review: 'none', nodes: ['A'], edges: [], mainPos: 'translate(96 22)', branchPos: 'translate(96 102)', showBranch: false, showReview: false, reviewPos: 'translate(210 100)', reviewBadge: '' },
+			{ main: 'A', branch: 'A', review: 'none', nodes: ['A'], edges: [], mainPos: 'translate(96 22)', branchPos: 'translate(96 102)', showBranch: true, showReview: false, reviewPos: 'translate(210 100)', reviewBadge: '' },
+			{ main: 'A', branch: 'B', review: 'none', nodes: ['A', 'B'], edges: ['ab'], mainPos: 'translate(96 22)', branchPos: 'translate(210 176)', showBranch: true, showReview: false, reviewPos: 'translate(210 100)', reviewBadge: '' },
+			{ main: 'A', branch: 'B', review: 'open on B', nodes: ['A', 'B'], edges: ['ab'], mainPos: 'translate(96 22)', branchPos: 'translate(210 176)', showBranch: true, showReview: true, reviewPos: 'translate(210 100)', reviewBadge: 'PR open' },
+			{ main: 'C', branch: 'B', review: 'open on B', nodes: ['A', 'B', 'C'], edges: ['ab', 'ac'], mainPos: 'translate(296 22)', branchPos: 'translate(210 176)', showBranch: true, showReview: true, reviewPos: 'translate(210 100)', reviewBadge: 'PR open' },
+			{ main: 'C', branch: 'D (merge of B and C)', review: 'open on D', nodes: ['A', 'B', 'C', 'D'], edges: ['ab', 'ac', 'bd', 'cd'], mainPos: 'translate(296 22)', branchPos: 'translate(418 176)', showBranch: true, showReview: true, reviewPos: 'translate(418 98)', reviewBadge: 'PR updated' },
+			{ main: 'D', branch: 'deleted label', review: 'landed', nodes: ['A', 'B', 'C', 'D'], edges: ['ab', 'ac', 'bd', 'cd'], mainPos: 'translate(418 96)', branchPos: 'translate(418 176)', showBranch: false, showReview: true, reviewPos: 'translate(418 174)', reviewBadge: 'Merged ✓' },
+		];
+
+		const paint = () => {
+			const idx = Number(visual.dataset.step || '0');
+			const f = frames[idx] ?? frames[0];
+			if (mainTxt) mainTxt.textContent = f.main;
+			if (branchTxt) branchTxt.textContent = f.branch;
+			if (reviewTxt) reviewTxt.textContent = f.review;
+			for (const id of ['A', 'B', 'C', 'D']) {
+				const el = node(id);
+				if (el) el.dataset.visible = f.nodes.includes(id) ? 'true' : 'false';
+			}
+			for (const id of ['ab', 'ac', 'bd', 'cd']) {
+				const el = edge(id);
+				if (el) el.dataset.visible = f.edges.includes(id) ? 'true' : 'false';
+			}
+			if (ptrMain) ptrMain.setAttribute('transform', f.mainPos);
+			if (ptrBranch) {
+				ptrBranch.setAttribute('transform', f.branchPos);
+				ptrBranch.dataset.visible = f.showBranch ? 'true' : 'false';
+			}
+			if (ptrReview) {
+				ptrReview.setAttribute('transform', f.reviewPos);
+				ptrReview.dataset.visible = f.showReview ? 'true' : 'false';
+			}
+			if (ptrReviewText && f.reviewBadge) ptrReviewText.textContent = f.reviewBadge;
+		};
+
+		root.addEventListener('stepper-change', paint);
+		paint();
+	}
 </script>

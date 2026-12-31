@@ -5,11 +5,11 @@ import Explorable from './Explorable.astro';
 <Explorable
 	id="chunk"
 	title="Chunk size and overlap"
-	help="The splitter cuts by character count so you can see the trade. A real pipeline should split on headings first. Overlap repeats boundary text in the next chunk."
+	help="The splitter cuts by character count so you can see the trade. Highlighted warm bands show the repeated overlap text carried from the previous chunk."
 >
 	<label>
 		Document
-		<textarea data-chunk-text rows="5">Staff on probation may not claim dental benefits. After probation, dental claims need a receipt. Optical claims use form HR-27B.</textarea>
+		<textarea data-chunk-text rows="4">Staff on probation may not claim dental benefits. After probation, dental claims need a receipt. Optical claims use form HR-27B.</textarea>
 	</label>
 	<div class="ix-row">
 		<label>Chunk size <input data-chunk-size type="range" min="40" max="160" step="10" value="80" /></label>
@@ -17,8 +17,48 @@ import Explorable from './Explorable.astro';
 		<label>Overlap <input data-chunk-overlap type="range" min="0" max="40" step="5" value="10" /></label>
 		<p class="ix-status" data-chunk-overlap-value>10</p>
 	</div>
-	<ol data-chunk-list></ol>
+	<ol class="ix-chunk-cards" data-chunk-list></ol>
 </Explorable>
+
+<style>
+	.ix-chunk-cards {
+		list-style: none;
+		padding: 0;
+		margin: 0.7rem 0 0;
+		display: grid;
+		gap: 0.55rem;
+	}
+	.ix-chunk-cards :global(.chunk-card) {
+		padding: 0.65rem 0.85rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-left: 4px solid var(--sl-color-accent);
+		background: var(--sl-color-black);
+		font-size: 0.92rem;
+		line-height: 1.5;
+		animation: laeReveal 180ms var(--lae-ease) both;
+	}
+	.ix-chunk-cards :global(.chunk-card:nth-child(even)) {
+		border-left-color: var(--lae-blue);
+	}
+	.ix-chunk-cards :global(.chunk-head) {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.78rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--ix-muted);
+		margin-bottom: 0.25rem;
+	}
+	.ix-chunk-cards :global(.chunk-overlap) {
+		background: var(--lae-warm-soft);
+		color: var(--lae-warm);
+		padding: 0.05rem 0.25rem;
+		border-radius: 0.25rem;
+		font-weight: 600;
+	}
+</style>
 
 <script>
 	import { mountChunk } from './chunk-client';

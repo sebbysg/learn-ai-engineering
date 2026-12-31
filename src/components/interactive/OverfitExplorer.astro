@@ -5,7 +5,7 @@ import Explorable from './Explorable.astro';
 <Explorable
 	id="overfit"
 	title="Capacity, training loss, and validation loss"
-	help="The points come from a smooth curve plus noise. Raise the polynomial degree. Training loss can keep falling after validation loss has started to rise. That gap is overfitting."
+	help="The points come from a smooth curve plus noise. Raise the polynomial degree. Training loss keeps falling even after validation loss turns upward — that widening gap is overfitting."
 >
 	<div class="ix-row">
 		<label>
@@ -14,9 +14,49 @@ import Explorable from './Explorable.astro';
 		</label>
 		<p class="ix-status" data-degree-value>1</p>
 	</div>
-	<svg class="ix-plot" data-fit-plot viewBox="0 0 320 160" role="img" aria-label="Training points and the fitted curve"></svg>
+	<svg class="ix-plot" data-fit-plot viewBox="0 0 460 190" role="img" aria-label="Training points, validation points, and fitted polynomial curve"></svg>
+	<div class="ix-fit-bars" aria-hidden="true">
+		<div class="ix-fit-bar-row">
+			<span>Train MSE</span>
+			<div class="progress-meter"><span class="bar-train" data-bar-train></span></div>
+			<code data-val-train>0.000</code>
+		</div>
+		<div class="ix-fit-bar-row">
+			<span>Validation MSE</span>
+			<div class="progress-meter"><span class="bar-valid" data-bar-valid></span></div>
+			<code data-val-valid>0.000</code>
+		</div>
+	</div>
 	<p data-fit-readout aria-live="polite"></p>
 </Explorable>
+
+<style>
+	.ix-fit-bars {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0.75rem 0 0.6rem;
+	}
+	.ix-fit-bar-row {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-size: 0.88rem;
+	}
+	.ix-fit-bar-row > span:first-child {
+		min-width: 7rem;
+		font-weight: 600;
+	}
+	.ix-fit-bar-row > code {
+		min-width: 3.2rem;
+		text-align: right;
+	}
+	.bar-train {
+		background: var(--sl-color-accent) !important;
+	}
+	.bar-valid {
+		background: var(--lae-warm) !important;
+	}
+</style>
 
 <script>
 	import { mountOverfit } from './overfit-client';

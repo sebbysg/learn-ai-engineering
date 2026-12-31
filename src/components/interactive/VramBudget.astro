@@ -5,7 +5,7 @@ import Explorable from './Explorable.astro';
 <Explorable
 	id="vram"
 	title="VRAM budget"
-	help="Weights are paid once. The KV cache is paid per token. Everything is converted to GiB before dividing. This calculator uses the lesson formulas and is an estimate, not a measurement of a real GPU."
+	help="Weights are paid once. The KV cache is paid per token per concurrent user. Everything is converted to GiB before dividing. This calculator uses the lesson formulas and is an estimate, not a measurement of a real GPU."
 >
 	<div class="ix-row">
 		<label>Parameters, billions <input data-vram-params type="number" min="0.1" step="0.1" value="7" /></label>
@@ -23,8 +23,66 @@ import Explorable from './Explorable.astro';
 		<label>Context cap, tokens <input data-vram-ctx type="number" min="1" value="4096" /></label>
 		<label>Cache KiB per token <input data-vram-cache type="number" min="1" value="128" /></label>
 	</div>
+
+	<div class="ix-vram-box" aria-hidden="true">
+		<div class="ix-vram-track" data-vram-track>
+			<div class="vram-seg vram-weights" data-seg-weights></div>
+			<div class="vram-seg vram-overhead" data-seg-overhead></div>
+			<div class="vram-seg vram-kv" data-seg-kv></div>
+			<div class="vram-seg vram-headroom" data-seg-headroom></div>
+		</div>
+		<div class="ix-vram-legend" data-vram-legend></div>
+	</div>
+
 	<p data-vram-result aria-live="polite"></p>
 </Explorable>
+
+<style>
+	.ix-vram-box {
+		margin: 0.85rem 0;
+		padding: 0.85rem;
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+	.ix-vram-track {
+		display: flex;
+		height: 1.55rem;
+		border-radius: 0.45rem;
+		overflow: hidden;
+		background: var(--sl-color-gray-5);
+		border: 1px solid var(--sl-color-hairline-light);
+	}
+	.ix-vram-track[data-oom='true'] {
+		border-color: var(--ix-bad);
+	}
+	.vram-seg {
+		height: 100%;
+		margin-top: 0 !important;
+		transition: width 300ms var(--lae-ease);
+	}
+	.vram-weights { background: var(--sl-color-accent); }
+	.ix-vram-track[data-oom='true'] .vram-weights { background: var(--ix-bad); }
+	.vram-overhead { background: var(--sl-color-gray-3); }
+	.vram-kv { background: var(--lae-warm); }
+	.vram-headroom { background: transparent; }
+	.ix-vram-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem 1.1rem;
+		margin-top: 0.6rem;
+		font-size: 0.82rem;
+		color: var(--ix-muted);
+	}
+	.ix-vram-legend :global(.vram-dot) {
+		display: inline-block;
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 0.2rem;
+		margin-right: 0.35rem;
+		vertical-align: middle;
+	}
+</style>
 
 <script>
 	const root = document.querySelector<HTMLElement>('[data-explorable="vram"]');
@@ -32,14 +90,43 @@ import Explorable from './Explorable.astro';
 		if (!root) return;
 		const params = Number(root.querySelector<HTMLInputElement>('[data-vram-params]')?.value || 0);
 		const bytes = Number(root.querySelector<HTMLSelectElement>('[data-vram-bytes]')?.value || 2);
-		const mem = Number(root.querySelector<HTMLInputElement>('[data-vram-mem]')?.value || 0);
+		const mem = Math.max(0.1, Number(root.querySelector<HTMLInputElement>('[data-vram-mem]')?.value || 0));
 		const ctx = Number(root.querySelector<HTMLInputElement>('[data-vram-ctx]')?.value || 1);
 		const cacheKb = Number(root.querySelector<HTMLInputElement>('[data-vram-cache]')?.value || 1);
 		const weights = (params * 1e9 * bytes) / 1024 ** 3;
 		const perUser = (ctx * cacheKb) / (1024 * 1024);
-		const users = Math.max(0, Math.floor((mem * 0.9 - weights - 1) / perUser));
+		const usable = mem * 0.9;
+		const overhead = 1;
+		const users = Math.max(0, Math.floor((usable - weights - overhead) / perUser));
+		const kvTotal = users * perUser;
+		const oom = weights + overhead > usable;
+
+		const track = root.querySelector<HTMLElement>('[data-vram-track]');
+		const segW = root.querySelector<HTMLElement>('[data-seg-weights]');
+		const segO = root.querySelector<HTMLElement>('[data-seg-overhead]');
+		const segK = root.querySelector<HTMLElement>('[data-seg-kv]');
+		const legend = root.querySelector<HTMLElement>('[data-vram-legend]');
+
+		if (track) track.dataset.oom = oom ? 'true' : 'false';
+		const pctOf = (gb: number) => Math.max(0, Math.min(100, (gb / mem) * 100));
+		if (segW) segW.style.width = `${pctOf(weights).toFixed(1)}%`;
+		if (segO) segO.style.width = oom ? '0%' : `${pctOf(overhead).toFixed(1)}%`;
+		if (segK) segK.style.width = oom ? '0%' : `${pctOf(kvTotal).toFixed(1)}%`;
+		if (legend) {
+			legend.innerHTML = oom
+				? `<span><i class="vram-dot" style="background:var(--ix-bad)"></i><strong>OOM:</strong> Weights (${weights.toFixed(1)} GiB) + 1 GiB overhead exceed 90% usable VRAM (${usable.toFixed(1)} GiB).</span>`
+				: `
+					<span><i class="vram-dot" style="background:var(--sl-color-accent)"></i>Weights: ${weights.toFixed(1)} GiB</span>
+					<span><i class="vram-dot" style="background:var(--sl-color-gray-3)"></i>Overhead: 1.0 GiB</span>
+					<span><i class="vram-dot" style="background:var(--lae-warm)"></i>KV Cache (${users} users): ${kvTotal.toFixed(1)} GiB</span>
+					<span><i class="vram-dot" style="background:var(--sl-color-gray-5)"></i>10% safety buffer: ${(mem * 0.1).toFixed(1)} GiB</span>
+				`;
+		}
+
 		const result = root.querySelector('[data-vram-result]');
-		if (result) result.textContent = `Weights about ${weights.toFixed(1)} GiB. Cache per user about ${perUser.toFixed(2)} GiB. Estimated users: ${users}, after 90% utilisation and 1 GiB overhead.`;
+		if (result) {
+			result.textContent = `Weights about ${weights.toFixed(1)} GiB. Cache per user about ${perUser.toFixed(2)} GiB. Estimated users: ${users}, after 90% utilisation and 1 GiB overhead.`;
+		}
 	};
 	root?.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', paint));
 	paint();
