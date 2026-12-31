@@ -9,6 +9,7 @@ import {
 	touchLesson,
 	type ProgressStore,
 } from './progress-store';
+import type { ReviewStore } from './types';
 
 const MODULES: { id: string; label: string }[] = [
 	{ id: '01-environment', label: '1 · Environment' },
@@ -97,15 +98,33 @@ export function mountDashboard(): void {
 	file?.addEventListener('change', async () => {
 		const chosen = file.files?.[0];
 		if (!chosen) return;
+		const status = root.querySelector('[data-progress-status]');
+		const say = (message: string) => {
+			if (status) status.textContent = message;
+		};
 		try {
-			const parsed = JSON.parse(await chosen.text()) as { progress?: ProgressStore; review?: ReturnType<typeof loadStore> };
-			if (parsed.progress?.version === 1) saveProgress(parsed.progress);
-			if (parsed.review?.version === 1) saveStore(parsed.review);
-			paintDashboard(root);
-			paintSidebar();
+			const parsed = JSON.parse(await chosen.text()) as {
+				version?: number;
+				cards?: ReviewStore['cards'];
+				progress?: ProgressStore;
+				review?: ReviewStore;
+			} | null;
+			// The review page exports its store on its own, without the wrapper.
+			const review = parsed?.cards ? (parsed as ReviewStore) : parsed?.review;
+			const progress = parsed?.progress;
+			const hasProgress = progress?.version === 1 && typeof progress.lessons === 'object';
+			const hasReview = review?.version === 1 && typeof review.cards === 'object';
+			if (hasProgress) saveProgress(progress);
+			if (hasReview) saveStore(review);
+			if (hasProgress || hasReview) {
+				paintDashboard(root);
+				paintSidebar();
+				say(`Imported ${[hasProgress && 'lesson progress', hasReview && 'review questions'].filter(Boolean).join(' and ')}.`);
+			} else {
+				say('That file has no progress or review data in it.');
+			}
 		} catch {
-			const status = root.querySelector('[data-progress-status]');
-			if (status) status.textContent = 'That file could not be read as progress data.';
+			say('That file could not be read as progress data.');
 		}
 		file.value = '';
 	});

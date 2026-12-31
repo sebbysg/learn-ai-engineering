@@ -75,7 +75,7 @@ $$
 \text{cost} = \frac{(t_{\text{in}} - t_{\text{cached}})p_{\text{in}} + t_{\text{cached}}p_{\text{cached}} + t_{\text{out}}p_{\text{out}}}{1{,}000{,}000}
 $$
 
-Token counts times the price per million. Output tokens usually cost more than input tokens.
+Token counts times the price per million. Output tokens usually cost more than input tokens. This assumes the input count $t_{\text{in}}$ includes the cached tokens. Some providers report them separately, so check the usage fields first.
 
 ## Retrieval
 
@@ -97,7 +97,7 @@ $$
 \text{weights in GB} = \text{parameters in billions} \times \text{bytes per parameter}
 $$
 
-An 8 billion parameter model in bf16 is about $16$ GB of weights.
+An 8 billion parameter model in bf16 is about $16$ GB of weights. GPU memory is counted in GiB ($1024^3$ bytes), so compare it as $16 \times 10^9 / 1024^3 \approx 14.9$ GiB.
 
 $$
 \text{cache bytes per token} = 2 \times L \times H_{\text{KV}} \times d_{\text{head}} \times b

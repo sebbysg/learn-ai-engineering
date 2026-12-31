@@ -24,7 +24,7 @@ Separate investigation from implementation with the verbs you choose: "Reproduce
 ## Build it yourself
 
 :::tip[Exercise: rewrite a weak request]
-Rewrite: "Make the bao parser more robust. Use best practices."
+Rewrite: "Make the task parser more robust. Use best practices."
 :::
 
 <details>

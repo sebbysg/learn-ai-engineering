@@ -344,11 +344,11 @@ const llmQuestions: ExamQuestion[] = [
 		['c', 'Refusals should never be scored'],
 		['d', 'The golden set is too small to matter'],
 	], 'Match the check to the behaviour you care about.', '/09-evaluation/golden-sets-and-checks/', 'Golden sets and checks'),
-	q('l24', 'Evaluation', 'On 42 cases, a score moves from 80% to 84%. Why quote the counts?', 'd', [
+	q('l24', 'Evaluation', 'On 50 cases, a score moves from 80% to 84%. Why quote the counts?', 'd', [
 		['a', 'Percentages are illegal'],
 		['b', 'Counts hide the metric'],
-		['c', '42 is a prime number'],
-		['d', 'Each answer is worth about 2.4 points, so the move may be two answers'],
+		['c', '50 is a round number'],
+		['d', 'Each answer is worth 2 points, so the move is only two answers'],
 	], 'A small set makes a small percentage look more stable than it is.', '/09-evaluation/golden-sets-and-checks/', 'Golden sets and checks'),
 	q('l25', 'Evaluation', 'Overall judge agreement is high, but the judge misses most of the failures you care about. What should you report?', 'a', [
 		['a', 'Agreement on the failure slice, not only the overall rate'],

@@ -28,11 +28,16 @@ function mountOne(root: HTMLElement): void {
 	const start = root.querySelector<HTMLButtonElement>('[data-exam-start]');
 	const minutesSelect = root.querySelector<HTMLSelectElement>('[data-exam-minutes]');
 	if (!dataNode || !body || !clock || !start || !minutesSelect) return;
+	const announcer = root.querySelector('[data-exam-announce]');
+	const announce = (message: string) => {
+		if (announcer) announcer.textContent = message;
+	};
 	const exam = JSON.parse(dataNode.textContent || '{}') as Exam;
 	let answers: Record<string, string> = {};
 	let timer: number | undefined;
 	let endsAt = 0;
 	let submitted = false;
+	let warnings: number[] = [];
 
 	const stopTimer = () => {
 		if (timer) window.clearInterval(timer);
@@ -47,8 +52,11 @@ function mountOne(root: HTMLElement): void {
 		let score = 0;
 		const byTopic = new Map<string, { right: number; total: number }>();
 		body.replaceChildren();
-		const heading = el('h2', {}, 'Results');
+		const heading = el('h2', { tabindex: '-1' }, 'Results');
 		body.append(heading);
+		start.disabled = false;
+		start.textContent = 'Start again';
+		minutesSelect.disabled = false;
 
 		for (const question of exam.questions) {
 			const given = answers[question.id] ?? '';
@@ -76,6 +84,8 @@ function mountOne(root: HTMLElement): void {
 		}
 
 		body.append(el('p', {}, `Score: ${score} / ${exam.questions.length}.`));
+		heading.focus();
+		announce(`Exam submitted. Score ${score} out of ${exam.questions.length}.`);
 		const breakdown = el('div');
 		breakdown.append(el('h3', {}, 'By topic'));
 		for (const [topic, bucket] of byTopic) {
@@ -100,6 +110,11 @@ function mountOne(root: HTMLElement): void {
 	const tick = () => {
 		const left = endsAt - Date.now();
 		clock.textContent = `Time left: ${formatTime(left)}`;
+		// The visible clock is silent. Screen readers hear only these marks.
+		if (warnings.length > 0 && left <= warnings[0] * 60 * 1000) {
+			const mark = warnings.shift();
+			announce(`${mark} minute${mark === 1 ? '' : 's'} left.`);
+		}
 		if (left <= 0) submit();
 	};
 
@@ -108,6 +123,8 @@ function mountOne(root: HTMLElement): void {
 		answers = {};
 		const minutes = Number(minutesSelect.value) || exam.minutes;
 		endsAt = Date.now() + minutes * 60 * 1000;
+		warnings = [10, 5, 1].filter((mark) => mark < minutes);
+		announce(`Exam started. ${minutes} minutes.`);
 		start.disabled = true;
 		minutesSelect.disabled = true;
 		renderQuestions();

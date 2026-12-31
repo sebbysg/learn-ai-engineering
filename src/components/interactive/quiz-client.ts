@@ -1,4 +1,5 @@
-import { normalizeAnswer, rememberMiss } from './review-store';
+import { rememberMiss } from './review-store';
+import { explanationFor, isCorrect } from './quiz-logic';
 import { noteQuizResult } from './progress-client';
 import type { LessonQuiz, QuizQuestion } from './types';
 
@@ -19,15 +20,6 @@ function correctAnswer(question: QuizQuestion): { answer: string; answerLabel: s
 		return { answer: question.answer, answerLabel: text };
 	}
 	return { answer: question.accept[0], answerLabel: question.accept[0] };
-}
-
-function explanationFor(question: QuizQuestion, given: string, ok: boolean): string {
-	if (question.kind === 'fill') return ok ? question.whyRight : question.whyWrong;
-	const picked = question.choices.find((choice) => choice.id === given);
-	const right = question.choices.find((choice) => choice.id === question.answer);
-	if (ok) return right?.why ?? 'That matches the lesson.';
-	const wrongWhy = picked?.why ?? 'That choice does not match the lesson.';
-	return `${wrongWhy} The better answer is “${right?.text ?? question.answer}”. ${right?.why ?? ''}`.trim();
 }
 
 function mountOne(root: HTMLElement): void {
@@ -101,10 +93,7 @@ function mountOne(root: HTMLElement): void {
 			if (check.disabled) return;
 			const data = new FormData(form);
 			const given = String(data.get(question.id) ?? '');
-			const ok =
-				question.kind === 'choice'
-					? given === question.answer
-					: question.accept.some((answer) => normalizeAnswer(answer) === normalizeAnswer(given));
+			const ok = isCorrect(question, given);
 			if (ok) score += 1;
 			else {
 				misses += 1;

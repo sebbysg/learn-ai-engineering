@@ -99,7 +99,7 @@ const quizzes: LessonQuiz[] = [
 		href: '/01-environment/terminal-and-paths/',
 		title: 'Terminal basics and paths',
 		questions: [
-			choice('m1-term-1', '`ls` fails in a window whose prompt is `PS C:\\Users\\you>`. What is the likely cause?', 'b', [
+			choice('m1-term-1', '`ls -la` fails in a window whose prompt is `PS C:\\Users\\you>`. What is the likely cause?', 'b', [
 				['a', 'The file is hidden', 'A hidden file would still let ls run. The command itself failed.'],
 				['b', 'You are in PowerShell, not Ubuntu', 'Linux commands belong in the Ubuntu or workspace terminal.'],
 				['c', 'The disk is full', 'A full disk is not the first reading of this prompt.'],

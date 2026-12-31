@@ -28,7 +28,8 @@ const { exam } = Astro.props;
 	<div class="ix-row">
 		<button type="button" data-exam-start>Start exam</button>
 	</div>
-	<p class="ix-status" data-exam-clock role="timer" aria-live="polite"></p>
+	<p class="ix-status" data-exam-clock role="timer" aria-live="off"></p>
+	<p class="visually-hidden" data-exam-announce role="status"></p>
 	<div data-exam-body></div>
 </section>
 

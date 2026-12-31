@@ -5,7 +5,7 @@ import Explorable from './Explorable.astro';
 <Explorable
 	id="tokeniser"
 	title="Approximate tokeniser"
-	help="Type a sentence. This splitter is approximate: it breaks on spaces and punctuation, then cuts long pieces. A real model uses its own learned vocabulary, so the count here is only a first estimate."
+	help="Type a sentence. This splitter is approximate: it keeps a leading space with its word, groups digits in threes, and cuts only long words. A real model uses its own learned vocabulary, so the count here is only a first estimate."
 >
 	<label>
 		Sentence

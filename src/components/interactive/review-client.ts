@@ -1,5 +1,11 @@
 import { dueCards, exportStore, markReviewed, normalizeAnswer, resetStore, upcomingCount } from './review-store';
+import { allQuizzes } from '../../data/quizzes';
+import { explanationFor, isCorrect } from './quiz-logic';
 import type { ReviewCard } from './types';
+
+// Cards hold one answer. The quiz data holds every accepted answer, so use it
+// when the question still exists. Exam questions fall back to the card.
+const questions = new Map(allQuizzes().flatMap((quiz) => quiz.questions.map((question) => [question.id, question] as const)));
 
 function mountOne(root: HTMLElement): void {
 	if (root.dataset.ready === 'true') return;
@@ -80,10 +86,10 @@ function mountOne(root: HTMLElement): void {
 			event.preventDefault();
 			if (check.disabled) return;
 			const given = String(new FormData(form).get('answer') ?? '');
-			const ok =
-				card.kind === 'choice'
-					? given === card.answer
-					: normalizeAnswer(given) === normalizeAnswer(card.answer);
+			const question = questions.get(card.id);
+			const ok = question
+				? isCorrect(question, given)
+				: normalizeAnswer(given) === normalizeAnswer(card.answer);
 			markReviewed(card.id, ok);
 			feedback.hidden = false;
 			feedback.dataset.tone = ok ? 'ok' : 'bad';
@@ -93,7 +99,11 @@ function mountOne(root: HTMLElement): void {
 			verdict.textContent = ok ? 'Correct. ' : 'Not yet. ';
 			feedback.append(
 				verdict,
-				document.createTextNode(`${ok ? '' : `Answer: ${card.answerLabel}. `}${card.explanation}`),
+				document.createTextNode(
+					question
+						? explanationFor(question, given, ok)
+						: `${ok ? '' : `Answer: ${card.answerLabel}. `}${card.explanation}`,
+				),
 			);
 			check.disabled = true;
 			for (const input of form.querySelectorAll('input')) input.disabled = true;

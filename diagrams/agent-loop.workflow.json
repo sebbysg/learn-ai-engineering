@@ -21,7 +21,7 @@
     { "id": "run", "lane": "mcp", "col": 3, "type": "backend", "label": "MCP tool runs", "sublabel": "tools/call" },
     { "id": "observe", "lane": "host", "col": 4, "type": "backend", "label": "Observe result", "sublabel": "Append and repeat" },
     { "id": "answer", "lane": "host", "col": 5, "type": "frontend", "label": "Final answer", "sublabel": "No tool call" },
-    { "id": "denied", "lane": "EX", "col": 3, "type": "security", "label": "Denied", "sublabel": "No tool run" },
+    { "id": "denied", "lane": "EX", "col": 3, "type": "security", "label": "Denied", "sublabel": "Error goes back" },
     { "id": "budget", "lane": "EX", "col": 4, "type": "security", "label": "Budget stop", "sublabel": "Not completed" }
   ],
   "edges": [
@@ -31,9 +31,10 @@
     { "id": "e4", "from": "gate", "to": "run", "label": "Allowed", "variant": "emphasis" },
     { "id": "e5", "from": "run", "to": "observe", "label": "Result", "variant": "emphasis" },
     { "id": "e6", "from": "observe", "to": "think", "label": "Next step" },
-    { "id": "e7", "from": "observe", "to": "answer", "label": "Done", "variant": "emphasis" },
+    { "id": "e7", "from": "think", "to": "answer", "label": "No tool call", "variant": "emphasis" },
     { "id": "e8", "from": "gate", "to": "denied", "label": "Forbidden", "role": "error", "variant": "security" },
-    { "id": "e9", "from": "observe", "to": "budget", "label": "Cap hit", "role": "error", "variant": "security" }
+    { "id": "e9", "from": "observe", "to": "budget", "label": "Cap hit", "role": "error", "variant": "security" },
+    { "id": "e10", "from": "denied", "to": "observe", "label": "Error result" }
   ],
   "cards": [
     { "dot": "cyan", "title": "The model never runs the tool", "items": ["The harness validates arguments and checks permission from the session before the MCP server runs the tool."] },

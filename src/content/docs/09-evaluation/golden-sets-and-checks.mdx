@@ -19,7 +19,7 @@ An evaluation runs fixed inputs through your system and scores the outputs. It h
 
 Build the golden set by sampling, not by picking the easy cases. Then check coverage. Cross the dimensions you care about, such as question type, difficulty, language, and whether the question can be answered, and fill the empty cells. When some kinds matter more than their frequency, stratify so each kind has enough cases to measure. Split development and holdout the same way.
 
-Quote counts with every rate. On 42 cases, each answer is worth about 2.4 points. "84% against 80%" may be two answers.
+Quote counts with every rate. On 50 cases, each answer is worth 2 points. "84% against 80%" is two answers.
 
 <EvalExplorer />
 
@@ -47,7 +47,7 @@ A refusal counter that matches one exact string will mark an honest refusal in o
 | A human reference answer | Whether the checks reward content or only format |
 | The current system | Whether the change is an improvement |
 
-A policy bot scores 62% (26 of 42). An always-refuse dummy scores 14%, because 6 questions cannot be answered and refusing is correct for them. A human-written reference also scores 14%, for the opposite reason: it fails the format checks. With retrieval removed, the bot scores 0%. Retrieval is carrying the system. The checks over-reward format, so they need fixing before the human reference can serve as a ceiling.
+Here is an example with invented numbers. A policy bot scores 68% (34 of 50). An always-refuse dummy scores 16%, because 8 questions cannot be answered and refusing is correct for them. A human-written reference scores only 24% (12 of 50), for a different reason: it fails the format checks. With retrieval removed, the bot drops to 10% (5 of 50). Retrieval is carrying the system. The checks over-reward format, so they need fixing before the human reference can serve as a ceiling.
 
 ## Try the retrieval metrics
 
@@ -66,8 +66,8 @@ print("CHECK PASSED")`}
 <CodeCell
 	id="eval-counts"
 	title="Turn pass counts into a rate"
-	code={`passed = 26
-total = 42
+	code={`passed = 34
+total = 50
 print(passed, "of", total)
 print(round(passed / total, 3))
 print("each case is worth", round(100 / total, 1), "points")`}

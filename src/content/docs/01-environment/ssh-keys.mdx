@@ -78,7 +78,7 @@ Some Coder setups let Git talk to a host through the workspace agent, using the 
 If `git pull` fails after a workspace restart, rebuild, or duplicate:
 
 - `git status` can still look healthy.
-- An old `tmux` or `screen` session may still hold the previous workspace environment.
+- If the machine under the workspace kept running, an old `tmux` or `screen` session may still hold the previous workspace environment.
 - Stop leftover sessions, reconnect, and test with `git pull`.
 
 See the tmux note on [VS Code Remote](/01-environment/vscode-remote/).
