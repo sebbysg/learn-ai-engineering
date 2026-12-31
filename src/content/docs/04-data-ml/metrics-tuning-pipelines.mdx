@@ -7,6 +7,7 @@ sidebar:
 
 import ThresholdExplorer from '../../../components/interactive/ThresholdExplorer.astro';
 import CodeCell from '../../../components/interactive/CodeCell.astro';
+import ConceptDiagram from '../../../components/visuals/ConceptDiagram.astro';
 
 A score is only useful if it matches the decision the model will feed. Accuracy is a poor lead metric when one class is rare: a model that never predicts the rare class can still look accurate.
 
@@ -53,6 +54,8 @@ Grid search tries every combination you listed. Random search samples combinatio
 :::caution[Fit preprocessing inside the fold]
 If you scale or encode the whole table and then cross-validate, each validation fold has already influenced the training features. Put scaling and encoding inside a pipeline so they are refitted on each training fold.
 :::
+
+<ConceptDiagram name="split-leakage" />
 
 ```python
 from sklearn.compose import ColumnTransformer

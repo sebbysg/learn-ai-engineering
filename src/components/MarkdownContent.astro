@@ -1,5 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import ModuleBanner from './visuals/ModuleBanner.astro';
+import ConceptDiagram from './visuals/ConceptDiagram.astro';
 import LessonQuiz from './interactive/LessonQuiz.astro';
 import LessonProgress from './interactive/LessonProgress.astro';
 
@@ -8,8 +10,11 @@ const rawId = route.entry.id.replace(/\.(md|mdx)$/i, '');
 const pageId = rawId.endsWith('/index') ? rawId.slice(0, -'/index'.length) : rawId;
 const resolvedId = pageId === '' ? 'index' : pageId;
 const href = resolvedId === 'index' ? '/' : `/${resolvedId}/`;
+const isModuleOverview = /^\d{2}-[^/]+$/.test(resolvedId);
 ---
 
+{isModuleOverview && <ModuleBanner moduleId={resolvedId} />}
+{resolvedId === '02-python-git/uv-environments' && <ConceptDiagram name="uv-isolation" />}
 <Default><slot /></Default>
 <LessonProgress pageId={resolvedId} title={route.entry.data.title} href={href} />
 <LessonQuiz pageId={resolvedId} />

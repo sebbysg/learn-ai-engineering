@@ -9,6 +9,7 @@ import GradientExplorer from '../../../components/interactive/GradientExplorer.a
 import OverfitExplorer from '../../../components/interactive/OverfitExplorer.astro';
 import Stepper from '../../../components/interactive/Stepper.astro';
 import CodeCell from '../../../components/interactive/CodeCell.astro';
+import ConceptDiagram from '../../../components/visuals/ConceptDiagram.astro';
 
 Training repeats four ideas:
 
@@ -16,6 +17,8 @@ Training repeats four ideas:
 2. Turn the mistakes into one number. That is the loss.
 3. Work out, for each weight, which way the loss would move if the weight moved a little. That slope is the gradient.
 4. Nudge every weight a small step against its gradient.
+
+<ConceptDiagram name="training-cycle" />
 
 The step size is the **learning rate**. Too small and the loss crawls. Too large and the steps overshoot, so the loss bounces or blows up. Judge a run by where the curve settles, not by one lucky low point.
 

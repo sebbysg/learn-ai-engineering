@@ -4,28 +4,43 @@ import type { MapNode } from './topic-map';
 interface Props {
 	node: MapNode;
 	open?: boolean;
+	depth?: number;
 }
 
-const { node, open = false } = Astro.props;
+const { node, open = false, depth = 0 } = Astro.props;
+
+function detectTier(label: string): { id: string; tag: string } | null {
+	const lower = label.toLowerCase();
+	if (lower.includes('fundamental')) return { id: 'fundamentals', tag: 'Core' };
+	if (lower.includes('going deeper') || lower.includes('deeper')) return { id: 'deeper', tag: 'Deeper' };
+	if (lower.includes('production')) return { id: 'production', tag: 'Production' };
+	if (lower.includes('world')) return { id: 'world', tag: 'Ecosystem' };
+	return null;
+}
+
+const tier = detectTier(node.label);
 ---
 
 <li>
 	{
 		node.children ? (
-			<details open={open}>
-				<summary>{node.label}</summary>
+			<details open={open} data-tier={tier?.id}>
+				<summary>
+					<span>{node.label}</span>
+					{tier && <span class="tier-badge">{tier.tag}</span>}
+				</summary>
 				{node.note && <p>{node.note}</p>}
 				<ul>
 					{node.children.map((child) => (
-						<Astro.self node={child} />
+						<Astro.self node={child} depth={depth + 1} />
 					))}
 				</ul>
 			</details>
 		) : (
-			<>
+			<span class="topic-leaf">
 				{node.href ? <a href={node.href}>{node.label}</a> : <span>{node.label}</span>}
 				{node.note && <span class="topic-note"> — {node.note}</span>}
-			</>
+			</span>
 		)
 	}
 </li>
