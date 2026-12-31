@@ -11,32 +11,95 @@ const { title, nodes } = Astro.props;
 ---
 
 <section class="topic-map" aria-label={title}>
-	<p>Open a branch to go deeper. Lesson links stay on this site. Source links open a public page.</p>
-	<ul>
-		{nodes.map((node) => <TopicMapBranch node={node} open={true} />)}
+	<p class="topic-map-lead">Open a branch to explore each layer. Lesson links stay on this site; external links open public references.</p>
+	<ul class="topic-map-root">
+		{nodes.map((node) => <TopicMapBranch node={node} open={true} depth={0} />)}
 	</ul>
 </section>
 
 <style>
+	.topic-map {
+		margin: 1.25rem 0;
+	}
+	.topic-map-lead {
+		margin: 0 0 1rem;
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
 	.topic-map :global(ul) {
 		list-style: none;
-		padding-left: 0.9rem;
+		padding-left: 1rem;
+		margin: 0.5rem 0 0.2rem 0.35rem;
 		border-left: 2px solid var(--sl-color-hairline-light);
 	}
-	.topic-map > ul {
+	.topic-map > ul.topic-map-root {
 		padding-left: 0;
+		margin-left: 0;
 		border-left: 0;
+		display: grid;
+		gap: 0.75rem;
 	}
 	.topic-map :global(li) {
 		margin: 0.35rem 0;
 	}
+	.topic-map :global(details) {
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 0.65rem;
+		padding: 0.65rem 0.9rem;
+		background: var(--sl-color-bg-nav);
+		box-shadow: var(--lae-shadow-sm);
+		transition: border-color 180ms var(--lae-ease);
+	}
+	.topic-map :global(details[data-tier='fundamentals']) { border-left: 4px solid var(--sl-color-accent); }
+	.topic-map :global(details[data-tier='deeper']) { border-left: 4px solid var(--lae-blue); }
+	.topic-map :global(details[data-tier='production']) { border-left: 4px solid var(--lae-warm); }
+	.topic-map :global(details[data-tier='world']) { border-left: 4px solid var(--sl-color-gray-3); }
+	.topic-map :global(details:hover) {
+		border-color: var(--sl-color-accent);
+	}
 	.topic-map :global(summary) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
 		cursor: pointer;
 		font-weight: 650;
 		color: var(--sl-color-white);
 	}
+	.topic-map :global(.tier-badge) {
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		padding: 0.1rem 0.48rem;
+		border-radius: 999px;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+	.topic-map :global([data-tier='deeper'] > summary .tier-badge) {
+		background: var(--lae-blue-soft);
+		color: var(--lae-blue);
+	}
+	.topic-map :global([data-tier='production'] > summary .tier-badge) {
+		background: var(--lae-warm-soft);
+		color: var(--lae-warm);
+	}
+	.topic-map :global([data-tier='world'] > summary .tier-badge) {
+		background: var(--sl-color-gray-5);
+		color: var(--sl-color-white);
+	}
+	.topic-map :global(.topic-leaf) {
+		display: block;
+		padding: 0.35rem 0.55rem;
+		border-radius: 0.45rem;
+		transition: background-color 140ms var(--lae-ease);
+	}
+	.topic-map :global(.topic-leaf:hover) {
+		background: var(--sl-color-black);
+	}
 	.topic-map :global(p),
 	.topic-map :global(.topic-note) {
 		color: var(--sl-color-gray-2);
+		font-size: 0.9rem;
 	}
 </style>

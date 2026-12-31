@@ -1,0 +1,315 @@
+---
+interface Props {
+	moduleId: string;
+}
+
+const { moduleId } = Astro.props;
+
+interface ModuleMeta {
+	num: string;
+	track: string;
+	tone: 'teal' | 'blue' | 'warm';
+	tagline: string;
+	art: string;
+}
+
+const MODULES: Record<string, ModuleMeta> = {
+	'01-environment': {
+		num: 'Module 01',
+		track: 'Track 1 · Foundations',
+		tone: 'teal',
+		tagline: 'Three machines, clean Linux paths, and moving files with intent.',
+		art: `
+			<rect x="14" y="34" width="66" height="56" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-hairline-light)" stroke-width="1.5"/>
+			<text x="47" y="58" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Windows</text>
+			<text x="47" y="74" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9" font-family="ui-monospace,monospace">C:\\Users</text>
+			<rect x="112" y="24" width="76" height="72" rx="12" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="2"/>
+			<text x="150" y="54" text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">WSL Ubuntu</text>
+			<text x="150" y="72" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="10" font-family="ui-monospace,monospace">~/projects</text>
+			<rect x="220" y="34" width="66" height="56" rx="10" fill="var(--sl-color-black)" stroke="var(--lae-warm)" stroke-width="1.5"/>
+			<text x="253" y="58" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Remote</text>
+			<text x="253" y="74" text-anchor="middle" fill="var(--lae-warm)" font-size="9" font-family="ui-monospace,monospace">SSH / VM</text>
+			<path d="M80 62 H112 M188 62 H220" stroke="var(--sl-color-accent)" stroke-width="2" stroke-dasharray="4 4"/>
+			<circle r="3.5" fill="var(--sl-color-accent)"><animateMotion dur="2.8s" repeatCount="indefinite" path="M80 62 H112"/></circle>
+			<circle r="3.5" fill="var(--lae-warm)"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite" path="M188 62 H220"/></circle>
+		`,
+	},
+	'02-python-git': {
+		num: 'Module 02',
+		track: 'Track 1 · Foundations',
+		tone: 'teal',
+		tagline: 'Isolated Python environments, predictable notebooks, and clean Git history.',
+		art: `
+			<path d="M40 44 H140 C168 44 176 80 208 80 H260" fill="none" stroke="var(--lae-blue)" stroke-width="2.5" stroke-linecap="round"/>
+			<path d="M40 44 H260" fill="none" stroke="var(--sl-color-accent)" stroke-width="2.5" stroke-linecap="round"/>
+			<circle cx="52" cy="44" r="10" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="2.5"/>
+			<circle cx="132" cy="44" r="10" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="2.5"/>
+			<circle cx="212" cy="80" r="10" fill="var(--sl-color-black)" stroke="var(--lae-blue)" stroke-width="2.5"/>
+			<circle cx="250" cy="44" r="11" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="2.5"/>
+			<rect x="24" y="84" width="94" height="22" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.2"/>
+			<text x="71" y="99" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">uv.lock + .venv</text>
+		`,
+	},
+	'03-software-engineering': {
+		num: 'Module 03',
+		track: 'Track 1 · Foundations',
+		tone: 'teal',
+		tagline: 'Small cohesive modules, automated evidence, and disciplined code review.',
+		art: `
+			<rect x="24" y="26" width="74" height="32" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
+			<text x="61" y="46" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Design</text>
+			<rect x="116" y="26" width="74" height="32" rx="8" fill="var(--sl-color-black)" stroke="var(--lae-blue)" stroke-width="1.6"/>
+			<text x="153" y="46" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Tests ✓</text>
+			<rect x="208" y="26" width="74" height="32" rx="8" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.6"/>
+			<text x="245" y="46" text-anchor="middle" fill="var(--lae-warm)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Review</text>
+			<path d="M98 42 H116 M190 42 H208" stroke="var(--sl-color-accent)" stroke-width="2"/>
+			<path d="M245 58 C245 96, 61 96, 61 58" fill="none" stroke="var(--sl-color-hairline-light)" stroke-width="1.8" stroke-dasharray="5 4"/>
+			<text x="153" y="96" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10" font-family="system-ui,sans-serif">Short feedback loop</text>
+		`,
+	},
+	'04-data-ml': {
+		num: 'Module 04',
+		track: 'Track 1 · Foundations',
+		tone: 'teal',
+		tagline: 'Clean tables, honest splits, calibrated thresholds, and leak-free pipelines.',
+		art: `
+			<line x1="28" y1="94" x2="274" y2="94" stroke="var(--sl-color-hairline-light)" stroke-width="1.4"/>
+			<rect x="32" y="34" width="136" height="44" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
+			<text x="100" y="60" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Train</text>
+			<rect x="174" y="34" width="46" height="44" rx="8" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.6"/>
+			<text x="197" y="60" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Val</text>
+			<rect x="226" y="34" width="46" height="44" rx="8" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.6"/>
+			<text x="249" y="60" text-anchor="middle" fill="var(--lae-warm)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Test</text>
+			<text x="150" y="109" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Fit inside train · Tune on val · Touch test once</text>
+		`,
+	},
+	'05-neural-nets': {
+		num: 'Module 05',
+		track: 'Track 1 · Foundations',
+		tone: 'teal',
+		tagline: 'Forward passes, gradients, spatial filters, and time-ordered forecasting.',
+		art: `
+			<g stroke="var(--sl-color-hairline-light)" stroke-width="1.2">
+				<line x1="56" y1="36" x2="148" y2="28"/><line x1="56" y1="36" x2="148" y2="62"/><line x1="56" y1="36" x2="148" y2="94"/>
+				<line x1="56" y1="84" x2="148" y2="28"/><line x1="56" y1="84" x2="148" y2="62"/><line x1="56" y1="84" x2="148" y2="94"/>
+				<line x1="148" y1="28" x2="240" y2="60"/><line x1="148" y1="62" x2="240" y2="60"/><line x1="148" y1="94" x2="240" y2="60"/>
+			</g>
+			<circle cx="56" cy="36" r="10" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="2.2"/>
+			<circle cx="56" cy="84" r="10" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="2.2"/>
+			<circle cx="148" cy="28" r="10" fill="var(--sl-color-accent-low)" stroke="var(--lae-blue)" stroke-width="2.2"/>
+			<circle cx="148" cy="62" r="10" fill="var(--sl-color-accent-low)" stroke="var(--lae-blue)" stroke-width="2.2"/>
+			<circle cx="148" cy="94" r="10" fill="var(--sl-color-accent-low)" stroke="var(--lae-blue)" stroke-width="2.2"/>
+			<circle cx="240" cy="60" r="12" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="2.4"/>
+			<text x="240" y="64" text-anchor="middle" fill="var(--lae-warm)" font-size="11" font-weight="700" font-family="ui-monospace,monospace">ŷ</text>
+		`,
+	},
+	'06-nlp-transformers': {
+		num: 'Module 06',
+		track: 'Track 2 · LLM Systems',
+		tone: 'blue',
+		tagline: 'How text becomes tokens, vectors, and context-aware attention weights.',
+		art: `
+			<path d="M236 66 Q180 12 126 66" fill="none" stroke="var(--lae-warm)" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+			<path d="M236 66 Q142 26 54 66" fill="none" stroke="var(--lae-blue)" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+			<rect x="24" y="66" width="58" height="28" rx="7" fill="var(--sl-color-black)" stroke="var(--sl-color-hairline-light)"/>
+			<text x="53" y="84" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="11" font-family="ui-monospace,monospace">the</text>
+			<rect x="96" y="66" width="62" height="28" rx="7" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.8"/>
+			<text x="127" y="84" text-anchor="middle" fill="var(--lae-warm)" font-size="11" font-weight="700" font-family="ui-monospace,monospace">river</text>
+			<rect x="206" y="66" width="62" height="28" rx="7" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="2"/>
+			<text x="237" y="84" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-weight="700" font-family="ui-monospace,monospace">bank</text>
+		`,
+	},
+	'07-calling-llms': {
+		num: 'Module 07',
+		track: 'Track 2 · LLM Systems',
+		tone: 'blue',
+		tagline: 'Stateless API calls, sampling controls, token budgets, and validated schemas.',
+		art: `
+			<rect x="20" y="26" width="106" height="68" rx="10" fill="var(--sl-color-black)" stroke="var(--lae-blue)" stroke-width="1.6"/>
+			<text x="73" y="48" text-anchor="middle" fill="var(--lae-blue)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">PROMPT + HISTORY</text>
+			<rect x="34" y="58" width="78" height="8" rx="4" fill="var(--sl-color-accent)" opacity="0.7"/>
+			<rect x="34" y="72" width="56" height="8" rx="4" fill="var(--sl-color-gray-4)"/>
+			<rect x="174" y="26" width="106" height="68" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
+			<text x="227" y="48" text-anchor="middle" fill="var(--sl-color-accent)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">JSON SCHEMA ✓</text>
+			<text x="227" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="10" font-family="ui-monospace,monospace">{"status":"ok"}</text>
+			<path d="M126 60 H174" stroke="var(--lae-warm)" stroke-width="2.2" stroke-dasharray="5 4"/>
+			<circle r="3.5" fill="var(--lae-warm)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M126 60 H174"/></circle>
+		`,
+	},
+	'08-rag': {
+		num: 'Module 08',
+		track: 'Track 2 · LLM Systems',
+		tone: 'blue',
+		tagline: 'Chunking, vector + keyword retrieval, reranking, and grounded citations.',
+		art: `
+			<rect x="18" y="26" width="58" height="68" rx="8" fill="var(--sl-color-black)" stroke="var(--sl-color-hairline-light)"/>
+			<rect x="26" y="38" width="42" height="10" rx="3" fill="var(--lae-blue)" opacity="0.75"/>
+			<rect x="26" y="54" width="42" height="10" rx="3" fill="var(--lae-warm)" opacity="0.85"/>
+			<rect x="26" y="70" width="42" height="10" rx="3" fill="var(--sl-color-accent)" opacity="0.7"/>
+			<circle cx="144" cy="60" r="24" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="2"/>
+			<text x="144" y="64" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Top-k</text>
+			<rect x="210" y="32" width="74" height="56" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.8"/>
+			<text x="247" y="56" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Cited</text>
+			<text x="247" y="72" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.5" font-family="ui-monospace,monospace">[doc-2]</text>
+			<path d="M76 60 H120 M168 60 H210" stroke="var(--lae-blue)" stroke-width="2"/>
+		`,
+	},
+	'09-evaluation': {
+		num: 'Module 09',
+		track: 'Track 2 · LLM Systems',
+		tone: 'blue',
+		tagline: 'Golden sets, deterministic code checks, calibrated judges, and release gates.',
+		art: `
+			<rect x="24" y="22" width="252" height="76" rx="12" fill="var(--sl-color-black)" stroke="var(--sl-color-hairline-light)"/>
+			<rect x="40" y="38" width="128" height="10" rx="5" fill="var(--sl-color-accent)"/>
+			<rect x="40" y="56" width="98" height="10" rx="5" fill="var(--lae-blue)"/>
+			<rect x="40" y="74" width="150" height="10" rx="5" fill="var(--lae-warm)"/>
+			<circle cx="240" cy="60" r="20" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="2.2"/>
+			<path d="M232 60 L238 66 L250 53" fill="none" stroke="var(--ix-ok)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+		`,
+	},
+	'10-agents': {
+		num: 'Module 10',
+		track: 'Track 3 · Production AI',
+		tone: 'warm',
+		tagline: 'Bounded think-act-observe loops, clean tool contracts, and explicit stopping rules.',
+		art: `
+			<circle cx="150" cy="60" r="38" fill="none" stroke="var(--lae-warm)" stroke-width="2.5" stroke-dasharray="7 5"/>
+			<rect x="114" y="10" width="72" height="24" rx="8" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
+			<text x="150" y="26" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Think</text>
+			<rect x="206" y="48" width="72" height="24" rx="8" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.6"/>
+			<text x="242" y="64" text-anchor="middle" fill="var(--lae-warm)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Tool</text>
+			<rect x="22" y="48" width="76" height="24" rx="8" fill="var(--sl-color-black)" stroke="var(--lae-blue)" stroke-width="1.6"/>
+			<text x="60" y="64" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Observe</text>
+			<text x="150" y="64" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">max N</text>
+		`,
+	},
+	'11-safety-observability': {
+		num: 'Module 11',
+		track: 'Track 3 · Production AI',
+		tone: 'warm',
+		tagline: 'Prompt-injection boundaries, least privilege, request traces, and cost per success.',
+		art: `
+			<path d="M84 22 L126 36 V64 C126 84 108 98 84 106 C60 98 42 84 42 64 V36 Z" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="2"/>
+			<path d="M74 62 L82 70 L98 52" fill="none" stroke="var(--lae-warm)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+			<rect x="150" y="30" width="126" height="14" rx="4" fill="var(--sl-color-accent)" opacity="0.8"/>
+			<rect x="168" y="52" width="84" height="14" rx="4" fill="var(--lae-blue)" opacity="0.8"/>
+			<rect x="192" y="74" width="68" height="14" rx="4" fill="var(--lae-warm)" opacity="0.85"/>
+		`,
+	},
+	'12-mlops': {
+		num: 'Module 12',
+		track: 'Track 3 · Production AI',
+		tone: 'warm',
+		tagline: 'Reproducible containers, data quality gates, prefill/decode serving, and GPU budgets.',
+		art: `
+			<rect x="26" y="24" width="114" height="20" rx="5" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.5"/>
+			<text x="83" y="38" text-anchor="middle" fill="var(--ix-ok)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">BASE + LOCK (cached)</text>
+			<rect x="26" y="50" width="114" height="20" rx="5" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.5"/>
+			<text x="83" y="64" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">APP CODE LAYER</text>
+			<rect x="162" y="24" width="114" height="68" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
+			<text x="219" y="46" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">GPU VRAM</text>
+			<rect x="176" y="58" width="52" height="14" rx="3" fill="var(--sl-color-accent)"/>
+			<rect x="230" y="58" width="32" height="14" rx="3" fill="var(--lae-warm)"/>
+		`,
+	},
+	'13-scoping': {
+		num: 'Module 13',
+		track: 'Track 3 · Production AI',
+		tone: 'warm',
+		tagline: 'Turn fuzzy ideas into clear acceptance criteria, architectures, and portfolio proof.',
+		art: `
+			<rect x="20" y="24" width="84" height="72" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-hairline-light)" stroke-width="1.5"/>
+			<text x="62" y="48" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Problem</text>
+			<text x="62" y="66" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9" font-family="system-ui,sans-serif">Acceptance</text>
+			<text x="62" y="80" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9" font-family="system-ui,sans-serif">criteria</text>
+			<path d="M104 60 H134" stroke="var(--lae-warm)" stroke-width="2"/>
+			<rect x="134" y="24" width="146" height="72" rx="10" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.8"/>
+			<text x="207" y="48" text-anchor="middle" fill="var(--lae-warm)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">System Blueprint</text>
+			<rect x="150" y="58" width="34" height="22" rx="5" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)"/>
+			<rect x="192" y="58" width="34" height="22" rx="5" fill="var(--sl-color-black)" stroke="var(--lae-blue)"/>
+			<rect x="234" y="58" width="34" height="22" rx="5" fill="var(--sl-color-black)" stroke="var(--lae-warm)"/>
+		`,
+	},
+};
+
+const meta = MODULES[moduleId];
+---
+
+{
+	meta && (
+		<aside class={`lae-mod-banner lae-mod-${meta.tone}`} aria-label={`${meta.num} overview visual`}>
+			<div class="lae-mod-copy">
+				<span class="lae-mod-pill">{meta.track} · {meta.num}</span>
+				<p class="lae-mod-tagline">{meta.tagline}</p>
+			</div>
+			<div class="lae-mod-art" aria-hidden="true">
+				<svg viewBox="0 0 300 116" fill="none" xmlns="http://www.w3.org/2000/svg" set:html={meta.art} />
+			</div>
+		</aside>
+	)
+}
+
+<style>
+	.lae-mod-banner {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		gap: 1rem 1.4rem;
+		align-items: center;
+		padding: 1.05rem 1.25rem;
+		margin: 0.4rem 0 1.4rem;
+		border-radius: 0.85rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-left: 4px solid var(--mod-accent);
+		background: linear-gradient(135deg, var(--sl-color-bg-nav) 0%, var(--sl-color-black) 100%);
+		box-shadow: var(--lae-shadow-sm);
+	}
+
+	.lae-mod-teal {
+		--mod-accent: var(--sl-color-accent);
+		--mod-soft: var(--sl-color-accent-low);
+	}
+
+	.lae-mod-blue {
+		--mod-accent: var(--lae-blue);
+		--mod-soft: var(--lae-blue-soft);
+	}
+
+	.lae-mod-warm {
+		--mod-accent: var(--lae-warm);
+		--mod-soft: var(--lae-warm-soft);
+	}
+
+	.lae-mod-pill {
+		display: inline-block;
+		padding: 0.14rem 0.55rem;
+		border-radius: 999px;
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		background: var(--mod-soft);
+		color: var(--mod-accent);
+	}
+
+	.lae-mod-tagline {
+		margin: 0.55rem 0 0;
+		font-size: 0.98rem;
+		line-height: 1.5;
+		font-weight: 500;
+		color: var(--sl-color-white);
+	}
+
+	.lae-mod-art svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	@media (max-width: 44rem) {
+		.lae-mod-banner {
+			grid-template-columns: 1fr;
+			padding: 1rem;
+		}
+	}
+</style>

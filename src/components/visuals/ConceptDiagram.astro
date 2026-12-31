@@ -1,0 +1,245 @@
+---
+interface Props {
+	name: 'three-machines' | 'uv-isolation' | 'split-leakage' | 'training-cycle' | 'stateless-llm';
+}
+
+const { name } = Astro.props;
+
+const DIAGRAMS: Record<Props['name'], { title: string; caption: string; viewBox: string; svg: string }> = {
+	'three-machines': {
+		title: 'Three places a file can live',
+		caption: 'Hop 1 copies from Windows into your Ubuntu home (~/) via /mnt/c. Hop 2 sends from your laptop to a separate remote machine via upload or scp.',
+		viewBox: '0 0 640 190',
+		svg: `
+			<!-- Laptop grouping boundary -->
+			<rect x="14" y="16" width="388" height="158" rx="14" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" stroke-dasharray="6 4"/>
+			<text x="28" y="34" fill="var(--sl-color-gray-2)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">YOUR WINDOWS LAPTOP (same hardware, two filesystems)</text>
+
+			<!-- Windows box -->
+			<rect x="28" y="48" width="150" height="106" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-hairline-light)" stroke-width="1.5"/>
+			<text x="103" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">1. Windows</text>
+			<text x="103" y="92" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10" font-family="system-ui,sans-serif">Browser &amp; Downloads</text>
+			<rect x="42" y="106" width="122" height="32" rx="6" fill="var(--sl-color-bg-nav)"/>
+			<text x="103" y="120" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="ui-monospace,monospace">C:\\Users\\you\\</text>
+			<text x="103" y="132" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-family="ui-monospace,monospace">Downloads/sales.csv</text>
+
+			<!-- WSL Ubuntu box -->
+			<rect x="234" y="48" width="154" height="106" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="2"/>
+			<text x="311" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">2. WSL Ubuntu</text>
+			<text x="311" y="92" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="10" font-family="system-ui,sans-serif">Linux home (work here)</text>
+			<rect x="248" y="106" width="126" height="32" rx="6" fill="var(--sl-color-black)"/>
+			<text x="311" y="126" text-anchor="middle" fill="var(--sl-color-accent)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">~/data/sales.csv</text>
+
+			<!-- Remote workspace box -->
+			<rect x="466" y="48" width="160" height="106" rx="10" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="2"/>
+			<text x="546" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="12.5" font-weight="700" font-family="system-ui,sans-serif">3. Remote VM</text>
+			<text x="546" y="92" text-anchor="middle" fill="var(--lae-warm)" font-size="10" font-family="system-ui,sans-serif">Another machine (Coder)</text>
+			<rect x="480" y="106" width="132" height="32" rx="6" fill="var(--sl-color-black)"/>
+			<text x="546" y="126" text-anchor="middle" fill="var(--lae-warm)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">~/workspace/data/</text>
+
+			<!-- Hop 1 arrow -->
+			<path d="M178 102 H234" stroke="var(--sl-color-accent)" stroke-width="2.5" stroke-dasharray="5 4"/>
+			<text x="206" y="90" text-anchor="middle" fill="var(--sl-color-accent)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">cp</text>
+			<circle r="4" fill="var(--sl-color-accent)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M178 102 H234"/></circle>
+
+			<!-- Hop 2 arrow -->
+			<path d="M388 102 H466" stroke="var(--lae-warm)" stroke-width="2.5" stroke-dasharray="5 4"/>
+			<text x="427" y="88" text-anchor="middle" fill="var(--lae-warm)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">scp / upload</text>
+			<circle r="4" fill="var(--lae-warm)"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M388 102 H466"/></circle>
+		`,
+	},
+	'uv-isolation': {
+		title: 'Why each project gets its own .venv with uv',
+		caption: 'Commit pyproject.toml and uv.lock to Git so teammates reproduce the exact packages via uv sync. Keep .venv local and untracked.',
+		viewBox: '0 0 640 190',
+		svg: `
+			<!-- System Python -->
+			<rect x="20" y="22" width="154" height="146" rx="12" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" stroke-width="1.5"/>
+			<text x="97" y="48" text-anchor="middle" fill="var(--sl-color-white)" font-size="12" font-weight="700" font-family="system-ui,sans-serif">System Python</text>
+			<text x="97" y="68" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10" font-family="system-ui,sans-serif">Shared OS runtime</text>
+			<rect x="36" y="88" width="122" height="58" rx="8" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.2"/>
+			<text x="97" y="110" text-anchor="middle" fill="var(--ix-bad)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">Avoid installing</text>
+			<text x="97" y="126" text-anchor="middle" fill="var(--ix-bad)" font-size="10" font-family="system-ui,sans-serif">project packages here</text>
+
+			<!-- Project A -->
+			<rect x="224" y="18" width="184" height="154" rx="12" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="2"/>
+			<text x="316" y="40" text-anchor="middle" fill="var(--sl-color-accent)" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Project A (ML App)</text>
+			<rect x="238" y="52" width="156" height="44" rx="7" fill="var(--sl-color-accent-low)"/>
+			<text x="316" y="70" text-anchor="middle" fill="var(--sl-color-white)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">pyproject.toml + uv.lock</text>
+			<text x="316" y="86" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.5" font-family="system-ui,sans-serif">Committed to Git ✓</text>
+			<rect x="238" y="106" width="156" height="52" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 3"/>
+			<text x="316" y="126" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">.venv/ (pandas 2.2)</text>
+			<text x="316" y="144" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Local only (.gitignore)</text>
+
+			<!-- Project B -->
+			<rect x="436" y="18" width="184" height="154" rx="12" fill="var(--sl-color-black)" stroke="var(--lae-blue)" stroke-width="2"/>
+			<text x="528" y="40" text-anchor="middle" fill="var(--lae-blue)" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Project B (RAG API)</text>
+			<rect x="450" y="52" width="156" height="44" rx="7" fill="var(--lae-blue-soft)"/>
+			<text x="528" y="70" text-anchor="middle" fill="var(--sl-color-white)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">pyproject.toml + uv.lock</text>
+			<text x="528" y="86" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-family="system-ui,sans-serif">Committed to Git ✓</text>
+			<rect x="450" y="106" width="156" height="52" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 3"/>
+			<text x="528" y="126" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">.venv/ (pydantic 2.10)</text>
+			<text x="528" y="144" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Zero version clash</text>
+		`,
+	},
+	'split-leakage': {
+		title: 'Preventing data leakage in pipelines and splits',
+		caption: 'Scaling or encoding before splitting lets validation statistics leak into training. Putting preprocessing inside a Pipeline refits it cleanly on every fold.',
+		viewBox: '0 0 640 195',
+		svg: `
+			<!-- Top row: Leaky -->
+			<text x="20" y="24" fill="var(--ix-bad)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">✕ LEAKY: fit scaler on all rows first</text>
+			<rect x="20" y="34" width="156" height="42" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)"/>
+			<text x="98" y="59" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-family="system-ui,sans-serif">Full dataset</text>
+			<path d="M176 55 H216" stroke="var(--ix-bad)" stroke-width="2"/>
+			<rect x="216" y="34" width="164" height="42" rx="8" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.6"/>
+			<text x="298" y="59" text-anchor="middle" fill="var(--ix-bad)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">fit_transform(all)</text>
+			<path d="M380 55 H420" stroke="var(--ix-bad)" stroke-width="2"/>
+			<rect x="420" y="34" width="200" height="42" rx="8" fill="var(--sl-color-black)" stroke="var(--ix-bad)" stroke-dasharray="4 3"/>
+			<text x="520" y="59" text-anchor="middle" fill="var(--ix-bad)" font-size="10.5" font-family="system-ui,sans-serif">Val mean leaked into Train!</text>
+
+			<!-- Bottom row: Clean -->
+			<text x="20" y="114" fill="var(--ix-ok)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">✓ SAFE: split first, fit Pipeline inside each training fold</text>
+			<rect x="20" y="124" width="156" height="52" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
+			<text x="98" y="147" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Split first</text>
+			<text x="98" y="164" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.5" font-family="system-ui,sans-serif">Train fold / Val fold</text>
+			<path d="M176 150 H216" stroke="var(--ix-ok)" stroke-width="2"/>
+			<rect x="216" y="124" width="188" height="52" rx="8" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.6"/>
+			<text x="310" y="147" text-anchor="middle" fill="var(--ix-ok)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Pipeline.fit(X_train)</text>
+			<text x="310" y="164" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Scaler sees train rows only</text>
+			<path d="M404 150 H442" stroke="var(--ix-ok)" stroke-width="2"/>
+			<rect x="442" y="124" width="178" height="52" rx="8" fill="var(--sl-color-black)" stroke="var(--ix-ok)" stroke-width="1.6"/>
+			<text x="531" y="147" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Score(X_val)</text>
+			<text x="531" y="164" text-anchor="middle" fill="var(--ix-ok)" font-size="9.5" font-family="system-ui,sans-serif">Honest estimate ✓</text>
+		`,
+	},
+	'training-cycle': {
+		title: 'The four-step neural network training loop',
+		caption: 'Backpropagation only computes gradients (slopes). The optimiser step is the separate operation that actually updates the weights.',
+		viewBox: '0 0 640 165',
+		svg: `
+			<path d="M150 56 H190 M312 56 H352 M474 56 H514" stroke="var(--sl-color-accent)" stroke-width="2.2"/>
+			<path d="M568 88 C568 144, 86 144, 86 90" fill="none" stroke="var(--lae-warm)" stroke-width="2.2" stroke-dasharray="6 4"/>
+			<circle r="4.5" fill="var(--sl-color-accent)"><animateMotion dur="4.2s" repeatCount="indefinite" path="M86 56 H568"/></circle>
+			<circle r="4.5" fill="var(--lae-warm)"><animateMotion dur="4.2s" begin="-2.1s" repeatCount="indefinite" path="M568 88 C568 144, 86 144, 86 90"/></circle>
+
+			<rect x="20" y="24" width="130" height="64" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.8"/>
+			<text x="85" y="49" text-anchor="middle" fill="var(--sl-color-white)" font-size="12" font-weight="700" font-family="system-ui,sans-serif">1. Forward</text>
+			<text x="85" y="69" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="10" font-family="ui-monospace,monospace">pred = model(x)</text>
+
+			<rect x="190" y="24" width="122" height="64" rx="10" fill="var(--sl-color-black)" stroke="var(--lae-blue)" stroke-width="1.8"/>
+			<text x="251" y="49" text-anchor="middle" fill="var(--sl-color-white)" font-size="12" font-weight="700" font-family="system-ui,sans-serif">2. Loss</text>
+			<text x="251" y="69" text-anchor="middle" fill="var(--lae-blue)" font-size="10" font-family="ui-monospace,monospace">loss_fn(pred, y)</text>
+
+			<rect x="352" y="24" width="122" height="64" rx="10" fill="var(--sl-color-black)" stroke="var(--lae-warm)" stroke-width="1.8"/>
+			<text x="413" y="49" text-anchor="middle" fill="var(--sl-color-white)" font-size="12" font-weight="700" font-family="system-ui,sans-serif">3. Backprop</text>
+			<text x="413" y="69" text-anchor="middle" fill="var(--lae-warm)" font-size="10" font-family="ui-monospace,monospace">loss.backward()</text>
+
+			<rect x="514" y="24" width="110" height="64" rx="10" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.8"/>
+			<text x="569" y="49" text-anchor="middle" fill="var(--sl-color-white)" font-size="12" font-weight="700" font-family="system-ui,sans-serif">4. Update</text>
+			<text x="569" y="69" text-anchor="middle" fill="var(--lae-warm)" font-size="10" font-family="ui-monospace,monospace">opt.step()</text>
+
+			<text x="326" y="152" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10.5" font-family="system-ui,sans-serif">Clear gradients with optimizer.zero_grad() before the next batch</text>
+		`,
+	},
+	'stateless-llm': {
+		title: 'Why input tokens grow on every turn (stateless API)',
+		caption: 'The model holds no memory between HTTP requests. Your app resends the stable system prefix (cacheable) plus every earlier message on each new turn.',
+		viewBox: '0 0 640 190',
+		svg: `
+			<!-- Turn 1 -->
+			<text x="96" y="24" text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Turn 1</text>
+			<rect x="26" y="34" width="140" height="26" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)"/>
+			<text x="96" y="51" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">System prefix (cached)</text>
+			<rect x="26" y="66" width="140" height="24" rx="6" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)"/>
+			<text x="96" y="82" text-anchor="middle" fill="var(--sl-color-white)" font-size="10" font-family="ui-monospace,monospace">User Q1</text>
+
+			<!-- Turn 2 -->
+			<text x="316" y="24" text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Turn 2</text>
+			<rect x="246" y="34" width="140" height="26" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)"/>
+			<text x="316" y="51" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">System prefix (cached)</text>
+			<rect x="246" y="66" width="140" height="24" rx="6" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)"/>
+			<text x="316" y="82" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10" font-family="ui-monospace,monospace">User Q1 + Model A1</text>
+			<rect x="246" y="96" width="140" height="24" rx="6" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)"/>
+			<text x="316" y="112" text-anchor="middle" fill="var(--sl-color-white)" font-size="10" font-family="ui-monospace,monospace">User Q2</text>
+
+			<!-- Turn 3 -->
+			<text x="536" y="24" text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">Turn 3</text>
+			<rect x="466" y="34" width="140" height="26" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)"/>
+			<text x="536" y="51" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">System prefix (cached)</text>
+			<rect x="466" y="66" width="140" height="24" rx="6" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)"/>
+			<text x="536" y="82" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10" font-family="ui-monospace,monospace">User Q1 + Model A1</text>
+			<rect x="466" y="96" width="140" height="24" rx="6" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)"/>
+			<text x="536" y="112" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10" font-family="ui-monospace,monospace">User Q2 + Model A2</text>
+			<rect x="466" y="126" width="140" height="24" rx="6" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)"/>
+			<text x="536" y="142" text-anchor="middle" fill="var(--lae-warm)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">User Q3 (newest)</text>
+
+			<path d="M174 78 H236 M394 94 H456" stroke="var(--sl-color-accent)" stroke-width="2" stroke-dasharray="4 4"/>
+			<text x="320" y="176" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10.5" font-family="system-ui,sans-serif">Total billed input grows roughly quadratically with turn count unless trimmed</text>
+		`,
+	},
+};
+
+const item = DIAGRAMS[name];
+---
+
+<figure class="lae-concept-card">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Visual mental model</span>
+		<strong>{item.title}</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox={item.viewBox} fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={item.title} set:html={item.svg} />
+	</div>
+	<figcaption>{item.caption}</figcaption>
+</figure>
+
+<style>
+	.lae-concept-card {
+		margin: 1.4rem 0;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 0.8rem;
+		overflow: hidden;
+		background: var(--sl-color-bg-nav);
+		box-shadow: var(--lae-shadow-sm);
+	}
+	.lae-concept-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+		padding: 0.65rem 0.95rem;
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+	}
+	.lae-concept-kicker {
+		display: inline-block;
+		padding: 0.1rem 0.48rem;
+		border-radius: 999px;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+	.lae-concept-head strong {
+		font-size: 0.94rem;
+		color: var(--sl-color-white);
+		margin-top: 0;
+	}
+	.lae-concept-stage {
+		padding: 0.85rem;
+		background: var(--sl-color-black);
+	}
+	.lae-concept-stage svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	figcaption {
+		padding: 0.55rem 0.95rem;
+		font-size: 0.85rem;
+		color: var(--sl-color-gray-2);
+		border-top: 1px solid var(--sl-color-hairline-light);
+	}
+</style>

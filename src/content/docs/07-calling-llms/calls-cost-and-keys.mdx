@@ -6,10 +6,13 @@ sidebar:
 ---
 
 import CostCalculator from '../../../components/interactive/CostCalculator.astro';
+import ConceptDiagram from '../../../components/visuals/ConceptDiagram.astro';
 
 ## The model does not remember
 
 Each call is independent. A conversation exists because your code sends the history again on the next turn. Input tokens therefore grow every turn.
+
+<ConceptDiagram name="stateless-llm" />
 
 If a provider offers server-side history, the conversation is stored on their side for some retention period. That is a data-handling decision for a person responsible for the data, not a default a script should switch on.
 
