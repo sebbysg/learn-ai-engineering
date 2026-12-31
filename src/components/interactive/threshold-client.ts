@@ -36,7 +36,15 @@ export function mountThreshold(): void {
 	const slider = root.querySelector<HTMLInputElement>('[data-threshold]');
 	const value = root.querySelector('[data-threshold-value]');
 	const metrics = root.querySelector('[data-threshold-metrics]');
+	const plot = root.querySelector<SVGSVGElement>('[data-threshold-plot]');
 	if (!slider || !value || !metrics) return;
+
+	const setBar = (barSel: string, valSel: string, n: number) => {
+		const bar = root.querySelector<HTMLElement>(barSel);
+		const label = root.querySelector(valSel);
+		if (bar) bar.style.width = Number.isFinite(n) ? `${Math.round(n * 100)}%` : '0%';
+		if (label) label.textContent = pct(n);
+	};
 
 	const paint = () => {
 		const cut = Number(slider.value);
@@ -63,6 +71,43 @@ export function mountThreshold(): void {
 		set('[data-fp]', fp);
 		set('[data-fn]', fn);
 		set('[data-tp]', tp);
+		setBar('[data-bar-precision]', '[data-val-precision]', precision);
+		setBar('[data-bar-recall]', '[data-val-recall]', recall);
+		setBar('[data-bar-f1]', '[data-val-f1]', f1);
+
+		if (plot) {
+			const padL = 24;
+			const padR = 24;
+			const w = 520 - padL - padR;
+			const xOf = (s: number) => padL + s * w;
+			const cutX = xOf(cut);
+
+			const dots = CASES.map((row) => {
+				const cx = xOf(row.score).toFixed(1);
+				const cy = row.positive ? 42 : 84;
+				const flagged = row.score >= cut;
+				const correct = (row.positive && flagged) || (!row.positive && !flagged);
+				const fill = row.positive ? 'var(--sl-color-accent)' : 'var(--sl-color-gray-3)';
+				const stroke = correct ? 'var(--sl-color-black)' : 'var(--lae-warm)';
+				const sw = correct ? 1.5 : 2.6;
+				return `<circle cx="${cx}" cy="${cy}" r="6" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />`;
+			}).join('');
+
+			plot.innerHTML = `
+				<rect x="${cutX.toFixed(1)}" y="16" width="${(520 - padR - cutX).toFixed(1)}" height="90" fill="var(--sl-color-accent)" opacity="0.1" rx="4" />
+				<line x1="${padL}" y1="106" x2="${520 - padR}" y2="106" stroke="var(--sl-color-hairline-light)" stroke-width="1.2" />
+				<text x="${padL}" y="122" fill="var(--sl-color-gray-2)" font-size="10" font-family="ui-monospace, monospace">0.00</text>
+				<text x="${xOf(0.5).toFixed(1)}" y="122" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10" font-family="ui-monospace, monospace">0.50</text>
+				<text x="${520 - padR}" y="122" text-anchor="end" fill="var(--sl-color-gray-2)" font-size="10" font-family="ui-monospace, monospace">1.00</text>
+				<text x="${padL}" y="27" fill="var(--sl-color-accent)" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Actual positive</text>
+				<text x="${padL}" y="70" fill="var(--sl-color-gray-2)" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Actual negative (orange ring = error)</text>
+				${dots}
+				<line x1="${cutX.toFixed(1)}" y1="12" x2="${cutX.toFixed(1)}" y2="108" stroke="var(--lae-warm)" stroke-width="2.5" stroke-dasharray="4 3" />
+				<rect x="${(cutX - 24).toFixed(1)}" y="2" width="48" height="16" rx="8" fill="var(--lae-warm)" />
+				<text x="${cutX.toFixed(1)}" y="13.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family="ui-monospace, monospace">${cut.toFixed(2)}</text>
+			`;
+		}
+
 		metrics.textContent = `Precision ${pct(precision)}. Recall ${pct(recall)}. F1 ${pct(f1)}. A lower cut-off finds more positives and also raises false alarms.`;
 	};
 

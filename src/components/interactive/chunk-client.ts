@@ -20,8 +20,28 @@ export function mountChunk(): void {
 		let n = 1;
 		while (start < source.length) {
 			const end = Math.min(source.length, start + width);
+			const slice = source.slice(start, end);
+			const leadLap = n > 1 && lap > 0 ? Math.min(lap, slice.length) : 0;
+
 			const item = document.createElement('li');
-			item.textContent = `Chunk ${n}: ${source.slice(start, end)}`;
+			item.className = 'chunk-card';
+
+			const head = document.createElement('div');
+			head.className = 'chunk-head';
+			head.innerHTML = `<span>Chunk ${n}</span><span>${slice.length} chars${leadLap ? ` · ${leadLap} overlap` : ''}</span>`;
+
+			const body = document.createElement('div');
+			if (leadLap > 0) {
+				const mark = document.createElement('span');
+				mark.className = 'chunk-overlap';
+				mark.title = 'Repeated overlap from previous chunk';
+				mark.textContent = slice.slice(0, leadLap);
+				body.append(mark, document.createTextNode(slice.slice(leadLap)));
+			} else {
+				body.textContent = slice;
+			}
+
+			item.append(head, body);
 			list.append(item);
 			if (end === source.length) break;
 			start = end - lap;

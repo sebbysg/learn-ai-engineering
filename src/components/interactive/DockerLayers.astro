@@ -5,20 +5,94 @@ import Explorable from './Explorable.astro';
 <Explorable
 	id="docker"
 	title="Docker layer cache"
-	help="Copy the dependency file and install packages before copying the code. A code-only edit can then reuse the install layer."
+	help="Copy the dependency file and install packages before copying the code. A code-only edit can then reuse the expensive install layer."
 >
 	<label class="ix-choice"><input data-docker-order type="checkbox" checked /> Copy lock file and install before copying application code</label>
 	<label class="ix-choice"><input data-docker-edit type="checkbox" /> Only application code changed</label>
+
+	<div class="ix-docker-stack" data-docker-stack aria-hidden="true"></div>
 	<p data-docker-result aria-live="polite"></p>
 </Explorable>
+
+<style>
+	.ix-docker-stack {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0.85rem 0;
+		padding: 0.8rem;
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+	.ix-docker-stack :global(.dk-layer) {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.5rem 0.75rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.86rem;
+		transition: background-color 200ms var(--lae-ease), border-color 200ms var(--lae-ease);
+	}
+	.ix-docker-stack :global(.dk-layer[data-cache='hit']) {
+		background: var(--ix-ok-bg);
+		border-color: var(--ix-ok);
+	}
+	.ix-docker-stack :global(.dk-layer[data-cache='miss']) {
+		background: var(--lae-warm-soft);
+		border-color: var(--lae-warm);
+	}
+	.ix-docker-stack :global(.dk-badge) {
+		font-family: system-ui, sans-serif;
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		padding: 0.12rem 0.5rem;
+		border-radius: 999px;
+		white-space: nowrap;
+	}
+	.ix-docker-stack :global(.dk-layer[data-cache='hit'] .dk-badge) {
+		color: var(--ix-ok);
+	}
+	.ix-docker-stack :global(.dk-layer[data-cache='miss'] .dk-badge) {
+		color: var(--lae-warm);
+	}
+</style>
 
 <script>
 	const root = document.querySelector<HTMLElement>('[data-explorable="docker"]');
 	const paint = () => {
 		if (!root) return;
-		const ordered = root.querySelector<HTMLInputElement>('[data-docker-order]')?.checked;
-		const codeOnly = root.querySelector<HTMLInputElement>('[data-docker-edit]')?.checked;
+		const ordered = Boolean(root.querySelector<HTMLInputElement>('[data-docker-order]')?.checked);
+		const codeOnly = Boolean(root.querySelector<HTMLInputElement>('[data-docker-edit]')?.checked);
 		const result = root.querySelector('[data-docker-result]');
+		const stack = root.querySelector('[data-docker-stack]');
+
+		const layers = ordered
+			? [
+					{ cmd: '1. FROM python:3.12-slim', hit: true, time: 'cached' },
+					{ cmd: '2. COPY pyproject.toml uv.lock ./', hit: codeOnly, time: codeOnly ? 'cached' : 'rebuilt' },
+					{ cmd: '3. RUN uv sync --frozen  (slow)', hit: codeOnly, time: codeOnly ? 'cached (0s)' : 'rebuilt (~45s)' },
+					{ cmd: '4. COPY src/ ./src/', hit: false, time: 'rebuilt (~1s)' },
+				]
+			: [
+					{ cmd: '1. FROM python:3.12-slim', hit: true, time: 'cached' },
+					{ cmd: '2. COPY . .  (copies code + lockfile)', hit: false, time: 'rebuilt (~1s)' },
+					{ cmd: '3. RUN uv sync --frozen  (slow)', hit: false, time: 'rebuilt (~45s)' },
+				];
+
+		if (stack) {
+			stack.innerHTML = layers
+				.map(
+					(l) =>
+						`<div class="dk-layer" data-cache="${l.hit ? 'hit' : 'miss'}"><span>${l.cmd}</span><span class="dk-badge">${l.time}</span></div>`,
+				)
+				.join('');
+		}
+
 		if (!result) return;
 		if (ordered && codeOnly) result.textContent = 'Cache hit on the install layer. Only the later code layer rebuilds.';
 		else if (!ordered && codeOnly) result.textContent = 'Cache miss. Copying all code first means the install step runs again after a code edit.';

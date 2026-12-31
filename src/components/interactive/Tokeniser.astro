@@ -12,8 +12,39 @@ import Explorable from './Explorable.astro';
 		<input data-token-input type="text" value="Staff on probation may not claim dental benefits." />
 	</label>
 	<p data-token-count aria-live="polite"></p>
-	<p data-token-list></p>
+	<div class="ix-token-chips" data-token-list></div>
 </Explorable>
+
+<style>
+	.ix-token-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		padding: 0.7rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.9rem;
+	}
+	.ix-token-chips :global(.tok-chip) {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.18rem 0.48rem;
+		border-radius: 0.4rem;
+		border: 1px solid transparent;
+		font-weight: 600;
+		animation: laeReveal 180ms var(--lae-ease) both;
+	}
+	.ix-token-chips :global(.tok-0) { background: rgba(15, 118, 110, 0.18); border-color: rgba(15, 118, 110, 0.45); }
+	.ix-token-chips :global(.tok-1) { background: rgba(37, 99, 139, 0.18); border-color: rgba(37, 99, 139, 0.45); }
+	.ix-token-chips :global(.tok-2) { background: rgba(194, 89, 43, 0.18); border-color: rgba(194, 89, 43, 0.45); }
+	.ix-token-chips :global(.tok-3) { background: rgba(180, 125, 24, 0.18); border-color: rgba(180, 125, 24, 0.45); }
+	.ix-token-chips :global(.tok-4) { background: rgba(45, 134, 89, 0.18); border-color: rgba(45, 134, 89, 0.45); }
+	.ix-token-chips :global(.tok-space) {
+		opacity: 0.55;
+	}
+</style>
 
 <script>
 	import { mountTokeniser } from './tokeniser-client';

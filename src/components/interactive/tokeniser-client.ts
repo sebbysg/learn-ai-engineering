@@ -21,7 +21,20 @@ export function mountTokeniser(): void {
 	const paint = () => {
 		const tokens = approximateTokens(input.value);
 		count.textContent = `${tokens.length} approximate tokens. Spaces are shown as ·.`;
-		list.textContent = tokens.map((token) => `[${token}]`).join(' ');
+		list.replaceChildren();
+		tokens.forEach((token, idx) => {
+			const chip = document.createElement('span');
+			chip.className = `tok-chip tok-${idx % 5}`;
+			if (token.startsWith('·')) {
+				const dot = document.createElement('span');
+				dot.className = 'tok-space';
+				dot.textContent = '·';
+				chip.append(dot, document.createTextNode(token.slice(1)));
+			} else {
+				chip.textContent = token;
+			}
+			list.append(chip);
+		});
 	};
 	input.addEventListener('input', paint);
 	paint();

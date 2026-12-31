@@ -76,8 +76,16 @@
 	width: 100%;
 }
 
-/* Starlight adds a top margin to every sibling. Keep controls in a row aligned. */
-.ix-row > * + * {
+/* Starlight adds a top margin to every sibling. Keep controls in horizontal flex rows aligned. */
+.ix-row > * + *,
+.ix-steps > * + *,
+.ix-token-chips > * + *,
+.ix-budget-slots > * + *,
+.ix-vram-legend > * + *,
+.ix-bar-row > * + *,
+.ix-fit-bar-row > * + *,
+.ix-attn-controls > * + *,
+.ix-git-meta > * + * {
 	margin-top: 0;
 }
 

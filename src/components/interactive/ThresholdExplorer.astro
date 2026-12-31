@@ -5,7 +5,7 @@ import Explorable from './Explorable.astro';
 <Explorable
 	id="threshold"
 	title="Move the classification threshold"
-	help="Each row is a made-up case with a model score. The slider is the cut-off: scores at or above it are flagged positive. Watch the confusion matrix, precision, and recall move together."
+	help="Each dot is a made-up case with a model score. Drag the threshold cut-off: everything to its right is flagged positive. Watch the confusion matrix, precision, and recall trade off."
 >
 	<div class="ix-row">
 		<label>
@@ -14,18 +14,78 @@ import Explorable from './Explorable.astro';
 		</label>
 		<p class="ix-status" data-threshold-value>0.50</p>
 	</div>
-	<table class="ix-matrix">
+
+	<svg class="ix-plot ix-thresh-svg" data-threshold-plot viewBox="0 0 520 130" role="img" aria-label="Case scores plotted along a threshold line"></svg>
+
+	<div class="ix-thresh-bars" aria-hidden="true">
+		<div class="ix-bar-row">
+			<span>Precision</span>
+			<div class="progress-meter"><span data-bar-precision></span></div>
+			<code data-val-precision>—</code>
+		</div>
+		<div class="ix-bar-row">
+			<span>Recall</span>
+			<div class="progress-meter"><span data-bar-recall></span></div>
+			<code data-val-recall>—</code>
+		</div>
+		<div class="ix-bar-row">
+			<span>F1</span>
+			<div class="progress-meter"><span data-bar-f1></span></div>
+			<code data-val-f1>—</code>
+		</div>
+	</div>
+
+	<table class="ix-matrix ix-cm">
 		<caption>Confusion matrix for this threshold</caption>
 		<thead>
 			<tr><th></th><th>Predicted negative</th><th>Predicted positive</th></tr>
 		</thead>
 		<tbody>
-			<tr><th>Actually negative</th><td data-tn>0</td><td data-fp>0</td></tr>
-			<tr><th>Actually positive</th><td data-fn>0</td><td data-tp>0</td></tr>
+			<tr><th>Actually negative</th><td data-tn class="cm-ok">0</td><td data-fp class="cm-bad">0</td></tr>
+			<tr><th>Actually positive</th><td data-fn class="cm-bad">0</td><td data-tp class="cm-ok">0</td></tr>
 		</tbody>
 	</table>
 	<p data-threshold-metrics aria-live="polite"></p>
 </Explorable>
+
+<style>
+	.ix-thresh-svg {
+		display: block;
+		margin: 0.5rem 0 0.85rem;
+	}
+	.ix-thresh-bars {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0.75rem 0 1rem;
+	}
+	.ix-bar-row {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-size: 0.88rem;
+	}
+	.ix-bar-row > span:first-child {
+		min-width: 4.8rem;
+		font-weight: 600;
+	}
+	.ix-bar-row > code {
+		min-width: 2.6rem;
+		text-align: right;
+	}
+	.ix-cm td {
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		transition: background-color 200ms var(--lae-ease);
+	}
+	.ix-cm td.cm-ok {
+		background: var(--ix-ok-bg);
+		color: var(--ix-ok);
+	}
+	.ix-cm td.cm-bad {
+		background: var(--ix-bad-bg);
+		color: var(--ix-bad);
+	}
+</style>
 
 <script>
 	import { mountThreshold } from './threshold-client';

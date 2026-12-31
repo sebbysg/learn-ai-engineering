@@ -21,6 +21,7 @@ function mountOne(root: HTMLElement): void {
 		back.disabled = index === 0;
 		next.disabled = index === panels.length - 1;
 		if (status) status.textContent = `Step ${index + 1} of ${panels.length}.`;
+		root.dispatchEvent(new CustomEvent('stepper-change', { detail: { index } }));
 	};
 
 	back.addEventListener('click', () => {

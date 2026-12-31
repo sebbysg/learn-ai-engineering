@@ -5,7 +5,7 @@ import Explorable from './Explorable.astro';
 <Explorable
 	id="gradient"
 	title="Learning rate and one weight"
-	help="The model predicts y-hat = w × 2 and the target is 10. Each step moves w against the slope of squared error. Change the learning rate, then step. Too small crawls. Too large overshoots."
+	help="The model predicts y-hat = w × 2 and the target is 10 (optimal w = 5). Each step moves w against the slope of squared error. Change the learning rate, then step or press Play to watch convergence or overshoot."
 >
 	<div class="ix-row">
 		<label>
@@ -14,10 +14,11 @@ import Explorable from './Explorable.astro';
 		</label>
 		<p class="ix-status" data-lr-value>0.05</p>
 	</div>
-	<svg class="ix-plot" data-gd-plot viewBox="0 0 320 160" role="img" aria-label="Loss curve with the current weight marked"></svg>
+	<svg class="ix-plot" data-gd-plot viewBox="0 0 460 190" role="img" aria-label="Loss curve with the current weight, target minimum, and step trail"></svg>
 	<p data-gd-readout aria-live="polite"></p>
 	<div class="ix-row">
 		<button type="button" data-gd-step>Take one step</button>
+		<button type="button" data-gd-play>Play</button>
 		<button type="button" data-gd-reset>Reset weight</button>
 	</div>
 </Explorable>

@@ -5,7 +5,7 @@ import Explorable from './Explorable.astro';
 <Explorable
 	id="sampler"
 	title="Temperature and top-p on a toy distribution"
-	help="Five made-up next-token scores. Temperature rescales them before the probabilities are formed. Top-p then keeps the smallest set whose probabilities add up to p. This is a teaching sampler, not a model."
+	help="Five made-up next-token scores. Temperature rescales them before probabilities are formed. Top-p keeps the smallest set whose probabilities sum to p. This is a teaching sampler, not a model."
 >
 	<div class="ix-row">
 		<label>Temperature <input data-temp type="range" min="0.2" max="1.8" step="0.1" value="1" /></label>
@@ -13,7 +13,7 @@ import Explorable from './Explorable.astro';
 		<label>Top-p <input data-topp type="range" min="0.3" max="1" step="0.05" value="1" /></label>
 		<p class="ix-status" data-topp-value>1.00</p>
 	</div>
-	<table class="ix-matrix">
+	<table class="ix-matrix ix-sampler-table">
 		<caption>Toy next-token probabilities</caption>
 		<thead><tr><th>Token</th><th>Probability</th><th>Kept by top-p</th></tr></thead>
 		<tbody data-sample-body></tbody>
@@ -23,6 +23,53 @@ import Explorable from './Explorable.astro';
 		<p class="ix-status" data-sample-draw-result aria-live="polite"></p>
 	</div>
 </Explorable>
+
+<style>
+	.ix-sampler-table :global(tr[data-kept='false']) {
+		opacity: 0.45;
+	}
+	.ix-sampler-table :global(tr[data-drawn='true']) {
+		background: var(--lae-warm-soft);
+	}
+	.ix-sampler-table :global(.prob-cell) {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+	.ix-sampler-table :global(.prob-bar-bg) {
+		flex: 1;
+		height: 0.65rem;
+		border-radius: 999px;
+		background: var(--sl-color-gray-5);
+		overflow: hidden;
+		min-width: 4.5rem;
+	}
+	.ix-sampler-table :global(.prob-bar-fill) {
+		display: block;
+		height: 100%;
+		border-radius: 999px;
+		background: var(--sl-color-accent);
+		transition: width 260ms var(--lae-ease);
+	}
+	.ix-sampler-table :global(tr[data-drawn='true'] .prob-bar-fill) {
+		background: var(--lae-warm);
+	}
+	.ix-sampler-table :global(.kept-badge) {
+		display: inline-block;
+		padding: 0.08rem 0.48rem;
+		border-radius: 999px;
+		font-size: 0.78rem;
+		font-weight: 600;
+	}
+	.ix-sampler-table :global(.kept-yes) {
+		background: var(--ix-ok-bg);
+		color: var(--ix-ok);
+	}
+	.ix-sampler-table :global(.kept-no) {
+		background: var(--sl-color-gray-5);
+		color: var(--ix-muted);
+	}
+</style>
 
 <script>
 	import { mountSampler } from './sampler-client';

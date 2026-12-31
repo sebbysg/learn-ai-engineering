@@ -28,6 +28,167 @@ const steps = [
 <Stepper
 	id="attention"
 	title="Attention, token by token"
-	help="Step through one query. The weights are illustrative, not a measured model run."
+	help="Step through one query. The weights are illustrative, not a measured model run. Toggle the sentence below to see how context changes where “bank” attends."
 	steps={steps}
-/>
+>
+	<div class="ix-attn-stage" data-step-visual data-step="0">
+		<div class="ix-attn-controls">
+			<span class="ix-attn-label">Compare context:</span>
+			<button type="button" class="ix-attn-toggle" data-attn-mode="river" aria-pressed="true">“I sat on the river bank”</button>
+			<button type="button" class="ix-attn-toggle" data-attn-mode="finance" aria-pressed="false">“The bank raised its rates”</button>
+		</div>
+		<svg class="ix-attn-svg" data-attn-svg viewBox="0 0 540 185" role="img" aria-label="Visual attention arcs connecting tokens in a sentence"></svg>
+	</div>
+</Stepper>
+
+<style>
+	.ix-attn-stage {
+		margin-top: 0.75rem;
+		padding: 0.85rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-radius: 0.65rem;
+		background: var(--sl-color-black);
+	}
+	.ix-attn-controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		margin-bottom: 0.65rem;
+	}
+	.ix-attn-label {
+		font-size: 0.84rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+	}
+	.ix-attn-toggle {
+		height: auto !important;
+		padding: 0.25rem 0.65rem !important;
+		font-size: 0.82rem !important;
+		border-radius: 999px !important;
+	}
+	.ix-attn-toggle[aria-pressed='true'] {
+		background: var(--sl-color-accent) !important;
+		color: #ffffff !important;
+	}
+	:root[data-theme='dark'] .ix-attn-toggle[aria-pressed='true'] {
+		color: #072220 !important;
+	}
+	.ix-attn-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-stepper="attention"]');
+	const visual = root?.querySelector<HTMLElement>('[data-step-visual]');
+	const svg = visual?.querySelector<SVGSVGElement>('[data-attn-svg]');
+	if (root && visual && svg) {
+		let mode: 'river' | 'finance' = 'river';
+		const toggles = [...visual.querySelectorAll<HTMLButtonElement>('[data-attn-mode]')];
+
+		const scenes = {
+			river: {
+				tokens: ['I', 'sat', 'on', 'the', 'river', 'bank'],
+				queryIdx: 5,
+				focusIdx: 4,
+				weights: [0.04, 0.11, 0.05, 0.06, 0.62, 0.12],
+				sense: 'waterfront / shoreline',
+			},
+			finance: {
+				tokens: ['The', 'bank', 'raised', 'its', 'interest', 'rates'],
+				queryIdx: 1,
+				focusIdx: 5,
+				weights: [0.05, 0.16, 0.21, 0.04, 0.22, 0.32],
+				sense: 'financial institution (encoder sees ahead; causal decoder only sees left)',
+			},
+		};
+
+		const paint = () => {
+			const step = Number(visual.dataset.step || '0');
+			const scene = scenes[mode];
+			const n = scene.tokens.length;
+			const startX = 52;
+			const gap = 86;
+			const tokY = 128;
+
+			const arcs = scene.tokens
+				.map((_, i) => {
+					if (step < 2) return '';
+					const w = scene.weights[i];
+					const x1 = startX + scene.queryIdx * gap;
+					const x2 = startX + i * gap;
+					const blocked = step === 4 && i > scene.queryIdx;
+					if (i === scene.queryIdx) return '';
+					const midX = (x1 + x2) / 2;
+					const lift = Math.min(82, 24 + Math.abs(scene.queryIdx - i) * 14);
+					const stroke = blocked ? 'var(--sl-color-gray-4)' : i === scene.focusIdx ? 'var(--lae-warm)' : 'var(--sl-color-accent)';
+					const sw = blocked ? 1.4 : Math.max(1.4, w * 9.5);
+					const dash = blocked ? 'stroke-dasharray="4 4"' : '';
+					const opacity = blocked ? 0.35 : Math.max(0.25, Math.min(0.95, w + 0.25));
+					const labelY = tokY - lift * 0.65 - 16;
+					const wText =
+						step >= 2 && (i === scene.focusIdx || w >= 0.11 || blocked)
+							? `<text x="${midX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${blocked ? 'var(--sl-color-gray-3)' : stroke}" font-size="10" font-weight="700" font-family="ui-monospace, monospace">${blocked ? 'masked' : `${Math.round(w * 100)}%`}</text>`
+							: '';
+					return `<path d="M ${x1} ${tokY - 18} Q ${midX} ${tokY - lift - 20} ${x2} ${tokY - 18}" fill="none" stroke="${stroke}" stroke-width="${sw.toFixed(1)}" opacity="${opacity.toFixed(2)}" ${dash} stroke-linecap="round" />${wText}`;
+				})
+				.join('');
+
+			const boxes = scene.tokens
+				.map((tok, i) => {
+					const x = startX + i * gap;
+					const isQ = i === scene.queryIdx;
+					const isFocus = i === scene.focusIdx;
+					const blocked = step === 4 && i > scene.queryIdx;
+					const fill = isQ
+						? 'var(--sl-color-accent-low)'
+						: step >= 1 && isFocus && !blocked
+							? 'var(--lae-warm-soft)'
+							: 'var(--sl-color-bg-nav)';
+					const border = isQ
+						? 'var(--sl-color-accent)'
+						: step >= 1 && isFocus && !blocked
+							? 'var(--lae-warm)'
+							: 'var(--sl-color-hairline-light)';
+					const roleTag =
+						step >= 1
+							? isQ
+								? '<text y="32" text-anchor="middle" fill="var(--sl-color-accent)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">Query (Q)</text>'
+								: blocked
+									? '<text y="32" text-anchor="middle" fill="var(--sl-color-gray-3)" font-size="9.5" font-family="ui-monospace, monospace">future (masked)</text>'
+									: isFocus
+										? '<text y="32" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">Key (K) · Value (V)</text>'
+										: '<text y="32" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9" font-family="ui-monospace, monospace">K, V</text>'
+							: '';
+					return `
+						<g transform="translate(${x} ${tokY})" opacity="${blocked ? '0.45' : '1'}">
+							<rect x="-34" y="-17" width="68" height="34" rx="8" fill="${fill}" stroke="${border}" stroke-width="${isQ || (step >= 1 && isFocus) ? 2 : 1.2}" />
+							<text text-anchor="middle" dy="5" fill="var(--sl-color-white)" font-size="13" font-weight="${isQ ? 700 : 500}" font-family="ui-monospace, monospace">${tok}</text>
+							${roleTag}
+						</g>
+					`;
+				})
+				.join('');
+
+			const banner =
+				step >= 3
+					? `<text x="270" y="176" text-anchor="middle" fill="var(--sl-color-accent)" font-size="11" font-weight="600" font-family="system-ui, sans-serif">Updated representation of “bank” → ${scene.sense}</text>`
+					: `<text x="270" y="176" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10.5" font-family="system-ui, sans-serif">${step === 0 ? 'Each token begins with its static input embedding.' : step === 1 ? 'Query asks what context it needs; Keys advertise what each neighbour offers.' : 'Softmax converts Q·K dot products into attention weights.'}</text>`;
+
+			svg.innerHTML = `${arcs}${boxes}${banner}`;
+		};
+
+		toggles.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				mode = btn.dataset.attnMode === 'finance' ? 'finance' : 'river';
+				toggles.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+				paint();
+			});
+		});
+		root.addEventListener('stepper-change', paint);
+		paint();
+	}
+</script>
