@@ -1,0 +1,234 @@
+---
+const checks = [
+	{
+		id: 'term',
+		label: 'I can open a Linux terminal and say which machine I am on.',
+		targetHref: '/01-environment/',
+		targetTitle: 'Module 1 · Your developer environment',
+		reason: 'Start here to get comfortable with WSL, Linux paths, and knowing which machine a terminal is attached to.',
+	},
+	{
+		id: 'files',
+		label: 'I can copy a downloaded file into my Linux home folder.',
+		targetHref: '/01-environment/moving-files/',
+		targetTitle: 'Module 1 · Moving files between Windows, WSL and remote',
+		reason: 'Jump straight into the file-movement walkthrough so moving datasets and code never slows you down.',
+	},
+	{
+		id: 'git',
+		label: 'I can create a Git commit and say where that change lives before I push.',
+		targetHref: '/02-python-git/',
+		targetTitle: 'Module 2 · Python, environments and Git',
+		reason: 'Start with Python tooling, uv environments, and Git branching before diving into ML and AI systems.',
+	},
+	{
+		id: 'csv',
+		label: 'I can load a CSV, spot a missing value, and explain why a random split can leak a time series.',
+		targetHref: '/04-data-ml/',
+		targetTitle: 'Module 4 · Data wrangling and classical ML',
+		reason: 'Build solid data hygiene, leakage-free validation, and classical ML baselines before neural networks.',
+	},
+	{
+		id: 'token',
+		label: 'I can explain what a token is, and why an LLM call forgets the previous turn.',
+		targetHref: '/06-nlp-transformers/',
+		targetTitle: 'Module 6 · NLP and transformers',
+		reason: 'Start with tokens, embeddings, and attention—then move straight into calling LLMs reliably in Module 7.',
+	},
+	{
+		id: 'rag',
+		label: 'I can explain why a RAG answer needs the retrieved passage, not just a fluent sentence.',
+		targetHref: '/08-rag/',
+		targetTitle: 'Module 8 · Retrieval-augmented generation',
+		reason: 'Dive into chunking, vector search, reranking, and grounding answers in your own documents.',
+	},
+	{
+		id: 'eval',
+		label: 'I can name one check that must live in code rather than in a prompt.',
+		targetHref: '/09-evaluation/',
+		targetTitle: 'Module 9 · Evaluating AI systems',
+		reason: 'Start with golden sets, code assertions, and evals—then continue into agents, safety, and MLOps.',
+	},
+];
+---
+
+<section class="ix lae-finder" id="find-your-start" data-path-finder aria-labelledby="finder-heading">
+	<p class="ix-kicker">Interactive self-assessment</p>
+	<h2 id="finder-heading">Find your starting module</h2>
+	<p class="ix-help">
+		Tick everything you can already do comfortably. The first unchecked item points to the best module to begin.
+	</p>
+
+	<div class="lae-finder-list" data-finder-checks>
+		{
+			checks.map((item, idx) => (
+				<label class="ix-choice lae-finder-item">
+					<input type="checkbox" data-finder-idx={idx} />
+					<span>{item.label}</span>
+				</label>
+			))
+		}
+	</div>
+
+	<div class="lae-finder-result" data-finder-result aria-live="polite">
+		<div class="lae-finder-result-copy">
+			<span class="lae-finder-badge" data-finder-badge>Recommended start</span>
+			<strong data-finder-title>{checks[0].targetTitle}</strong>
+			<p data-finder-reason>{checks[0].reason}</p>
+		</div>
+		<div class="lae-finder-result-actions">
+			<a class="lae-finder-cta" data-finder-link href={checks[0].targetHref}>Open module &rarr;</a>
+			<button type="button" class="lae-finder-reset" data-finder-reset>Reset</button>
+		</div>
+	</div>
+
+	<script type="application/json" data-finder-data set:html={JSON.stringify(checks)} />
+</section>
+
+<style>
+	.lae-finder-list {
+		display: grid;
+		gap: 0.4rem;
+		margin: 0.85rem 0 1.1rem;
+	}
+
+	.lae-finder-item {
+		margin: 0;
+	}
+
+	.lae-finder-result {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem 1.15rem;
+		border-radius: 0.7rem;
+		border: 1px solid var(--sl-color-accent);
+		background: var(--sl-color-black);
+		transition: border-color 180ms var(--lae-ease), background-color 180ms var(--lae-ease);
+	}
+
+	.lae-finder-result[data-all-done='true'] {
+		border-color: var(--ix-ok);
+		background: var(--ix-ok-bg);
+	}
+
+	.lae-finder-result-copy {
+		display: grid;
+		gap: 0.25rem;
+		flex: 1 1 18rem;
+	}
+
+	.lae-finder-badge {
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--sl-color-accent);
+	}
+
+	.lae-finder-result[data-all-done='true'] .lae-finder-badge {
+		color: var(--ix-ok);
+	}
+
+	.lae-finder-result-copy strong {
+		font-size: 1.05rem;
+		color: var(--sl-color-white);
+	}
+
+	.lae-finder-result-copy p {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--ix-muted);
+	}
+
+	.lae-finder-result-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.lae-finder-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.55rem 1rem;
+		border-radius: 0.5rem;
+		background: var(--sl-color-accent);
+		color: #ffffff;
+		font-weight: 600;
+		font-size: 0.92rem;
+		text-decoration: none;
+		transition: transform 140ms var(--lae-ease), filter 160ms var(--lae-ease);
+	}
+
+	:root[data-theme='dark'] .lae-finder-cta {
+		color: #072220;
+	}
+
+	.lae-finder-cta:hover {
+		transform: translateY(-1px);
+		filter: brightness(1.06);
+	}
+
+	.lae-finder-reset {
+		height: 2.35rem;
+		font-size: 0.85rem;
+	}
+</style>
+
+<script>
+	interface FinderItem {
+		id: string;
+		label: string;
+		targetHref: string;
+		targetTitle: string;
+		reason: string;
+	}
+
+	const root = document.querySelector<HTMLElement>('[data-path-finder]');
+	if (root && root.dataset.ready !== 'true') {
+		root.dataset.ready = 'true';
+		const dataEl = root.querySelector('[data-finder-data]');
+		const checks = JSON.parse(dataEl?.textContent || '[]') as FinderItem[];
+		const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-finder-idx]')];
+		const box = root.querySelector<HTMLElement>('[data-finder-result]');
+		const badge = root.querySelector('[data-finder-badge]');
+		const title = root.querySelector('[data-finder-title]');
+		const reason = root.querySelector('[data-finder-reason]');
+		const link = root.querySelector<HTMLAnchorElement>('[data-finder-link]');
+		const reset = root.querySelector<HTMLButtonElement>('[data-finder-reset]');
+
+		const paint = () => {
+			const firstMissing = inputs.findIndex((input) => !input.checked);
+			if (!box || !badge || !title || !reason || !link) return;
+			if (firstMissing === -1) {
+				box.dataset.allDone = 'true';
+				badge.textContent = 'Strong foundation';
+				title.textContent = 'Jump into Agents, Safety, MLOps, or Capstones';
+				reason.textContent = 'You already have the core habits. Start at Module 10 or test yourself with a capstone or timed mock exam.';
+				link.href = '/10-agents/';
+				link.textContent = 'Open Module 10 →';
+			} else {
+				const rec = checks[firstMissing];
+				box.dataset.allDone = 'false';
+				badge.textContent = `Recommended start (${inputs.filter((i) => i.checked).length}/${inputs.length} ticked)`;
+				title.textContent = rec.targetTitle;
+				reason.textContent = rec.reason;
+				link.href = rec.targetHref;
+				link.textContent = 'Open module →';
+			}
+		};
+
+		inputs.forEach((input) => input.addEventListener('change', paint));
+		reset?.addEventListener('click', () => {
+			inputs.forEach((input) => {
+				input.checked = false;
+			});
+			paint();
+		});
+		paint();
+	}
+</script>

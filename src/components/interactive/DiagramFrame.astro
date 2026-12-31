@@ -7,43 +7,251 @@ interface Props {
 const { src, title } = Astro.props;
 ---
 
-<figure class="diagram-frame">
-	<div class="diagram-scroll" tabindex="0" role="group" aria-label={`Diagram: ${title}. Scrolls sideways.`}>
-		<iframe src={src} title={title} loading="lazy"></iframe>
+<figure class="diagram-frame" data-diagram-frame data-diagram-src={src}>
+	<div class="diagram-bar">
+		<span class="diagram-title">{title}</span>
+		<div class="diagram-actions">
+			<button
+				type="button"
+				class="diagram-btn"
+				data-diagram-expand
+				aria-expanded="false"
+				aria-label={`Expand ${title} diagram`}
+			>
+				Expand
+			</button>
+			<a class="diagram-link" href={src} target="_blank" rel="noopener noreferrer">
+				<span>Open standalone</span>
+				<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+					<path d="M6 3H13V10M13 3L5 11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
+			</a>
+		</div>
 	</div>
-	<figcaption>
-		Scroll sideways to see the rest of the diagram, or <a href={src}>open it on its own page</a>.
+	<div class="diagram-viewport" tabindex="0" role="group" aria-label={`Interactive diagram: ${title}`}>
+		<iframe src={src} title={title} loading="lazy" data-diagram-iframe></iframe>
+	</div>
+	<figcaption class="diagram-caption">
+		Interactive diagram — pan, zoom, or click nodes inside the frame, or press <strong>Expand</strong> for a larger view.
 	</figcaption>
 </figure>
 
 <style>
 	.diagram-frame {
-		margin: 1.2rem 0;
+		margin: 1.5rem 0;
 		border: 1px solid var(--sl-color-hairline-light);
-		border-radius: 0.5rem;
+		border-radius: 0.8rem;
 		overflow: hidden;
 		background: var(--sl-color-bg-nav);
+		box-shadow: var(--lae-shadow-sm);
+		transition: border-color 180ms var(--lae-ease), box-shadow 180ms var(--lae-ease);
 	}
-	.diagram-scroll {
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
+
+	.diagram-frame:hover {
+		border-color: var(--sl-color-accent);
+		box-shadow: var(--lae-shadow-md);
 	}
+
+	.diagram-frame[data-expanded='true'] {
+		position: fixed;
+		inset: 1.25rem;
+		z-index: 1000;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		border-color: var(--sl-color-accent);
+		box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55), 0 24px 64px rgba(0, 0, 0, 0.45);
+	}
+
+	.diagram-bar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.5rem 0.9rem;
+		padding: 0.65rem 0.9rem;
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+	}
+
+	.diagram-title {
+		font-size: 0.9rem;
+		font-weight: 650;
+		color: var(--sl-color-white);
+	}
+
+	.diagram-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+		margin-top: 0;
+	}
+
+	.diagram-btn {
+		cursor: pointer;
+		font: inherit;
+		font-size: 0.82rem;
+		font-weight: 600;
+		padding: 0.28rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+		transition: background-color 150ms var(--lae-ease), color 150ms var(--lae-ease);
+	}
+
+	.diagram-btn:hover {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+
+	:root[data-theme='dark'] .diagram-btn:hover {
+		color: #072220;
+	}
+
+	.diagram-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		font-size: 0.82rem;
+		font-weight: 500;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+		margin-top: 0;
+	}
+
+	.diagram-link:hover {
+		color: var(--sl-color-accent-high);
+		text-decoration: underline;
+	}
+
+	.diagram-viewport {
+		width: 100%;
+		overflow: hidden;
+		background: var(--sl-color-black);
+	}
+
+	.diagram-frame[data-expanded='true'] .diagram-viewport {
+		flex: 1 1 auto;
+		min-height: 0;
+	}
+
 	iframe {
 		display: block;
-		width: 72rem;
-		max-width: none;
-		height: 46rem;
+		width: 100%;
+		max-width: 100%;
+		height: clamp(24rem, 56vh, 38rem);
 		border: 0;
-		background: var(--sl-color-bg);
+		background: var(--sl-color-black);
 	}
-	figcaption {
-		padding: 0.45rem 0.7rem;
-		font-size: 0.9rem;
+
+	.diagram-frame[data-expanded='true'] iframe {
+		height: 100%;
+	}
+
+	.diagram-caption {
+		padding: 0.5rem 0.9rem;
+		font-size: 0.84rem;
 		color: var(--sl-color-gray-2);
+		border-top: 1px solid var(--sl-color-hairline-light);
 	}
+
 	@media (max-width: 40rem) {
+		.diagram-frame[data-expanded='true'] {
+			inset: 0.5rem;
+		}
 		iframe {
-			height: 36rem;
+			height: 22rem;
 		}
 	}
 </style>
+
+<script>
+	function currentTheme(): 'light' | 'dark' {
+		return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+	}
+
+	function withThemeParam(rawSrc: string, theme: 'light' | 'dark'): string {
+		try {
+			const url = new URL(rawSrc, window.location.origin);
+			url.searchParams.set('theme', theme);
+			return `${url.pathname}${url.search}${url.hash}`;
+		} catch {
+			return rawSrc;
+		}
+	}
+
+	function syncIframeTheme(iframe: HTMLIFrameElement, theme: 'light' | 'dark'): void {
+		try {
+			const doc = iframe.contentDocument;
+			if (doc?.documentElement) {
+				doc.documentElement.setAttribute('data-theme', theme);
+				doc.documentElement.setAttribute('data-theme-resolved', '1');
+			}
+		} catch {
+			// Ignore cross-origin iframes if any ever appear.
+		}
+	}
+
+	function mountDiagrams(): void {
+		const frames = [...document.querySelectorAll<HTMLElement>('[data-diagram-frame]')];
+		if (frames.length === 0) return;
+
+		const applyThemeToAll = () => {
+			const theme = currentTheme();
+			for (const frame of frames) {
+				const iframe = frame.querySelector<HTMLIFrameElement>('[data-diagram-iframe]');
+				if (!iframe) continue;
+				syncIframeTheme(iframe, theme);
+			}
+		};
+
+		for (const frame of frames) {
+			if (frame.dataset.ready === 'true') continue;
+			frame.dataset.ready = 'true';
+
+			const iframe = frame.querySelector<HTMLIFrameElement>('[data-diagram-iframe]');
+			const expandBtn = frame.querySelector<HTMLButtonElement>('[data-diagram-expand]');
+			const rawSrc = frame.dataset.diagramSrc ?? iframe?.getAttribute('src') ?? '';
+
+			if (iframe && rawSrc) {
+				const themedSrc = withThemeParam(rawSrc, currentTheme());
+				if (iframe.getAttribute('src') !== themedSrc) {
+					iframe.setAttribute('src', themedSrc);
+				}
+				iframe.addEventListener('load', () => syncIframeTheme(iframe, currentTheme()));
+			}
+
+			const setExpanded = (expanded: boolean) => {
+				frame.dataset.expanded = expanded ? 'true' : 'false';
+				if (expandBtn) {
+					expandBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+					expandBtn.textContent = expanded ? 'Close' : 'Expand';
+				}
+				document.body.style.overflow = expanded ? 'hidden' : '';
+			};
+
+			expandBtn?.addEventListener('click', () => {
+				setExpanded(frame.dataset.expanded !== 'true');
+			});
+
+			window.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape' && frame.dataset.expanded === 'true') {
+					setExpanded(false);
+					expandBtn?.focus();
+				}
+			});
+		}
+
+		if (document.documentElement.dataset.diagramThemeObserved !== 'true') {
+			document.documentElement.dataset.diagramThemeObserved = 'true';
+			new MutationObserver(applyThemeToAll).observe(document.documentElement, {
+				attributes: true,
+				attributeFilter: ['data-theme'],
+			});
+		}
+	}
+
+	mountDiagrams();
+</script>

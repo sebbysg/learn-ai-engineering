@@ -31,6 +31,12 @@ function mountOne(root: HTMLElement): void {
 		index = Math.min(panels.length - 1, index + 1);
 		show();
 	});
+	pills.forEach((pill, i) => {
+		pill.addEventListener('click', () => {
+			index = i;
+			show();
+		});
+	});
 	root.addEventListener('keydown', (event) => {
 		if (event.key === 'ArrowRight') next.click();
 		if (event.key === 'ArrowLeft') back.click();

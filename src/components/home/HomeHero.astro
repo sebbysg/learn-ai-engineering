@@ -1,0 +1,267 @@
+<section class="lae-hero" aria-label="Introduction">
+	<div class="lae-hero-copy">
+		<p class="lae-hero-lead">
+			A hands-on, plain-language guide from your first Linux terminal command to shipping evaluated, production-ready AI systems.
+		</p>
+		<p class="lae-hero-sub">
+			No account, no tracking, and nothing sent to a server. Interactive explorables, quizzes, runnable Python, and spaced review all run directly in this browser.
+		</p>
+		<div class="lae-hero-actions">
+			<a class="lae-btn lae-btn-primary" href="/01-environment/">Start at Module 1 &rarr;</a>
+			<a class="lae-btn lae-btn-secondary" href="#find-your-start">Find your starting point</a>
+		</div>
+	</div>
+
+	<div class="lae-hero-art" aria-hidden="true">
+		<svg viewBox="0 0 680 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="lae-journey-svg">
+			<defs>
+				<linearGradient id="lae-flow-grad" x1="20" y1="75" x2="660" y2="75" gradientUnits="userSpaceOnUse">
+					<stop offset="0%" stop-color="var(--sl-color-accent)" />
+					<stop offset="50%" stop-color="var(--lae-blue)" />
+					<stop offset="100%" stop-color="var(--lae-warm)" />
+				</linearGradient>
+			</defs>
+
+			<!-- Subtle atmospheric accents -->
+			<circle cx="108" cy="75" r="56" fill="var(--sl-color-accent)" opacity="0.08" />
+			<circle cx="340" cy="75" r="56" fill="var(--lae-blue)" opacity="0.08" />
+			<circle cx="572" cy="75" r="56" fill="var(--lae-warm)" opacity="0.09" />
+
+			<!-- Connecting flow line between stages -->
+			<path
+				d="M 196 75 H 244 M 436 75 H 484"
+				stroke="var(--sl-color-hairline-light)"
+				stroke-width="2.5"
+				stroke-linecap="round"
+			/>
+			<path
+				d="M 196 75 H 484"
+				stroke="url(#lae-flow-grad)"
+				stroke-width="2.5"
+				stroke-linecap="round"
+				stroke-dasharray="6 8"
+				class="lae-flow-dash"
+			/>
+
+			<!-- Animated signal pulses along the connectors -->
+			<circle r="4" fill="var(--sl-color-accent)" class="lae-pulse-dot">
+				<animateMotion dur="3.6s" repeatCount="indefinite" path="M 196 75 H 244" />
+			</circle>
+			<circle r="4" fill="var(--lae-warm)" class="lae-pulse-dot">
+				<animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path="M 436 75 H 484" />
+			</circle>
+
+			<!-- Stage 1: Foundations -->
+			<g class="lae-stage lae-stage-1">
+				<rect x="8" y="18" width="192" height="114" rx="14" fill="var(--sl-color-black)" stroke="var(--sl-color-hairline-light)" stroke-width="1.5" />
+				<rect x="22" y="32" width="32" height="32" rx="9" fill="var(--sl-color-accent-low)" />
+				<path d="M32 43 L38 48 L32 53 M41 53 H46" stroke="var(--sl-color-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+				<text x="64" y="45" fill="var(--sl-color-accent)" font-size="11" font-weight="700" letter-spacing="0.06em" font-family="system-ui, sans-serif">TRACK 1 · 1–5</text>
+				<text x="64" y="63" fill="var(--sl-color-white)" font-size="15" font-weight="700" font-family="system-ui, sans-serif">Foundations</text>
+				<text x="22" y="92" fill="var(--sl-color-gray-2)" font-size="10.5" font-family="system-ui, sans-serif">Linux · Git · Python · ML</text>
+				<rect x="22" y="106" width="164" height="5" rx="2.5" fill="var(--sl-color-gray-5)" />
+				<rect x="22" y="106" width="60" height="5" rx="2.5" fill="var(--sl-color-accent)" />
+			</g>
+
+			<!-- Stage 2: LLM Systems -->
+			<g class="lae-stage lae-stage-2">
+				<rect x="244" y="18" width="192" height="114" rx="14" fill="var(--sl-color-black)" stroke="var(--sl-color-hairline-light)" stroke-width="1.5" />
+				<rect x="258" y="32" width="32" height="32" rx="9" fill="var(--lae-blue-soft)" />
+				<circle cx="268" cy="48" r="3.5" fill="var(--lae-blue)" />
+				<circle cx="281" cy="41" r="3" fill="var(--lae-blue)" opacity="0.75" />
+				<circle cx="281" cy="55" r="3" fill="var(--lae-blue)" opacity="0.75" />
+				<path d="M271 46.5 L278 42.5 M271 49.5 L278 53.5" stroke="var(--lae-blue)" stroke-width="1.8" stroke-linecap="round" />
+				<text x="300" y="45" fill="var(--lae-blue)" font-size="11" font-weight="700" letter-spacing="0.06em" font-family="system-ui, sans-serif">TRACK 2 · 6–9</text>
+				<text x="300" y="63" fill="var(--sl-color-white)" font-size="15" font-weight="700" font-family="system-ui, sans-serif">LLM Systems</text>
+				<text x="258" y="92" fill="var(--sl-color-gray-2)" font-size="10.5" font-family="system-ui, sans-serif">Tokens · Prompts · RAG · Evals</text>
+				<rect x="258" y="106" width="164" height="5" rx="2.5" fill="var(--sl-color-gray-5)" />
+				<rect x="258" y="106" width="110" height="5" rx="2.5" fill="var(--lae-blue)" />
+			</g>
+
+			<!-- Stage 3: Production AI -->
+			<g class="lae-stage lae-stage-3">
+				<rect x="480" y="18" width="192" height="114" rx="14" fill="var(--sl-color-black)" stroke="var(--sl-color-hairline-light)" stroke-width="1.5" />
+				<rect x="494" y="32" width="32" height="32" rx="9" fill="var(--lae-warm-soft)" />
+				<path d="M505 48 A6.5 6.5 0 1 1 511.5 54.5" stroke="var(--lae-warm)" stroke-width="2.2" stroke-linecap="round" />
+				<path d="M514 45 L517.5 48.5 L513 50" stroke="var(--lae-warm)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+				<text x="536" y="45" fill="var(--lae-warm)" font-size="11" font-weight="700" letter-spacing="0.06em" font-family="system-ui, sans-serif">TRACK 3 · 10–13</text>
+				<text x="536" y="63" fill="var(--sl-color-white)" font-size="15" font-weight="700" font-family="system-ui, sans-serif">Production AI</text>
+				<text x="494" y="92" fill="var(--sl-color-gray-2)" font-size="10.5" font-family="system-ui, sans-serif">Agents · Safety · MLOps · Ship</text>
+				<rect x="494" y="106" width="164" height="5" rx="2.5" fill="var(--sl-color-gray-5)" />
+				<rect x="494" y="106" width="164" height="5" rx="2.5" fill="var(--lae-warm)" />
+			</g>
+		</svg>
+	</div>
+
+	<ul class="lae-hero-facts" aria-label="Site highlights">
+		<li><strong>13</strong> guided modules</li>
+		<li><strong>20+</strong> interactive explorables</li>
+		<li><strong>3</strong> hands-on capstones</li>
+		<li><strong>100%</strong> local in your browser</li>
+	</ul>
+</section>
+
+<style>
+	.lae-hero {
+		display: grid;
+		gap: 1.25rem;
+		padding: 1.6rem 1.65rem 1.3rem;
+		margin: 0.75rem 0 1.75rem;
+		border-radius: 1rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: linear-gradient(155deg, var(--sl-color-bg-nav) 0%, var(--sl-color-black) 100%);
+		box-shadow: var(--lae-shadow-md);
+	}
+
+	.lae-hero-copy > * + * {
+		margin-top: 0.75rem;
+	}
+
+	.lae-hero-lead {
+		margin: 0;
+		font-size: 1.24rem;
+		line-height: 1.45;
+		font-weight: 650;
+		letter-spacing: -0.015em;
+		color: var(--sl-color-white);
+		max-width: 42rem;
+	}
+
+	.lae-hero-sub {
+		margin: 0;
+		font-size: 0.96rem;
+		line-height: 1.6;
+		color: var(--sl-color-gray-2);
+		max-width: 44rem;
+	}
+
+	.lae-hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+		margin-top: 1.1rem;
+	}
+
+	.lae-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.6rem 1.15rem;
+		border-radius: 0.55rem;
+		font-weight: 600;
+		font-size: 0.95rem;
+		text-decoration: none;
+		border: 1px solid transparent;
+		transition:
+			transform 150ms var(--lae-ease),
+			box-shadow 180ms var(--lae-ease),
+			background-color 180ms var(--lae-ease),
+			border-color 180ms var(--lae-ease);
+	}
+
+	.lae-btn-primary {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+
+	:root[data-theme='dark'] .lae-btn-primary {
+		color: #072220;
+	}
+
+	.lae-btn-primary:hover {
+		transform: translateY(-1px);
+		box-shadow: var(--lae-shadow-sm);
+		filter: brightness(1.06);
+	}
+
+	.lae-btn-secondary {
+		background: var(--sl-color-black);
+		color: var(--sl-color-white);
+		border-color: var(--sl-color-hairline-light);
+	}
+
+	.lae-btn-secondary:hover {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+		transform: translateY(-1px);
+	}
+
+	.lae-hero-art {
+		width: 100%;
+		margin-top: 0.15rem;
+	}
+
+	.lae-journey-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.lae-hero-facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.55rem 1.35rem;
+		list-style: none;
+		padding: 0.9rem 0 0;
+		margin: 0;
+		border-top: 1px solid var(--sl-color-hairline-light);
+		font-size: 0.87rem;
+		color: var(--sl-color-gray-2);
+	}
+
+	.lae-hero-facts li {
+		margin: 0;
+	}
+
+	.lae-hero-facts strong {
+		color: var(--sl-color-white);
+	}
+
+	.lae-flow-dash {
+		animation: laeDashFlow 16s linear infinite;
+	}
+
+	.lae-stage-1 {
+		animation: laeFloat 6s ease-in-out infinite;
+	}
+
+	.lae-stage-2 {
+		animation: laeFloat 6s ease-in-out 1.4s infinite;
+	}
+
+	.lae-stage-3 {
+		animation: laeFloat 6s ease-in-out 2.8s infinite;
+	}
+
+	@keyframes laeDashFlow {
+		to {
+			stroke-dashoffset: -140;
+		}
+	}
+
+	@keyframes laeFloat {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-3px);
+		}
+	}
+
+	@media (max-width: 40rem) {
+		.lae-hero {
+			padding: 1.2rem;
+		}
+		.lae-hero-lead {
+			font-size: 1.1rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.lae-pulse-dot {
+			display: none;
+		}
+	}
+</style>
