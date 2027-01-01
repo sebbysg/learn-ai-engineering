@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import Scenario from '../../../components/interactive/Scenario.astro';
+import LlmStagesAndLora from '../../../components/visuals/m06/LlmStagesAndLora.astro';
 
 Modern language models are usually built in stages.
 
@@ -27,6 +28,8 @@ trainable parameters = r × (d + k)
 ```
 
 `r` is the rank, often a small number such as 8. A 4,096 × 4,096 matrix has about 16.8 million weights. LoRA with rank 8 trains `8 × (4096 + 4096) = 65,536` of them, under half a percent. The adapter file is small, the base model can be shared, and swapping tasks means swapping adapters.
+
+<LlmStagesAndLora />
 
 QLoRA does the same on a frozen model stored at lower precision, which cuts memory further.
 
