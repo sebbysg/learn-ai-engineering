@@ -18,6 +18,8 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/starlight": "^0.43.4",
+    "@fontsource/atkinson-hyperlegible": "^6.0.1",
+    "@fontsource/opendyslexic": "^6.0.1",
     "astro": "^7.3.6",
     "astro-mermaid": "^2.2.2",
     "katex": "^0.19.5",
