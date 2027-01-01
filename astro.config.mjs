@@ -24,6 +24,8 @@ export default defineConfig({
 				'A personal learning site: environment setup, software engineering, and the path toward building AI systems.',
 			customCss: ['./src/styles/custom.css'],
 			components: {
+				ThemeProvider: './src/components/ThemeProvider.astro',
+				ThemeSelect: './src/components/AccessibilityControls.astro',
 				MarkdownContent: './src/components/MarkdownContent.astro',
 				Footer: './src/components/Footer.astro',
 			},

@@ -1,0 +1,25 @@
+{/* Inlined in <head> to restore theme, font family, and font size before first paint (no FOUC). */}
+<script is:inline>
+	(() => {
+		try {
+			const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+			const theme =
+				storedTheme || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+			document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+
+			const raw = typeof localStorage !== 'undefined' && localStorage.getItem('learn-ai-engineering:a11y:v1');
+			if (raw) {
+				const prefs = JSON.parse(raw);
+				const validFonts = ['default', 'atkinson', 'opendyslexic', 'serif'];
+				if (prefs && validFonts.includes(prefs.font)) {
+					document.documentElement.dataset.font = prefs.font;
+				}
+				if (prefs && typeof prefs.scale === 'number' && prefs.scale >= 0.85 && prefs.scale <= 1.5) {
+					document.documentElement.style.setProperty('--lae-font-scale', String(prefs.scale));
+				}
+			}
+		} catch {
+			// Ignore storage errors in restricted environments.
+		}
+	})();
+</script>
