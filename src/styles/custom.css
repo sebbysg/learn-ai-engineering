@@ -80,8 +80,9 @@
 }
 
 .read-from-here {
-	margin-left: 0.4rem;
+	margin-left: 1.6rem;
 	font-size: 0.75rem;
+	vertical-align: middle;
 }
 
 .read-aloud-active {
