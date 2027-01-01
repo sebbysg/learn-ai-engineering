@@ -130,6 +130,11 @@ export const dataMap: MapNode[] = [
 		children: [
 			{ label: 'pandas documentation', href: 'https://pandas.pydata.org/docs/', note: 'Current table API.' },
 			{ label: 'scikit-learn user guide', href: 'https://scikit-learn.org/stable/user_guide.html', note: 'Models, metrics, and pipelines.' },
+			{
+				label: 'scikit-learn 1.10',
+				href: 'https://scikit-learn.org/stable/auto_examples/release_highlights/plot_release_highlights_1_10_0.html',
+				note: 'Trees and forests can split on categories directly. Logistic regression now uses alpha, and C is deprecated.',
+			},
 		],
 	},
 ];
@@ -161,6 +166,11 @@ export const netsMap: MapNode[] = [
 		label: 'Out in the world',
 		children: [
 			{ label: 'PyTorch tutorials', href: 'https://docs.pytorch.org/tutorials/', note: 'Current training examples.' },
+			{
+				label: 'PyTorch 2.16',
+				href: 'https://pytorch.org/blog/pytorch-2-16-release-blog/',
+				note: 'The deprecated TorchScript frontend APIs are removed. Use torch.export or torch.compile.',
+			},
 			{ label: 'Neural networks, visually', href: 'https://www.3blue1brown.com/?topic=neural-networks', note: 'A visual explanation of the same ideas.' },
 		],
 	},
@@ -194,7 +204,7 @@ export const agentsMap: MapNode[] = [
 		children: [
 			{ label: 'MCP architecture', href: 'https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture', note: 'Hosts, clients, and servers, as of the 2026-07-28 specification.' },
 			{ label: 'MCP tools', href: 'https://modelcontextprotocol.io/specification/2026-07-28/server/tools', note: 'How a server lists and runs tools.' },
-			{ label: 'Building effective agents', href: 'https://www.anthropic.com/engineering/building-effective-agents', note: 'Prefer the simplest design that works.' },
+			{ label: 'Building effective agents', href: 'https://www.anthropic.com/research/building-effective-agents', note: 'Prefer the simplest design that works.' },
 		],
 	},
 ];
@@ -225,7 +235,7 @@ export const safetyMap: MapNode[] = [
 	{
 		label: 'Out in the world',
 		children: [
-			{ label: 'OWASP Top 10 for LLM applications', href: 'https://genai.owasp.org/llm-top-10/', note: 'Prompt injection remains the first item in the 2026 list.' },
+			{ label: 'OWASP Top 10 for LLM applications', href: 'https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/', note: 'Prompt injection remains the first item in the 2026 list.' },
 			{ label: 'OpenTelemetry GenAI conventions', href: 'https://github.com/open-telemetry/semantic-conventions-genai', note: 'The GenAI span conventions moved to this repository in 2026.' },
 			{ label: 'GenAI observability overview', href: 'https://opentelemetry.io/blog/2026/genai-observability/', note: 'How model and tool spans show up in a trace.' },
 		],

@@ -54,7 +54,7 @@ export const ragMap: MapNode[] = [
 	},
 	{
 		label: 'Out in the world',
-		note: 'Current tools and research, checked against public pages in December 2026.',
+		note: 'Current tools and research, checked against public pages in January 2027.',
 		children: [
 			{
 				label: 'GraphRAG',
@@ -88,7 +88,7 @@ export const ragMap: MapNode[] = [
 			},
 			{
 				label: 'LlamaIndex',
-				href: 'https://docs.llamaindex.ai/',
+				href: 'https://developers.llamaindex.ai/python/framework/',
 				note: 'A framework for ingestion, indexes, and query pipelines.',
 			},
 			{
@@ -202,13 +202,28 @@ export const llmMap: MapNode[] = [
 		children: [
 			{
 				label: 'Provider structured-output docs',
-				href: 'https://platform.openai.com/docs/guides/structured-outputs',
+				href: 'https://developers.openai.com/api/docs/guides/structured-outputs',
 				note: 'Check the provider you actually call. JSON mode and schema enforcement are not the same.',
 			},
 			{
 				label: 'Prompt caching guidance',
-				href: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching',
+				href: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching',
 				note: 'Cache rules and minimum prefix lengths differ by provider and model.',
+			},
+			{
+				label: 'GPT-6.3 Astra',
+				href: 'https://openai.com/index/introducing-gpt-6-3-astra/',
+				note: 'OpenAI flagship released in December 2026. The API name is gpt-6.3-astra.',
+			},
+			{
+				label: 'Claude Opus 5.6 and Sonnet 5.6',
+				href: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6',
+				note: 'Anthropic models released in December 2026. Thinking stays on for both.',
+			},
+			{
+				label: 'Gemini Helium',
+				href: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
+				note: 'Google model released in December 2026 for high-volume and subagent work.',
 			},
 		],
 	},
