@@ -5,6 +5,8 @@ sidebar:
   order: 3
 ---
 
+import ContextAndArchVisual from '../../../components/visuals/m10/ContextAndArchVisual.astro';
+
 Context is what the model sees on one call. As it grows, cost rises and quality can fall even inside the window. Facts in the middle of a long context are often used worst.
 
 | Policy | Keeps | Loses |
@@ -13,6 +15,8 @@ Context is what the model sees on one call. As it grows, cost rises and quality 
 | Windowing | The last few turns | Earlier constraints |
 | Trimming tool results | The conversation, with shorter old results | Detail, and often the prompt cache |
 | Compaction | A summary of older turns | Whatever the summary drops |
+
+<ContextAndArchVisual />
 
 The deciding test: does the policy keep what the user stated as a constraint? Windowing can silently drop "do not change the payment service" from ten turns ago.
 
