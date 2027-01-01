@@ -7,6 +7,7 @@ sidebar:
 
 import MetricsCalculator from '../../../components/interactive/MetricsCalculator.astro';
 import CodeCell from '../../../components/interactive/CodeCell.astro';
+import RagAnswerPathDiagram from '../../../components/visuals/m08/RagAnswerPathDiagram.astro';
 
 ## The answer path
 
@@ -16,6 +17,8 @@ import CodeCell from '../../../components/interactive/CodeCell.astro';
 4. Put those chunks, with their ids, into the prompt.
 5. Ask for an answer that cites ids, or for an exact refusal if the excerpts do not contain the answer.
 6. In code, check that every cited id was actually retrieved.
+
+<RagAnswerPathDiagram />
 
 A citation is not proof. It shows which chunk the model pointed at. Checking that the id was retrieved catches invented citations. Checking that the chunk supports the claim is a separate step.
 

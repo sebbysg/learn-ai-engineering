@@ -1,0 +1,55 @@
+<figure class="lae-concept-card" aria-label="RAG document ingestion hygiene pipeline and parent-child retrieval diagram">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Ingestion &amp; parent-child pattern</span>
+		<strong>Clean &amp; deduplicate before embedding — search small child chunks, pass the parent section</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 232" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: 4-step ingestion pipeline Parse, Drop noise, Deduplicate with Jaccard, Chunk with stable IDs. Bottom: Search sharp child chunk, pass full parent section with rule and exception to the model.">
+			<text x="16" y="20" fill="var(--sl-color-accent)" font-size="9.8" font-weight="700" font-family="system-ui,sans-serif">1. CLEAN BEFORE YOU EMBED</text>
+			<path d="M126 56 H514" stroke="var(--sl-color-accent)" stroke-width="1.8" />
+			<circle r="3.5" fill="var(--sl-color-accent)" class="lae-pulse-dot">
+				<animateMotion dur="3.4s" repeatCount="indefinite" path="M88 56 H552" />
+			</circle>
+
+			<rect x="16" y="30" width="142" height="52" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-accent)" />
+			<text x="87" y="51" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">1. Parse source</text>
+			<text x="87" y="68" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">PDF / HTML / MD</text>
+
+			<rect x="172" y="30" width="142" height="52" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" />
+			<text x="243" y="51" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">2. Strip noise</text>
+			<text x="243" y="68" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Headers, page nums</text>
+
+			<rect x="328" y="30" width="142" height="52" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--lae-warm)" />
+			<text x="399" y="51" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">3. Deduplicate</text>
+			<text x="399" y="68" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Jaccard shingles</text>
+
+			<rect x="484" y="30" width="140" height="52" rx="8" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" />
+			<text x="554" y="51" text-anchor="middle" fill="var(--ix-ok)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">4. Split + ID ✓</text>
+			<text x="554" y="68" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Headings + source</text>
+
+			<!-- Divider -->
+			<line x1="16" y1="100" x2="624" y2="100" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+
+			<!-- Bottom: Parent-Child retrieval -->
+			<text x="16" y="120" fill="var(--sl-color-accent)" font-size="9.8" font-weight="700" font-family="system-ui,sans-serif">2. PARENT–CHILD RETRIEVAL (KEEP RULES TOGETHER WITH THEIR EXCEPTIONS)</text>
+
+			<rect x="16" y="132" width="184" height="84" rx="9" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.6" />
+			<text x="108" y="152" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">CHILD CHUNK (for search)</text>
+			<text x="108" y="173" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">"Staff on probation may</text>
+			<text x="108" y="187" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">not claim dental benefits"</text>
+			<text x="108" y="205" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">Sharp, focused vector ✓</text>
+
+			<path d="M200 174 H260" stroke="var(--sl-color-accent)" stroke-width="2" />
+			<text x="230" y="164" text-anchor="middle" fill="var(--sl-color-accent)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">expand</text>
+
+			<rect x="260" y="132" width="364" height="84" rx="9" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.6" />
+			<text x="442" y="152" text-anchor="middle" fill="var(--ix-ok)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">PARENT SECTION (passed into LLM prompt)</text>
+			<text x="442" y="172" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">"Staff on probation may not claim dental benefits —</text>
+			<text x="442" y="187" text-anchor="middle" fill="var(--ix-ok)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">EXCEPT emergency extractions approved by HR."</text>
+			<text x="442" y="206" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Rule + exception stay together · label golden evidence as text, not chunk IDs</text>
+		</svg>
+	</div>
+	<figcaption>
+		Label golden evaluation evidence by exact text span rather than chunk ID so your labels survive when you change chunk size or overlap.
+	</figcaption>
+</figure>
