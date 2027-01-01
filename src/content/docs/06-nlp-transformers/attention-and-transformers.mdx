@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import AttentionStepper from '../../../components/interactive/AttentionStepper.astro';
+import CausalMaskAndFamilies from '../../../components/visuals/m06/CausalMaskAndFamilies.astro';
 
 Attention lets each token's vector move towards the neighbours that matter for it.
 
@@ -30,6 +31,8 @@ In "I sat on the river bank", the query from `bank` matches the key from `river`
 ## Masks
 
 An encoder lets every token look at every other token. A decoder blocks later tokens, so a position cannot see the token it is supposed to predict. Without that triangular mask, training can succeed by copying, and the model learns little about predicting the future.
+
+<CausalMaskAndFamilies />
 
 ```mermaid
 flowchart TD

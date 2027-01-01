@@ -8,6 +8,7 @@ sidebar:
 import Tokeniser from '../../../components/interactive/Tokeniser.astro';
 import EmbeddingExplorer from '../../../components/interactive/EmbeddingExplorer.astro';
 import CodeCell from '../../../components/interactive/CodeCell.astro';
+import SimilarityGeometryVisual from '../../../components/visuals/m06/SimilarityGeometryVisual.astro';
 
 ## Why subword tokens
 
@@ -46,6 +47,8 @@ cosine(a, b) = (a · b) / (length(a) × length(b))
 ```
 
 If every vector is scaled to length 1, the three measures give the same ranking.
+
+<SimilarityGeometryVisual />
 
 <EmbeddingExplorer />
 

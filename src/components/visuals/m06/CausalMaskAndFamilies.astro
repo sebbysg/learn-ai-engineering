@@ -1,0 +1,77 @@
+<figure class="lae-concept-card" aria-label="Comparison of full encoder attention versus causal masked decoder attention">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Attention masks &amp; model families</span>
+		<strong>Encoders see every token — decoders mask the future so generation cannot peek ahead</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 248" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: 4x4 full attention grid for encoders. Right: 4x4 lower-triangular causal mask for decoders blocking future tokens. Bottom: Encoder-only, Decoder-only, Encoder-decoder use cases.">
+			<!-- Left: Encoder (full 4x4) -->
+			<rect x="16" y="14" width="296" height="162" rx="11" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" stroke-width="1.6" />
+			<text x="164" y="36" text-anchor="middle" fill="var(--lae-blue)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">ENCODER (Bidirectional · sees all)</text>
+
+			<!-- Grid labels -->
+			<text x="108" y="56" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="ui-monospace,monospace">The</text>
+			<text x="148" y="56" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="ui-monospace,monospace">river</text>
+			<text x="188" y="56" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="ui-monospace,monospace">bank</text>
+			<text x="228" y="56" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="ui-monospace,monospace">rose</text>
+
+			<!-- 4x4 full cells -->
+			<g fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1">
+				<rect x="92" y="64" width="32" height="20" rx="3" /><rect x="132" y="64" width="32" height="20" rx="3" /><rect x="172" y="64" width="32" height="20" rx="3" /><rect x="212" y="64" width="32" height="20" rx="3" />
+				<rect x="92" y="88" width="32" height="20" rx="3" /><rect x="132" y="88" width="32" height="20" rx="3" /><rect x="172" y="88" width="32" height="20" rx="3" /><rect x="212" y="88" width="32" height="20" rx="3" />
+				<rect x="92" y="112" width="32" height="20" rx="3" /><rect x="132" y="112" width="32" height="20" rx="3" /><rect x="172" y="112" width="32" height="20" rx="3" /><rect x="212" y="112" width="32" height="20" rx="3" />
+				<rect x="92" y="136" width="32" height="20" rx="3" /><rect x="132" y="136" width="32" height="20" rx="3" /><rect x="172" y="136" width="32" height="20" rx="3" /><rect x="212" y="136" width="32" height="20" rx="3" />
+			</g>
+			<g fill="var(--sl-color-gray-2)" font-size="8.2" font-family="ui-monospace,monospace" text-anchor="end">
+				<text x="84" y="77">The</text><text x="84" y="101">river</text><text x="84" y="125">bank</text><text x="84" y="149">rose</text>
+			</g>
+
+			<!-- Right: Decoder (lower triangle causal mask) -->
+			<rect x="328" y="14" width="296" height="162" rx="11" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-accent)" stroke-width="1.6" />
+			<text x="476" y="36" text-anchor="middle" fill="var(--sl-color-accent)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">DECODER (Causal mask · past only)</text>
+
+			<text x="420" y="56" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="ui-monospace,monospace">The</text>
+			<text x="460" y="56" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="ui-monospace,monospace">river</text>
+			<text x="500" y="56" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="ui-monospace,monospace">bank</text>
+			<text x="540" y="56" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="ui-monospace,monospace">rose</text>
+
+			<!-- Allowed cells -->
+			<g fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1">
+				<rect x="404" y="64" width="32" height="20" rx="3" />
+				<rect x="404" y="88" width="32" height="20" rx="3" /><rect x="444" y="88" width="32" height="20" rx="3" />
+				<rect x="404" y="112" width="32" height="20" rx="3" /><rect x="444" y="112" width="32" height="20" rx="3" /><rect x="484" y="112" width="32" height="20" rx="3" />
+				<rect x="404" y="136" width="32" height="20" rx="3" /><rect x="444" y="136" width="32" height="20" rx="3" /><rect x="484" y="136" width="32" height="20" rx="3" /><rect x="524" y="136" width="32" height="20" rx="3" />
+			</g>
+			<!-- Masked cells -->
+			<g fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-dasharray="2 2" stroke-width="1">
+				<rect x="444" y="64" width="32" height="20" rx="3" /><rect x="484" y="64" width="32" height="20" rx="3" /><rect x="524" y="64" width="32" height="20" rx="3" />
+				<rect x="484" y="88" width="32" height="20" rx="3" /><rect x="524" y="88" width="32" height="20" rx="3" />
+				<rect x="524" y="112" width="32" height="20" rx="3" />
+			</g>
+			<g fill="var(--ix-bad)" font-size="8" font-weight="700" font-family="ui-monospace,monospace" text-anchor="middle">
+				<text x="460" y="77">−∞</text><text x="500" y="77">−∞</text><text x="540" y="77">−∞</text>
+				<text x="500" y="101">−∞</text><text x="540" y="101">−∞</text>
+				<text x="540" y="125">−∞</text>
+			</g>
+			<g fill="var(--sl-color-gray-2)" font-size="8.2" font-family="ui-monospace,monospace" text-anchor="end">
+				<text x="396" y="77">The</text><text x="396" y="101">river</text><text x="396" y="125">bank</text><text x="396" y="149">rose</text>
+			</g>
+
+			<!-- Bottom 3 families -->
+			<rect x="16" y="190" width="194" height="44" rx="8" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" />
+			<text x="113" y="209" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Encoder-only</text>
+			<text x="113" y="224" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="system-ui,sans-serif">Embeddings · Reranking</text>
+
+			<rect x="223" y="190" width="194" height="44" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="320" y="209" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Decoder-only</text>
+			<text x="320" y="224" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="system-ui,sans-serif">Chat · Code · Generation</text>
+
+			<rect x="430" y="190" width="194" height="44" rx="8" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+			<text x="527" y="209" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Encoder–Decoder</text>
+			<text x="527" y="224" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="system-ui,sans-serif">Translation · Summarisation</text>
+		</svg>
+	</div>
+	<figcaption>
+		A RAG pipeline often pairs both families: an <strong>encoder</strong> to search and rerank documents, and a <strong>decoder</strong> to write the final answer.
+	</figcaption>
+</figure>
