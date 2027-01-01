@@ -7,6 +7,7 @@ sidebar:
 
 import ChunkSplitter from '../../../components/interactive/ChunkSplitter.astro';
 import CodeCell from '../../../components/interactive/CodeCell.astro';
+import IngestionAndParentChild from '../../../components/visuals/m08/IngestionAndParentChild.astro';
 
 Whatever you put in the index can come back as an answer, with a citation that makes it look authoritative. Clean before you embed.
 
@@ -16,6 +17,8 @@ Whatever you put in the index can come back as an answer, with a citation that m
 - Drop front matter, repeated headers, and page numbers that add noise.
 - Remove near-duplicates. Two copies of the same policy will crowd the top results.
 - Keep a stable id and the source location with every chunk, so a citation can point somewhere real.
+
+<IngestionAndParentChild />
 
 A simple near-duplicate check slides a window of a few words across each text. Each window is a shingle. Jaccard similarity is the share of shingles the two texts have in common:
 

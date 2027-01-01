@@ -1,0 +1,51 @@
+<figure class="lae-concept-card" aria-label="Three-step diagnostic tree for wrong RAG answers and matching retrieval fixes">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Diagnose before tuning</span>
+		<strong>Separate retrieval misses from grounding errors — apply only the fix that matches the symptom</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 226" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three diagnostic questions: 1 Was evidence retrieved (No -> Retrieval miss), 2 Did answer change a fact (Yes -> Faithfulness failure), 3 Did it address the question (No -> Answer relevance failure), followed by targeted fixes.">
+			<text x="16" y="20" fill="var(--sl-color-accent)" font-size="9.8" font-weight="700" font-family="system-ui,sans-serif">1. THREE QUESTIONS FOR ANY WRONG RAG ANSWER</text>
+
+			<!-- Q1 -->
+			<rect x="16" y="32" width="194" height="94" rx="9" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.6" />
+			<text x="113" y="53" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">1. Context relevance</text>
+			<text x="113" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">Was evidence retrieved?</text>
+			<text x="113" y="94" text-anchor="middle" fill="var(--ix-bad)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">NO → Retrieval miss</text>
+			<text x="113" y="111" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Fix chunking / search / rerank</text>
+
+			<!-- Q2 -->
+			<rect x="223" y="32" width="194" height="94" rx="9" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.6" />
+			<text x="320" y="53" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">2. Faithfulness</text>
+			<text x="320" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">Did answer distort a fact?</text>
+			<text x="320" y="94" text-anchor="middle" fill="var(--lae-warm)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">YES → Grounding failure</text>
+			<text x="320" y="111" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Fix prompt, citations, refusal</text>
+
+			<!-- Q3 -->
+			<rect x="430" y="32" width="194" height="94" rx="9" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.6" />
+			<text x="527" y="53" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">3. Answer relevance</text>
+			<text x="527" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">Answered what was asked?</text>
+			<text x="527" y="94" text-anchor="middle" fill="var(--lae-blue)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">NO → Relevance miss</text>
+			<text x="527" y="111" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Fix query handling &amp; prompt</text>
+
+			<!-- Bottom symptom match bar -->
+			<line x1="16" y1="144" x2="624" y2="144" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+			<text x="16" y="164" fill="var(--sl-color-accent)" font-size="9.8" font-weight="700" font-family="system-ui,sans-serif">2. MATCH THE RETRIEVAL SYMPTOM TO ONE TARGETED FIX</text>
+
+			<rect x="16" y="174" width="194" height="38" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-accent)" />
+			<text x="113" y="191" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">In top 10, ranked 6–9</text>
+			<text x="113" y="204" text-anchor="middle" fill="var(--sl-color-accent)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">→ Cross-encoder rerank</text>
+
+			<rect x="223" y="174" width="194" height="38" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" />
+			<text x="320" y="191" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">Exact codes (HR-27B)</text>
+			<text x="320" y="204" text-anchor="middle" fill="var(--lae-blue)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">→ Hybrid (keyword + vector)</text>
+
+			<rect x="430" y="174" width="194" height="38" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--lae-warm)" />
+			<text x="527" y="191" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">Different wording / never in k</text>
+			<text x="527" y="204" text-anchor="middle" fill="var(--lae-warm)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">→ Rewrite or re-chunk</text>
+		</svg>
+	</div>
+	<figcaption>
+		If the evidence never appears even at <code>k = 20</code>, no reranker can rescue it — check ingestion, cleaning, and chunk boundaries first.
+	</figcaption>
+</figure>
