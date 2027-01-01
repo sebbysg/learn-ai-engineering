@@ -3,10 +3,6 @@
 	--ix-muted: var(--sl-color-gray-2);
 	--ix-line: var(--sl-color-hairline-light);
 	--ix-panel: var(--sl-color-bg-nav);
-	--ix-ok: #14633a;
-	--ix-bad: #9f2626;
-	--ix-ok-bg: #e7f6ee;
-	--ix-bad-bg: #fcebeb;
 	margin: 1.5rem 0;
 	padding: 1.2rem 1.25rem;
 	border: 1px solid var(--ix-line);
@@ -20,13 +16,6 @@
 .ix:focus-within {
 	border-color: var(--sl-color-accent);
 	box-shadow: var(--lae-shadow-md);
-}
-
-:root[data-theme='dark'] .ix {
-	--ix-ok: #8fe3b2;
-	--ix-bad: #f6b0b0;
-	--ix-ok-bg: #133124;
-	--ix-bad-bg: #3b1c1c;
 }
 
 .ix h2,

@@ -182,12 +182,83 @@ const { src, title } = Astro.props;
 		}
 	}
 
-	function syncIframeTheme(iframe: HTMLIFrameElement, theme: 'light' | 'dark'): void {
+	let cachedFontFaces: string | null = null;
+	function collectAccessibleFontFaces(): string {
+		if (cachedFontFaces !== null) return cachedFontFaces;
+		const rules: string[] = [];
+		for (const sheet of Array.from(document.styleSheets)) {
+			try {
+				for (const rule of Array.from(sheet.cssRules)) {
+					if (rule instanceof CSSFontFaceRule) {
+						const text = rule.cssText;
+						if (/OpenDyslexic|Atkinson Hyperlegible/i.test(text)) {
+							rules.push(text);
+						}
+					}
+				}
+			} catch {
+				// Ignore inaccessible stylesheets.
+			}
+		}
+		cachedFontFaces = rules.join('\n');
+		return cachedFontFaces;
+	}
+
+	function syncIframeA11y(iframe: HTMLIFrameElement): void {
 		try {
 			const doc = iframe.contentDocument;
-			if (doc?.documentElement) {
-				doc.documentElement.setAttribute('data-theme', theme);
-				doc.documentElement.setAttribute('data-theme-resolved', '1');
+			if (!doc?.documentElement) return;
+			const root = document.documentElement;
+			const theme = currentTheme();
+			const contrast = root.dataset.contrast === 'high' ? 'high' : '';
+			const motion = root.dataset.motion === 'reduced' ? 'reduced' : '';
+			const font = root.dataset.font || '';
+
+			doc.documentElement.setAttribute('data-theme', theme);
+			doc.documentElement.setAttribute('data-theme-resolved', '1');
+			if (contrast) doc.documentElement.setAttribute('data-contrast', contrast);
+			else doc.documentElement.removeAttribute('data-contrast');
+			if (motion) doc.documentElement.setAttribute('data-motion', motion);
+			else doc.documentElement.removeAttribute('data-motion');
+			if (font) doc.documentElement.setAttribute('data-font', font);
+			else doc.documentElement.removeAttribute('data-font');
+
+			const cssParts: string[] = [];
+			if (contrast === 'high') {
+				cssParts.push(
+					`html[data-contrast="high"] body { filter: contrast(1.18); }`,
+					`html[data-contrast="high"] *:focus-visible { outline: 3px solid #0f766e !important; outline-offset: 2px !important; }`,
+				);
+			}
+			if (motion === 'reduced') {
+				cssParts.push(
+					`html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }`,
+				);
+			}
+			if (font === 'opendyslexic' || font === 'atkinson' || font === 'serif') {
+				const fontFaces = collectAccessibleFontFaces();
+				const family =
+					font === 'opendyslexic'
+						? `'OpenDyslexic', sans-serif`
+						: font === 'atkinson'
+							? `'Atkinson Hyperlegible', sans-serif`
+							: `Georgia, Cambria, 'Times New Roman', serif`;
+				if (fontFaces) cssParts.push(fontFaces);
+				cssParts.push(
+					`h1, h2, h3, p, li, button, input, select { font-family: ${family} !important; }`,
+				);
+			}
+
+			let styleEl = doc.getElementById('lae-a11y-sync') as HTMLStyleElement | null;
+			if (cssParts.length > 0) {
+				if (!styleEl) {
+					styleEl = doc.createElement('style');
+					styleEl.id = 'lae-a11y-sync';
+					doc.head?.append(styleEl);
+				}
+				styleEl.textContent = cssParts.join('\n');
+			} else if (styleEl) {
+				styleEl.remove();
 			}
 		} catch {
 			// Ignore cross-origin iframes if any ever appear.
@@ -198,12 +269,11 @@ const { src, title } = Astro.props;
 		const frames = [...document.querySelectorAll<HTMLElement>('[data-diagram-frame]')];
 		if (frames.length === 0) return;
 
-		const applyThemeToAll = () => {
-			const theme = currentTheme();
+		const applyA11yToAll = () => {
 			for (const frame of frames) {
 				const iframe = frame.querySelector<HTMLIFrameElement>('[data-diagram-iframe]');
 				if (!iframe) continue;
-				syncIframeTheme(iframe, theme);
+				syncIframeA11y(iframe);
 			}
 		};
 
@@ -220,7 +290,7 @@ const { src, title } = Astro.props;
 				if (iframe.getAttribute('src') !== themedSrc) {
 					iframe.setAttribute('src', themedSrc);
 				}
-				iframe.addEventListener('load', () => syncIframeTheme(iframe, currentTheme()));
+				iframe.addEventListener('load', () => syncIframeA11y(iframe));
 			}
 
 			const home = document.createComment('diagram-home');
@@ -254,9 +324,9 @@ const { src, title } = Astro.props;
 
 		if (document.documentElement.dataset.diagramThemeObserved !== 'true') {
 			document.documentElement.dataset.diagramThemeObserved = 'true';
-			new MutationObserver(applyThemeToAll).observe(document.documentElement, {
+			new MutationObserver(applyA11yToAll).observe(document.documentElement, {
 				attributes: true,
-				attributeFilter: ['data-theme'],
+				attributeFilter: ['data-theme', 'data-contrast', 'data-motion', 'data-font'],
 			});
 		}
 	}

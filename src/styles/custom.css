@@ -68,10 +68,33 @@
 	border: 1px solid var(--sl-color-accent);
 	background: var(--sl-color-accent-low);
 	color: var(--sl-color-accent-high);
+	transition:
+		background-color 150ms var(--lae-ease),
+		color 150ms var(--lae-ease),
+		border-color 150ms var(--lae-ease);
+}
+
+.read-aloud-controls button:hover,
+.read-from-here:hover {
+	background: var(--sl-color-accent);
+	color: #ffffff;
+}
+
+:root[data-theme='dark'] .read-aloud-controls button:hover,
+:root[data-theme='dark'] .read-from-here:hover {
+	color: #072220;
+}
+
+.read-aloud-controls button:focus-visible,
+.read-aloud-controls select:focus-visible,
+.read-from-here:focus-visible {
+	outline: 2px solid var(--sl-color-accent);
+	outline-offset: 2px;
 }
 
 .read-aloud-controls select {
 	min-height: 2.4rem;
+	padding: 0 0.5rem;
 	font: inherit;
 	color: var(--sl-color-white);
 	background: var(--sl-color-black);
@@ -171,6 +194,19 @@ html {
 	--sl-line-height: 1.72;
 }
 
+/* Propagate user-selected accessible font into non-monospace SVG labels and dialog captions */
+:root[data-font] svg text:not([font-family*='monospace']),
+:root[data-font] .lae-a11y-font-btn span,
+:root[data-font] .lae-a11y-preview-label {
+	font-family: var(--sl-font) !important;
+}
+
+:root[data-font='opendyslexic'] svg text:not([font-family*='monospace']) {
+	letter-spacing: 0;
+	word-spacing: 0;
+	font-size-adjust: 0.42;
+}
+
 /* Line spacing options */
 :root[data-spacing='relaxed'] {
 	--sl-line-height: 1.85;
@@ -219,6 +255,10 @@ html {
 	--lae-warm-soft: #fde8dc;
 	--lae-blue: #0e4a73;
 	--lae-blue-soft: #d9edf9;
+	--ix-ok: #0a4d2a;
+	--ix-bad: #8a0f0f;
+	--ix-ok-bg: #dff5e8;
+	--ix-bad-bg: #fde2e2;
 }
 
 :root[data-theme='dark'][data-contrast='high'] {
@@ -239,12 +279,20 @@ html {
 	--lae-warm-soft: #3a1d10;
 	--lae-blue: #93d5ff;
 	--lae-blue-soft: #102a3d;
+	--ix-ok: #a7f3c9;
+	--ix-bad: #ffc4c4;
+	--ix-ok-bg: #082d1a;
+	--ix-bad-bg: #450f0f;
 }
 
 :root[data-contrast='high'] .sl-markdown-content a {
 	text-decoration: underline;
 	text-underline-offset: 0.18em;
 	text-decoration-thickness: 1.5px;
+}
+
+:root[data-contrast='high'] .read-aloud-active {
+	outline: 3px solid var(--sl-color-accent);
 }
 
 :root[data-contrast='high'] *:focus-visible {
