@@ -5,6 +5,9 @@ sidebar:
   order: 3
 ---
 
+import CyclicHourVisual from '../../../components/visuals/m05/CyclicHourVisual.astro';
+import WalkForwardHorizonDiagram from '../../../components/visuals/m05/WalkForwardHorizonDiagram.astro';
+
 In a table, rows are often independent. In a time series, the rows are one thing measured at different moments. The order is the information.
 
 Nearby readings are related. A series can have a trend, a seasonal cycle, and noise. Its behaviour can also change.
@@ -19,6 +22,8 @@ Hour of day sits on a circle. Encoding it as a single number makes 23 and 0 look
 hour_sin = sin(2π × hour / 24)
 hour_cos = cos(2π × hour / 24)
 ```
+
+<CyclicHourVisual />
 
 ## Filling gaps
 
@@ -39,6 +44,8 @@ Train on earlier dates. Test on the latest period. A random split lets the model
 **Walk-forward validation** trains on the past, tests on the next block, moves forward, and averages. The window can expand, keeping all history, or roll, keeping a fixed length when old data no longer matches the present.
 
 If you forecast H steps ahead, a training row's target lies H steps after its date. Leave a gap of one horizon between training and test, or the last training targets fall inside the test period.
+
+<WalkForwardHorizonDiagram />
 
 ## Baselines first
 

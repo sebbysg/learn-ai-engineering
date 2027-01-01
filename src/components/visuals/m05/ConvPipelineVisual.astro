@@ -1,0 +1,59 @@
+<figure class="lae-concept-card" aria-label="CNN tensor shape and parameter budget diagram from input image to linear classifier">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">CNN shape &amp; parameter budget</span>
+		<strong>Shared 3×3 filters use just 160 weights — the final Linear layer holds 99.5% of the rest</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 208" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: Input (1,28,28) to Conv2d (16,28,28) with 160 params, MaxPool (16,14,14) with 0 params, Flatten (3136), Linear (10) with 31,370 params">
+			<!-- Arrows -->
+			<path d="M108 74 H546" stroke="var(--sl-color-accent)" stroke-width="2" />
+			<circle r="3.6" fill="var(--sl-color-accent)" class="lae-pulse-dot">
+				<animateMotion dur="3.6s" repeatCount="indefinite" path="M68 74 H572" />
+			</circle>
+
+			<!-- Input -->
+			<rect x="14" y="28" width="108" height="92" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" stroke-width="1.5" />
+			<text x="68" y="49" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">INPUT IMAGE</text>
+			<text x="68" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">(1, 28, 28)</text>
+			<text x="68" y="92" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.4" font-family="system-ui,sans-serif">(C, H, W)</text>
+			<text x="68" y="109" text-anchor="middle" fill="var(--sl-color-gray-3)" font-size="8.4" font-family="system-ui,sans-serif">0 params</text>
+
+			<!-- Conv2d -->
+			<rect x="136" y="28" width="122" height="92" rx="9" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.7" />
+			<text x="197" y="49" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Conv2d (1→16, K=3)</text>
+			<text x="197" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">(16, 28, 28)</text>
+			<text x="197" y="91" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.4" font-family="system-ui,sans-serif">Shared 3×3 filter</text>
+			<text x="197" y="109" text-anchor="middle" fill="var(--ix-ok)" font-size="9" font-weight="700" font-family="ui-monospace,monospace">160 params</text>
+
+			<!-- MaxPool -->
+			<rect x="272" y="28" width="110" height="92" rx="9" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.5" />
+			<text x="327" y="49" text-anchor="middle" fill="var(--lae-blue)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">MaxPool(2)</text>
+			<text x="327" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">(16, 14, 14)</text>
+			<text x="327" y="91" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.4" font-family="system-ui,sans-serif">Halves H &amp; W</text>
+			<text x="327" y="109" text-anchor="middle" fill="var(--lae-blue)" font-size="9" font-weight="700" font-family="ui-monospace,monospace">0 params</text>
+
+			<!-- Flatten -->
+			<rect x="396" y="28" width="96" height="92" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" stroke-width="1.5" />
+			<text x="444" y="49" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Flatten</text>
+			<text x="444" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">3,136</text>
+			<text x="444" y="91" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">16×14×14</text>
+			<text x="444" y="109" text-anchor="middle" fill="var(--sl-color-gray-3)" font-size="8.4" font-family="system-ui,sans-serif">0 params</text>
+
+			<!-- Linear -->
+			<rect x="506" y="28" width="120" height="92" rx="9" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.8" />
+			<text x="566" y="49" text-anchor="middle" fill="var(--lae-warm)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Linear (→10)</text>
+			<text x="566" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">10 logits</text>
+			<text x="566" y="91" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">3,137 × 10</text>
+			<text x="566" y="109" text-anchor="middle" fill="var(--lae-warm)" font-size="9.2" font-weight="700" font-family="ui-monospace,monospace">31,370 params!</text>
+
+			<!-- Parameter share bar -->
+			<text x="16" y="150" fill="var(--sl-color-gray-2)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">WHERE THE 31,530 PARAMETERS LIVE:</text>
+			<rect x="16" y="160" width="14" height="22" rx="4" fill="var(--sl-color-accent)" />
+			<rect x="34" y="160" width="592" height="22" rx="4" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+			<text x="330" y="175" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">Conv2d: 0.5% (160)   |   Linear head: 99.5% (31,370)</text>
+		</svg>
+	</div>
+	<figcaption>
+		Weight sharing lets a 3×3 filter scan any image size with only <code>C_out × (K×K×C_in + 1)</code> weights, while dense Linear heads scale directly with flattened width.
+	</figcaption>
+</figure>
