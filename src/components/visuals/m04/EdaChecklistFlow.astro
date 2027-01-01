@@ -1,0 +1,54 @@
+<figure class="lae-concept-card" aria-label="Five exploratory data analysis checks to run before modelling">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">EDA diagnostic flow</span>
+		<strong>Five quick checks before fitting any model — catch skew and leakage early</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 198" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five EDA stages: 1 Shape and dtypes, 2 Missing and duplicates, 3 Target distribution, 4 Pair relationships, 5 Leakage audit">
+			<!-- Connecting line -->
+			<path d="M74 74 H566" stroke="var(--sl-color-accent)" stroke-width="2" />
+			<circle r="3.6" fill="var(--sl-color-accent)" class="lae-pulse-dot">
+				<animateMotion dur="3.6s" repeatCount="indefinite" path="M74 74 H566" />
+			</circle>
+
+			<!-- 5 cards -->
+			<rect x="14" y="28" width="114" height="92" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-accent)" stroke-width="1.5" />
+			<text x="71" y="50" text-anchor="middle" fill="var(--sl-color-accent)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">1. SHAPE &amp; TYPES</text>
+			<text x="71" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="9" font-family="ui-monospace,monospace">df.shape</text>
+			<text x="71" y="88" text-anchor="middle" fill="var(--sl-color-white)" font-size="9" font-family="ui-monospace,monospace">df.info()</text>
+			<text x="71" y="108" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Numbers vs text</text>
+
+			<rect x="138" y="28" width="114" height="92" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" stroke-width="1.5" />
+			<text x="195" y="50" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">2. GAPS &amp; DUPES</text>
+			<text x="195" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="ui-monospace,monospace">isna().sum()</text>
+			<text x="195" y="88" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="ui-monospace,monospace">duplicated()</text>
+			<text x="195" y="108" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Count per col</text>
+
+			<rect x="262" y="28" width="114" height="92" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" stroke-width="1.5" />
+			<text x="319" y="50" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">3. TARGET SHAPE</text>
+			<text x="319" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="ui-monospace,monospace">value_counts()</text>
+			<text x="319" y="88" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="ui-monospace,monospace">price.hist()</text>
+			<text x="319" y="108" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Long tails / rarity</text>
+
+			<rect x="386" y="28" width="114" height="92" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--lae-warm)" stroke-width="1.5" />
+			<text x="443" y="50" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">4. PAIRS</text>
+			<text x="443" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="ui-monospace,monospace">groupby()</text>
+			<text x="443" y="88" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="ui-monospace,monospace">plot.scatter</text>
+			<text x="443" y="108" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Feature vs target</text>
+
+			<rect x="510" y="28" width="116" height="92" rx="9" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.7" />
+			<text x="568" y="50" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">5. LEAKAGE?</text>
+			<text x="568" y="74" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.6" font-weight="700" font-family="ui-monospace,monospace">refund_issued</text>
+			<text x="568" y="92" text-anchor="middle" fill="var(--ix-bad)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">Known AFTER</text>
+			<text x="568" y="106" text-anchor="middle" fill="var(--ix-bad)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">prediction time!</text>
+
+			<!-- Bottom raw-copy rule -->
+			<rect x="14" y="138" width="612" height="44" rx="8" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.4" />
+			<text x="320" y="157" text-anchor="middle" fill="var(--ix-ok)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✓ Golden rule: keep the raw CSV untouched</text>
+			<text x="320" y="173" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9" font-family="system-ui,sans-serif">Write every cleaning step in a rerunnable script or top-to-bottom notebook so nothing changes silently.</text>
+		</svg>
+	</div>
+	<figcaption>
+		EDA is defect detection, not decoration: a single post-outcome column like <code>refund_issued</code> can create a 99% score in development and collapse in production.
+	</figcaption>
+</figure>

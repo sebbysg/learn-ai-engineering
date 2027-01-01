@@ -1,0 +1,156 @@
+<section class="ix m04-enc" data-m04-enc aria-labelledby="m04-enc-title">
+	<p class="ix-kicker">Interactive feature encoding guide</p>
+	<h3 id="m04-enc-title">How categories become numbers — and which models care about scale</h3>
+	<p class="ix-help">
+		Switch between the three encoding strategies to see the exact columns produced and the main trap to watch for.
+	</p>
+
+	<div class="m04-enc-tabs" role="tablist" aria-label="Choose an encoding strategy">
+		<button type="button" role="tab" aria-selected="true" data-enc-kind="onehot">One-hot encoding</button>
+		<button type="button" role="tab" aria-selected="false" data-enc-kind="ordinal">Ordinal encoding</button>
+		<button type="button" role="tab" aria-selected="false" data-enc-kind="target">Target encoding</button>
+	</div>
+
+	<div class="m04-enc-panel" data-enc-panel aria-live="polite"></div>
+
+	<div class="m04-scale-row">
+		<div class="sc-box sc-yes">
+			<strong>Needs scaling (<code>fit</code> on train only)</strong>
+			<span>Linear / Logistic · SVM · kNN · L1/L2 regularisation</span>
+		</div>
+		<div class="sc-box sc-no">
+			<strong>Mostly scale-insensitive</strong>
+			<span>Decision trees · Random forests · Gradient boosting</span>
+		</div>
+	</div>
+</section>
+
+<style>
+	.m04-enc-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 0.7rem 0;
+	}
+	.m04-enc-tabs button {
+		height: auto;
+		padding: 0.35rem 0.68rem;
+		font-size: 0.82rem;
+		margin-top: 0;
+	}
+	.m04-enc-tabs button[aria-selected='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m04-enc-tabs button[aria-selected='true'] {
+		color: #072220;
+	}
+	.m04-enc-panel {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: 0.7rem;
+		padding: 0.75rem;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+	.m04-enc-panel :global(table) {
+		width: 100%;
+		border-collapse: collapse;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.76rem;
+		margin: 0;
+	}
+	.m04-enc-panel :global(th),
+	.m04-enc-panel :global(td) {
+		padding: 0.3rem 0.45rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		text-align: center;
+	}
+	.m04-enc-panel :global(th) {
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-accent);
+	}
+	.m04-enc-panel :global(.enc-info) {
+		display: grid;
+		gap: 0.4rem;
+		align-content: start;
+		font-size: 0.83rem;
+		line-height: 1.45;
+		margin-top: 0;
+	}
+	.m04-enc-panel :global(.enc-info p) {
+		margin: 0;
+	}
+	.m04-enc-panel :global(.enc-warn) {
+		padding: 0.42rem 0.55rem;
+		border-radius: 0.45rem;
+		background: var(--lae-warm-soft);
+		border-left: 3px solid var(--lae-warm);
+		font-size: 0.79rem;
+		margin-top: 0;
+	}
+	.m04-scale-row {
+		margin-top: 0.65rem;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.55rem;
+	}
+	.sc-box {
+		padding: 0.5rem 0.65rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		display: grid;
+		gap: 0.16rem;
+		margin-top: 0;
+		font-size: 0.8rem;
+	}
+	.sc-box span {
+		color: var(--sl-color-gray-2);
+		font-size: 0.76rem;
+		margin-top: 0;
+	}
+	.sc-yes { border-left: 3px solid var(--sl-color-accent); }
+	.sc-no { border-left: 3px solid var(--ix-ok); }
+	@media (max-width: 46rem) {
+		.m04-enc-panel,
+		.m04-scale-row {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	const ENCS: Record<string, { table: string; good: string; warn: string }> = {
+		onehot: {
+			table: `<table><thead><tr><th>drink</th><th>is_tea</th><th>is_coffee</th></tr></thead><tbody><tr><td>tea</td><td>1</td><td>0</td></tr><tr><td>coffee</td><td>0</td><td>1</td></tr></tbody></table>`,
+			good: '<strong>One yes/no column per category.</strong> No fake ordering — safe default for linear models and small category lists.',
+			warn: '<strong>Watch out:</strong> explodes column count if a feature has hundreds of unique values (e.g. postcodes).',
+		},
+		ordinal: {
+			table: `<table><thead><tr><th>size</th><th>size_ord</th></tr></thead><tbody><tr><td>small</td><td>0</td></tr><tr><td>medium</td><td>1</td></tr><tr><td>large</td><td>2</td></tr></tbody></table>`,
+			good: '<strong>Single integer column (0, 1, 2).</strong> Compact and preserves real rank order.',
+			warn: '<strong>Watch out:</strong> only use when order is genuine — encoding tea=0, coffee=1, juice=2 tricks linear models into thinking juice is "greater" than tea.',
+		},
+		target: {
+			table: `<table><thead><tr><th>postcode</th><th>train_mean_y</th></tr></thead><tbody><tr><td>SW1</td><td>0.42</td></tr><tr><td>E14</td><td>0.19</td></tr></tbody></table>`,
+			good: '<strong>Replaces high-cardinality labels with mean target.</strong> Keeps column count at 1 even with 1,000 categories.',
+			warn: '<strong>Leakage danger:</strong> MUST be fitted inside each training fold only — never on the full dataset!',
+		},
+	};
+
+	document.querySelectorAll<HTMLElement>('[data-m04-enc]').forEach((root) => {
+		const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-enc-kind]'));
+		const panel = root.querySelector<HTMLElement>('[data-enc-panel]')!;
+
+		const render = (k: string) => {
+			const e = ENCS[k] ?? ENCS.onehot;
+			tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.encKind === k)));
+			panel.innerHTML = `${e.table}<div class="enc-info"><p>${e.good}</p><div class="enc-warn">${e.warn}</div></div>`;
+		};
+
+		tabs.forEach((b) => b.addEventListener('click', () => render(b.dataset.encKind ?? 'onehot')));
+		render('onehot');
+	});
+</script>

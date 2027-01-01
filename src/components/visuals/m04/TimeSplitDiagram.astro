@@ -1,0 +1,40 @@
+<figure class="lae-concept-card" aria-label="Comparison of random splitting versus chronological splitting on dated rows">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Preventing future leakage</span>
+		<strong>For dated rows, split by time — random splits let the model peek at next week</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 184" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top row: Random split mixes Train and Test dates across Jan to May, causing future leakage. Bottom row: Time split uses Jan to Mar for Train, Apr for Val, and May for Test.">
+			<!-- Top: Random (leaky) -->
+			<text x="16" y="22" fill="var(--ix-bad)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">✕ RANDOM SPLIT ON DATED ROWS (future leaks into training)</text>
+			<rect x="16" y="32" width="90" height="36" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="61" y="54" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Jan · Train</text>
+			<rect x="114" y="32" width="90" height="36" rx="6" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.6" />
+			<text x="159" y="54" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Feb · Test</text>
+			<rect x="212" y="32" width="90" height="36" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="257" y="54" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Mar · Train</text>
+			<rect x="310" y="32" width="90" height="36" rx="6" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.6" />
+			<text x="355" y="54" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Apr · Test</text>
+			<rect x="408" y="32" width="90" height="36" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="453" y="54" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">May · Train</text>
+			<text x="568" y="54" text-anchor="middle" fill="var(--ix-bad)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">May leaks into Apr!</text>
+
+			<!-- Bottom: Time split (honest) -->
+			<text x="16" y="108" fill="var(--ix-ok)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">✓ CHRONOLOGICAL TIME SPLIT (matches real-world prediction)</text>
+			<rect x="16" y="118" width="290" height="44" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.6" />
+			<text x="161" y="138" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Train (Jan – Mar)</text>
+			<text x="161" y="153" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="8.8" font-family="system-ui,sans-serif">Fit cleaning, encoding &amp; scaling here ONLY</text>
+
+			<rect x="316" y="118" width="146" height="44" rx="8" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.6" />
+			<text x="389" y="138" text-anchor="middle" fill="var(--lae-blue)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Validation (Apr)</text>
+			<text x="389" y="153" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">Transform only · tune</text>
+
+			<rect x="472" y="118" width="152" height="44" rx="8" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.8" />
+			<text x="548" y="138" text-anchor="middle" fill="var(--ix-ok)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Holdout Test (May)</text>
+			<text x="548" y="153" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">Touch ONCE at end ✓</text>
+		</svg>
+	</div>
+	<figcaption>
+		Always hold out the test set first, split dated records chronologically, and fit imputers/encoders/scalers strictly on training rows.
+	</figcaption>
+</figure>

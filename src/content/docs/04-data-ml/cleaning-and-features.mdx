@@ -5,6 +5,9 @@ sidebar:
   order: 2
 ---
 
+import EncodingScalingExplorer from '../../../components/visuals/m04/EncodingScalingExplorer.astro';
+import TimeSplitDiagram from '../../../components/visuals/m04/TimeSplitDiagram.astro';
+
 Cleaning is a set of decisions, not a ritual. Write each decision down: what you changed, and why a later reader should trust it.
 
 ## Missing values
@@ -42,6 +45,8 @@ Models need numbers. Categories become numbers by encoding.
 - **Ordinal encoding** maps ordered labels to 0, 1, 2. Only use it when the order is real, such as small, medium, large.
 - **Target encoding** replaces a category with the average target for that category. It leaks unless it is fitted inside the training fold.
 
+<EncodingScalingExplorer />
+
 Scaling puts numeric columns on a similar range. Linear models, SVMs, k-nearest neighbours, and regularisation penalties all care about scale. Trees mostly do not.
 
 ```python
@@ -63,6 +68,8 @@ A typical split:
 3. Fit cleaning, encoding, and scaling on training folds only.
 
 For dated rows, split by time. A random split lets the model see next week's pattern while "predicting" this week.
+
+<TimeSplitDiagram />
 
 :::note[What tripped me up]
 <span class="draft-badge">draft</span>

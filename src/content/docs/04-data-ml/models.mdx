@@ -5,6 +5,9 @@ sidebar:
   order: 3
 ---
 
+import GiniSplitVisual from '../../../components/visuals/m04/GiniSplitVisual.astro';
+import EnsembleComparisonDiagram from '../../../components/visuals/m04/EnsembleComparisonDiagram.astro';
+
 **Regression** predicts a number, such as a price or a duration. **Classification** predicts a class, such as refund or no refund. The same table can support either task. The target and the metric decide which one you are doing.
 
 Always start with a naive baseline: the mean for regression, the most common class for classification. A model that cannot beat that baseline is not ready.
@@ -39,6 +42,8 @@ Ten applications: 6 repaid, 4 defaulted. Gini = 1 - (0.6² + 0.4²) = 0.48.
 
 Split on "income above 4,000". Left: 5 repaid, Gini 0. Right: 1 repaid and 4 defaulted, Gini = 1 - (0.2² + 0.8²) = 0.32. Weighted Gini = 0.16. Impurity fell from 0.48 to 0.16, so this question is a useful first split.
 
+<GiniSplitVisual />
+
 ## Bias, variance and regularisation
 
 | What you see | Name | What to try |
@@ -53,6 +58,8 @@ Regularisation adds a penalty for large weights. Ridge (L2) shrinks weights smoo
 A **random forest** builds many deep trees on resampled rows and averages them. Each split sees only a random subset of features, so the trees make less similar mistakes. Adding more trees does not usually hurt.
 
 **Gradient boosting** builds shallow trees one after another. Each new tree is fitted to what the current model still gets wrong. A learning rate adds only a fraction of each tree. Too many trees, or too high a learning rate, will overfit, because later trees start fitting noise.
+
+<EnsembleComparisonDiagram />
 
 On ordinary tables, a practical default is: naive baseline, then logistic or linear regression, then gradient boosting. Keep the one that wins on validation data by enough to justify the extra complexity.
 
