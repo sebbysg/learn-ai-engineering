@@ -1,0 +1,77 @@
+<figure class="lae-concept-card" aria-label="The model as a small box inside a full system and three tiers of autonomy calibrated on the evaluation set">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Whole-system design &amp; tiers of autonomy</span>
+		<strong>The model is a small box — surround it with checks, and calibrate autonomy on held-out evals</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left panel shows a small Model box surrounded by Ingestion, Retrieval, Validation, Human Review, Actions, and Logging. Right panel shows three autonomy tiers: Act alone on low-risk confident cases, Suggest in the middle band, and Hand over when unsure or high stakes, with a reminder to set thresholds on the evaluation set.">
+			<!-- LEFT PANEL: The model is a small box -->
+			<rect x="14" y="14" width="308" height="208" rx="11" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" stroke-width="1.4" />
+			<text x="168" y="34" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">THE MODEL IS A SMALL BOX</text>
+
+			<!-- Connecting ring & paths -->
+			<path d="M110 74 H126 M210 74 H226 M168 96 V146 M110 168 H126 M210 168 H226" stroke="var(--sl-color-accent)" stroke-width="1.5" stroke-dasharray="3 2" />
+			<circle r="3.2" fill="var(--sl-color-accent)" class="lae-pulse-dot">
+				<animateMotion dur="3.6s" repeatCount="indefinite" path="M68 74 H168 V168 H268" />
+			</circle>
+
+			<!-- Top row surrounding boxes -->
+			<rect x="26" y="52" width="84" height="44" rx="7" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.3" />
+			<text x="68" y="71" text-anchor="middle" fill="var(--lae-blue)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">Ingestion</text>
+			<text x="68" y="85" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.4" font-family="system-ui,sans-serif">parse &amp; clean</text>
+
+			<rect x="126" y="52" width="84" height="44" rx="7" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.3" />
+			<text x="168" y="71" text-anchor="middle" fill="var(--lae-blue)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">Retrieval</text>
+			<text x="168" y="85" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.4" font-family="system-ui,sans-serif">ACL + chunks</text>
+
+			<rect x="226" y="52" width="84" height="44" rx="7" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.3" />
+			<text x="268" y="71" text-anchor="middle" fill="var(--lae-warm)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">Output Checks</text>
+			<text x="268" y="85" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.4" font-family="system-ui,sans-serif">schema + cite</text>
+
+			<!-- Center small Model box -->
+			<rect x="120" y="106" width="96" height="30" rx="7" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="2" />
+			<text x="168" y="124" text-anchor="middle" fill="var(--sl-color-accent)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Model call</text>
+
+			<!-- Bottom row surrounding boxes -->
+			<rect x="26" y="146" width="84" height="44" rx="7" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.3" />
+			<text x="68" y="165" text-anchor="middle" fill="var(--lae-warm)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">Human Review</text>
+			<text x="68" y="179" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.4" font-family="system-ui,sans-serif">edge &amp; high-risk</text>
+
+			<rect x="126" y="146" width="84" height="44" rx="7" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.3" />
+			<text x="168" y="165" text-anchor="middle" fill="var(--ix-ok)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">Tool Actions</text>
+			<text x="168" y="179" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.4" font-family="system-ui,sans-serif">gated writes</text>
+
+			<rect x="226" y="146" width="84" height="44" rx="7" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.3" />
+			<text x="268" y="165" text-anchor="middle" fill="var(--lae-blue)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">Logging &amp; Eval</text>
+			<text x="268" y="179" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.4" font-family="system-ui,sans-serif">traces &amp; drift</text>
+
+			<text x="168" y="209" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.8" font-family="system-ui,sans-serif">Name every box by its job &amp; every arrow by what it carries</text>
+
+			<!-- RIGHT PANEL: Tiers of Autonomy -->
+			<rect x="336" y="14" width="290" height="208" rx="11" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" stroke-width="1.4" />
+			<text x="481" y="34" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">TIERS OF AUTONOMY</text>
+
+			<!-- Tier 1 -->
+			<rect x="350" y="46" width="262" height="40" rx="8" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.5" />
+			<text x="364" y="63" fill="var(--ix-ok)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">1. ACT ALONE</text>
+			<text x="364" y="77" fill="var(--sl-color-white)" font-size="8" font-family="system-ui,sans-serif">High eval accuracy · low risk · reversible</text>
+
+			<!-- Tier 2 -->
+			<rect x="350" y="94" width="262" height="40" rx="8" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.5" />
+			<text x="364" y="111" fill="var(--lae-warm)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">2. SUGGEST (HUMAN APPROVES)</text>
+			<text x="364" y="125" fill="var(--sl-color-white)" font-size="8" font-family="system-ui,sans-serif">Middle band · draft reply or ticket update</text>
+
+			<!-- Tier 3 -->
+			<rect x="350" y="142" width="262" height="40" rx="8" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.5" />
+			<text x="364" y="159" fill="var(--ix-bad)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">3. HAND OVER TO A PERSON</text>
+			<text x="364" y="173" fill="var(--sl-color-white)" font-size="8" font-family="system-ui,sans-serif">Uncovered doc, missing citation, or high stakes</text>
+
+			<!-- Calibration rule -->
+			<rect x="350" y="190" width="262" height="22" rx="6" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="1.2" />
+			<text x="481" y="204" text-anchor="middle" fill="var(--sl-color-accent)" font-size="7.8" font-weight="700" font-family="system-ui,sans-serif">Set cutoffs on eval data — never ask the LLM "how sure?"</text>
+		</svg>
+	</div>
+	<figcaption>
+		Most engineering work lives around the model. Use held-out evaluation sets to choose where the system acts alone, drafts for approval, or escalates.
+	</figcaption>
+</figure>
