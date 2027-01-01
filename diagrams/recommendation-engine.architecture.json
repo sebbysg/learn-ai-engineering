@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Recommendation engine: candidates, rank, then re-rank",
+    "locale": "en",
+    "output": "recommendation-engine.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "Reader",
+      "sublabel": "Opens a feed",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Recommend API",
+      "sublabel": "One request",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "candidates",
+      "type": "database",
+      "label": "Candidate index",
+      "sublabel": "Short list of items",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "features",
+      "type": "database",
+      "label": "Feature store",
+      "sublabel": "Fresh user and item facts",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "ranker",
+      "type": "backend",
+      "label": "Ranker",
+      "sublabel": "Score the short list",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "rerank",
+      "type": "backend",
+      "label": "Re-ranker",
+      "sublabel": "Diversity and rules",
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "client",
+      "to": "api",
+      "label": "Ask for items"
+    },
+    {
+      "id": "c2",
+      "from": "api",
+      "to": "candidates",
+      "label": "Fetch candidates"
+    },
+    {
+      "id": "c3",
+      "from": "api",
+      "to": "features",
+      "label": "Read features"
+    },
+    {
+      "id": "c4",
+      "from": "candidates",
+      "to": "ranker",
+      "label": "Short list"
+    },
+    {
+      "id": "c5",
+      "from": "features",
+      "to": "ranker",
+      "label": "Inputs"
+    },
+    {
+      "id": "c6",
+      "from": "ranker",
+      "to": "rerank",
+      "label": "Scored list"
+    },
+    {
+      "id": "c7",
+      "from": "rerank",
+      "to": "client",
+      "label": "Final list"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "The expensive model sees a short list, not the whole catalogue."
+      ]
+    }
+  ]
+}

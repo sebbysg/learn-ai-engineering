@@ -1,0 +1,106 @@
+---
+title: Recommendation engine
+description: Choose a short list of items, score them, then re-rank the list before showing it.
+sidebar:
+  order: 9
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+A person opens a feed, a shop, or a watch page. The catalogue is too large to score every item. The system picks a short list of candidates, scores that list, then adjusts the order so the page is useful and not repetitive.
+
+Candidate generation is the cheap first cut. Ranking is the model that scores the short list. Re-ranking applies diversity, freshness, and business rules after the scores exist. A cold start is a new user or a new item with little history. Feature freshness is how old the facts are when the ranker reads them.
+
+## Requirements
+
+Functional requirements:
+
+- Return a short ordered list for a user and a context, such as the home feed.
+- Cover new users and new items with a fallback, not an empty page.
+- Let an editor or a rule hide an item without retraining the model.
+- Record what was shown, so later clicks can train the next model.
+
+Non-functional requirements:
+
+- The list should arrive in a few hundred milliseconds. A slow ranker is worse than a slightly weaker list.
+- A stale feature should not silently look like a fresh one. The system should know the age of each feature.
+- Offline scores and live behaviour can disagree. Both need a measurement plan.
+- A wrong recommendation is usually cheap. A missing catalogue item, or the same item on every row, is not.
+
+## Back-of-envelope numbers
+
+Suppose 2 million people each open the feed 10 times a day. That is 20 million recommendation requests a day, or about 230 a second on average. Peaks are often about three times that, near 700 a second. If candidate generation returns 200 items and each scored row is about 1 KB of features, one request reads about 200 KB. At 230 requests a second that is roughly 46 MB a second of feature reads, before the response itself.
+
+The ranker, not the catalogue scan, is the expensive step. Keep the candidate list short so the model runs once per request on a few hundred rows.
+
+<CapacityEstimator />
+
+Try 2,000,000 daily users, 10 requests each, and 1,000 bytes if you want a rough response size. The estimator is a scratch pad. The feature-read size above is larger than the response, because the ranker reads many candidate rows.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/recommendation-engine.html" title="Recommendation engine architecture" />
+
+## One recommendation
+
+<Stepper
+	id="rec-walk"
+	title="Building one feed"
+	help="Follow one open of the feed. Training happens later, from the log of what was shown."
+	steps={[
+		{ title: 'Request', body: 'The app asks for a list for this user, this page, and this moment.' },
+		{ title: 'Candidates', body: 'A cheap index returns a few hundred items: recent popular items, items near the user’s history, and a few new items for exploration.' },
+		{ title: 'Features', body: 'The API reads user features and item features. Each value carries a timestamp, so a day-old count is not treated as current.' },
+		{ title: 'Rank', body: 'The ranker scores the short list. It does not score the whole catalogue.' },
+		{ title: 'Re-rank', body: 'Rules drop blocked items, limit repeats from one creator, and mix in a new item when the user is new.' },
+		{ title: 'Log', body: 'The system records the list that was shown. Clicks and skips become labels for the next training run.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked example is about 230 requests a second. The ranker is the first part to struggle, because each request scores hundreds of rows.
+
+<LoadBreak
+	id="load-rec"
+	baseQps={230}
+	parts={[
+		{ name: 'the recommendation API', capacity: 4000, fix: 'add more API servers behind a load balancer' },
+		{ name: 'the candidate index', capacity: 2500, fix: 'split the index and cache popular candidate lists' },
+		{ name: 'the ranker', capacity: 800, fix: 'score fewer candidates, or add ranker capacity and a time budget' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| A short candidate list | A ranker that can finish in time | A good item never scored if the first cut missed it |
+| Fresh streaming features | The list reacts to the last few clicks | More moving parts, and features that can disagree with training |
+| Explore new items | Cold-start users and items get a chance | Some slots show items the model is unsure about |
+| Offline metrics only | Fast comparison of model versions | A model can win offline and lose on the live page |
+
+## Common mistakes
+
+- Scoring the whole catalogue on every request.
+- Training on features computed after the click, so the model sees the future.
+- Showing the same kind of item in every slot, with no re-rank step.
+- Judging the system only by an offline score, and never by a live test.
+- Leaving a new user with an empty page because there is no history.
+
+## Building blocks and AI systems
+
+This design uses an API, an index, a feature store, and a model with a time budget. A retrieval step in a question-answering system has the same shape: fetch a short list of passages, score them, then re-rank before the answer is written.
+
+## Further reading
+
+- [Google: recommendation systems overview](https://developers.google.com/machine-learning/recommendation/overview)
+- [Deep neural networks for YouTube recommendations](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)
+- [Google: rules of machine learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
+
+Next: [Real-time fraud detection](/system-design/fraud-detection/).

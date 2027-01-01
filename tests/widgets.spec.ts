@@ -250,6 +250,40 @@ test('url shortener diagram and 10x load widget respond', async ({ page }) => {
 	await expect(page.locator('[data-load-result]')).toContainText('the database is the first part over capacity');
 });
 
+test('data and ML case studies show the estimator, diagram, and 10x widget', async ({ page }) => {
+	const pages = [
+		{ route: '/system-design/recommendation-engine/', diagram: /\/diagrams\/recommendation-engine\.html/, load: 'load-rec', broken: 'the ranker is the first part over capacity' },
+		{ route: '/system-design/fraud-detection/', diagram: /\/diagrams\/fraud-detection\.html/, load: 'load-fraud', broken: 'the live feature lookup is the first part over capacity' },
+		{ route: '/system-design/data-pipelines-feature-store/', diagram: /\/diagrams\/feature-store-pipeline\.html/, load: 'load-features', broken: 'the online feature store is the first part over capacity' },
+		{ route: '/system-design/ml-platform/', diagram: /\/diagrams\/ml-platform\.html/, load: 'load-mlplat', broken: 'the model server is the first part over capacity' },
+	];
+	for (const item of pages) {
+		await page.goto(item.route);
+		await expect(page.locator('[data-diagram-frame] iframe')).toHaveAttribute('src', item.diagram);
+		await expect(page.locator('[data-explorable="capacity"]')).toBeVisible();
+		await expect(page.locator('[data-time-estimate]')).toContainText('Read');
+		await expect(page.locator('[data-read-aloud]')).toBeVisible();
+		await expect(page.locator('.time-badge').first()).toBeVisible();
+		await expect(page.locator('[data-quiz]')).toBeVisible();
+		await changed(page, `[data-explorable="${item.load}"]`, async () => {
+			await page.locator(`[data-explorable="${item.load}"] [data-load-slider]`).fill('10');
+			await page.locator(`[data-explorable="${item.load}"] [data-load-slider]`).dispatchEvent('input');
+		});
+		await expect(page.locator(`[data-explorable="${item.load}"] [data-load-result]`)).toContainText(item.broken);
+	}
+});
+
+test('system design index groups classic and data and ML case studies', async ({ page }) => {
+	await page.goto('/system-design/');
+	const main = page.locator('main');
+	await expect(main.getByRole('heading', { name: 'Classic systems' })).toBeVisible();
+	await expect(main.getByRole('heading', { name: 'Data and ML systems' })).toBeVisible();
+	await expect(main.getByRole('link', { name: 'Recommendation engine' }).first()).toBeVisible();
+	await expect(main.getByRole('link', { name: 'ML platform' }).first()).toBeVisible();
+	await expect(page.locator('[data-lesson-times]')).toContainText('Recommendation engine');
+	await expect(page.locator('[data-lesson-times]')).toContainText('ML platform');
+});
+
 test('each case study page has a diagram, walkthrough, and load widget', async ({ page }) => {
 	const pages = [
 		'/system-design/chat/',
@@ -259,6 +293,10 @@ test('each case study page has a diagram, walkthrough, and load widget', async (
 		'/system-design/video-streaming/',
 		'/system-design/search-autocomplete/',
 		'/system-design/notifications/',
+		'/system-design/recommendation-engine/',
+		'/system-design/fraud-detection/',
+		'/system-design/data-pipelines-feature-store/',
+		'/system-design/ml-platform/',
 	];
 	for (const route of pages) {
 		await page.goto(route);

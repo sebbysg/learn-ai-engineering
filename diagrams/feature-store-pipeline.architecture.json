@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Feature store: batch and stream paths feed training and serving",
+    "locale": "en",
+    "output": "feature-store-pipeline.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "events",
+      "type": "frontend",
+      "label": "Events",
+      "sublabel": "Clicks and purchases",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "stream",
+      "type": "messagebus",
+      "label": "Stream jobs",
+      "sublabel": "Minutes of delay",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "batch",
+      "type": "backend",
+      "label": "Batch jobs",
+      "sublabel": "Hours of delay",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "offline",
+      "type": "database",
+      "label": "Offline store",
+      "sublabel": "History for training",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "online",
+      "type": "database",
+      "label": "Online store",
+      "sublabel": "Latest values for serving",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "serve",
+      "type": "backend",
+      "label": "Training or serving",
+      "sublabel": "History or latest",
+      "row": 1,
+      "col": 0
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "events",
+      "to": "stream",
+      "label": "Live events"
+    },
+    {
+      "id": "c2",
+      "from": "events",
+      "to": "batch",
+      "label": "Landed logs"
+    },
+    {
+      "id": "c3",
+      "from": "stream",
+      "to": "online",
+      "label": "Update latest"
+    },
+    {
+      "id": "c4",
+      "from": "batch",
+      "to": "offline",
+      "label": "Write history"
+    },
+    {
+      "id": "c5",
+      "from": "batch",
+      "to": "online",
+      "label": "Backfill"
+    },
+    {
+      "id": "c6",
+      "from": "offline",
+      "to": "serve",
+      "label": "History for training"
+    },
+    {
+      "id": "c7",
+      "from": "online",
+      "to": "serve",
+      "label": "Latest for serving"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "Training must see the features as they were at the event time, not today’s values."
+      ]
+    }
+  ]
+}
