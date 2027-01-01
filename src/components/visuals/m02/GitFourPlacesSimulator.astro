@@ -1,0 +1,256 @@
+<section class="ix m02-git4" data-m02-git4 aria-labelledby="m02-git4-title">
+	<p class="ix-kicker">Interactive Git state simulator</p>
+	<h3 id="m02-git4-title">Watch where <code>a.py</code> sits across Git's four places</h3>
+	<p class="ix-help">
+		Step through the classic staging trap: edit <code>a.py</code>, stage it with <code>git add</code>, edit it <em>again</em>, then commit and push. Watch which version lands on the remote.
+	</p>
+
+	<div class="m02-step-bar" role="group" aria-label="Step through Git commands">
+		<button type="button" data-g4-step="0" aria-pressed="true">0. Start clean</button>
+		<button type="button" data-g4-step="1" aria-pressed="false">1. Edit <code>a.py</code> (v1)</button>
+		<button type="button" data-g4-step="2" aria-pressed="false">2. <code>git add a.py</code></button>
+		<button type="button" data-g4-step="3" aria-pressed="false">3. Edit again (v2)</button>
+		<button type="button" data-g4-step="4" aria-pressed="false">4. <code>git commit</code></button>
+		<button type="button" data-g4-step="5" aria-pressed="false">5. <code>git push</code></button>
+	</div>
+
+	<div class="m02-zones" data-g4-zones aria-live="polite"></div>
+
+	<div class="m02-g4-inspect" data-g4-inspect aria-live="polite"></div>
+</section>
+
+<style>
+	.m02-step-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0.75rem 0;
+	}
+	.m02-step-bar button {
+		height: auto;
+		padding: 0.34rem 0.62rem;
+		font-size: 0.8rem;
+		margin-top: 0;
+	}
+	.m02-step-bar button[aria-pressed='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m02-step-bar button[aria-pressed='true'] {
+		color: #072220;
+	}
+	.m02-step-bar button code {
+		background: transparent;
+		color: inherit;
+		padding: 0;
+	}
+	.m02-zones {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.6rem;
+		margin-top: 0.5rem;
+	}
+	.m02-zones :global(.g4-col) {
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		padding: 0.65rem 0.6rem;
+		display: grid;
+		gap: 0.42rem;
+		align-content: start;
+		margin-top: 0;
+		transition: border-color 180ms ease, box-shadow 180ms ease;
+	}
+	.m02-zones :global(.g4-col.is-active) {
+		border-color: var(--sl-color-accent);
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--sl-color-accent) 22%, transparent);
+	}
+	.m02-zones :global(.g4-col.is-warn) {
+		border-color: var(--lae-warm);
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--lae-warm) 22%, transparent);
+	}
+	.m02-zones :global(.g4-title) {
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--ix-muted);
+		margin-top: 0;
+	}
+	.m02-zones :global(.g4-card) {
+		padding: 0.45rem 0.5rem;
+		border-radius: 0.45rem;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		font-weight: 700;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-white);
+		margin-top: 0;
+	}
+	.m02-zones :global(.g4-card.v1) {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+	.m02-zones :global(.g4-card.v2) {
+		border-color: var(--lae-warm);
+		background: var(--lae-warm-soft);
+		color: var(--lae-warm);
+	}
+	.m02-zones :global(.g4-sub) {
+		font-size: 0.75rem;
+		line-height: 1.35;
+		color: var(--sl-color-gray-2);
+		margin-top: 0;
+	}
+	.m02-g4-inspect {
+		margin-top: 0.7rem;
+		padding: 0.65rem 0.8rem;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		font-size: 0.84rem;
+		line-height: 1.45;
+		display: grid;
+		gap: 0.35rem;
+	}
+	.m02-g4-inspect :global(.g4-cmds) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin-top: 0;
+	}
+	.m02-g4-inspect :global(.g4-chip) {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.75rem;
+		padding: 0.16rem 0.5rem;
+		border-radius: 0.35rem;
+		background: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-hairline-light);
+		color: var(--sl-color-white);
+		margin-top: 0;
+	}
+	.m02-g4-inspect :global(p) {
+		margin: 0;
+	}
+	@media (max-width: 48rem) {
+		.m02-zones {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 28rem) {
+		.m02-zones {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	interface ZoneState {
+		ver: string;
+		cls: '' | 'v1' | 'v2';
+		sub: string;
+		highlight?: 'active' | 'warn';
+	}
+	interface G4Step {
+		zones: [ZoneState, ZoneState, ZoneState, ZoneState];
+		summary: string;
+		chips: string[];
+	}
+
+	const NAMES = ['1. Working tree', '2. Staging area', '3. Local repo', '4. Remote'];
+
+	const STEPS: G4Step[] = [
+		{
+			zones: [
+				{ ver: 'a.py · v0', cls: '', sub: 'Clean files on disk' },
+				{ ver: 'a.py · v0', cls: '', sub: 'Matches last commit' },
+				{ ver: 'c1 (v0)', cls: '', sub: 'HEAD → main' },
+				{ ver: 'c1 (v0)', cls: '', sub: 'origin/main' },
+			],
+			summary: 'All four places agree on commit <code>c1</code> (<code>v0</code>). There are no local edits yet.',
+			chips: ['git diff → empty', 'git diff --staged → empty', 'git status → clean'],
+		},
+		{
+			zones: [
+				{ ver: 'a.py · v1', cls: 'v1', sub: 'Modified on disk', highlight: 'active' },
+				{ ver: 'a.py · v0', cls: '', sub: 'Not staged yet' },
+				{ ver: 'c1 (v0)', cls: '', sub: 'Unchanged' },
+				{ ver: 'c1 (v0)', cls: '', sub: 'Unchanged' },
+			],
+			summary: 'Your first edit lives <strong>only in the working tree</strong>. Staging, local commits, and the remote do not see it.',
+			chips: ['git diff → shows v1', 'git diff --staged → empty'],
+		},
+		{
+			zones: [
+				{ ver: 'a.py · v1', cls: 'v1', sub: 'Matches staging' },
+				{ ver: 'a.py · v1', cls: 'v1', sub: 'Snapshot taken at git add', highlight: 'active' },
+				{ ver: 'c1 (v0)', cls: '', sub: 'Not committed yet' },
+				{ ver: 'c1 (v0)', cls: '', sub: 'Unchanged' },
+			],
+			summary: '<code>git add a.py</code> copies a <strong>snapshot of v1</strong> into the staging area ready for the next commit.',
+			chips: ['git diff → empty', 'git diff --staged → shows v1'],
+		},
+		{
+			zones: [
+				{ ver: 'a.py · v2', cls: 'v2', sub: 'Second edit (unstaged!)', highlight: 'warn' },
+				{ ver: 'a.py · v1', cls: 'v1', sub: 'Still holds v1 snapshot!', highlight: 'active' },
+				{ ver: 'c1 (v0)', cls: '', sub: 'Unchanged' },
+				{ ver: 'c1 (v0)', cls: '', sub: 'Unchanged' },
+			],
+			summary: '<strong>The staging trap:</strong> editing <code>a.py</code> again updates only the working tree (<code>v2</code>). The staging area still holds <code>v1</code>!',
+			chips: ['git diff → shows v2 vs v1', 'git diff --staged → shows v1 vs v0'],
+		},
+		{
+			zones: [
+				{ ver: 'a.py · v2', cls: 'v2', sub: 'Still unstaged on disk', highlight: 'warn' },
+				{ ver: 'a.py · v1', cls: 'v1', sub: 'Matches c2' },
+				{ ver: 'c2 (v1)', cls: 'v1', sub: 'New commit saved locally', highlight: 'active' },
+				{ ver: 'c1 (v0)', cls: '', sub: '1 commit behind' },
+			],
+			summary: '<code>git commit</code> turns the <strong>staged snapshot (v1)</strong> into commit <code>c2</code>. Your second edit (<code>v2</code>) was NOT included.',
+			chips: ['git status → a.py modified (v2)', 'git log → c2 (v1) is local only'],
+		},
+		{
+			zones: [
+				{ ver: 'a.py · v2', cls: 'v2', sub: 'Left behind on laptop!', highlight: 'warn' },
+				{ ver: 'a.py · v1', cls: 'v1', sub: 'Matches c2' },
+				{ ver: 'c2 (v1)', cls: 'v1', sub: 'HEAD → main' },
+				{ ver: 'c2 (v1)', cls: 'v1', sub: 'Received v1 only!', highlight: 'active' },
+			],
+			summary: '<code>git push</code> uploads commit <code>c2</code> (<code>v1</code>). The remote has <strong>v1</strong>, while <strong>v2</strong> is still sitting in your working tree until you run <code>git add</code> again. Note: <code>git status</code> never contacts the remote — run <code>git fetch</code> to check for remote updates.',
+			chips: ['Remote has → v1', 'Working tree still has → v2 (git diff)'],
+		},
+	];
+
+	document.querySelectorAll<HTMLElement>('[data-m02-git4]').forEach((root) => {
+		const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-g4-step]'));
+		const zonesEl = root.querySelector<HTMLElement>('[data-g4-zones]')!;
+		const inspectEl = root.querySelector<HTMLElement>('[data-g4-inspect]')!;
+
+		const render = (idx: number) => {
+			const st = STEPS[idx] ?? STEPS[0];
+			btns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.g4Step) === idx)));
+			zonesEl.innerHTML = st.zones
+				.map((z, i) => {
+					const h = z.highlight === 'active' ? ' is-active' : z.highlight === 'warn' ? ' is-warn' : '';
+					return `
+						<div class="g4-col${h}">
+							<span class="g4-title">${NAMES[i]}</span>
+							<div class="g4-card ${z.cls}">${z.ver}</div>
+							<span class="g4-sub">${z.sub}</span>
+						</div>
+					`;
+				})
+				.join('');
+			inspectEl.innerHTML = `
+				<p>${st.summary}</p>
+				<div class="g4-cmds">${st.chips.map((c) => `<span class="g4-chip">${c}</span>`).join('')}</div>
+			`;
+		};
+
+		btns.forEach((b) => b.addEventListener('click', () => render(Number(b.dataset.g4Step))));
+		render(0);
+	});
+</script>

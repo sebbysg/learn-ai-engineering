@@ -5,6 +5,8 @@ sidebar:
   order: 3
 ---
 
+import UvLifecycleFlow from '../../../components/visuals/m02/UvLifecycleFlow.astro';
+
 A project environment is a private set of packages for one project. Without it, two projects fight over one global Python, and "it works on my machine" becomes the normal failure.
 
 Keep the project under your Linux home, not under `/mnt/c`. See [Your developer environment](/01-environment/).
@@ -35,6 +37,8 @@ To recreate the environment on another machine:
 ```bash
 uv sync
 ```
+
+<UvLifecycleFlow />
 
 ## venv and conda, briefly
 

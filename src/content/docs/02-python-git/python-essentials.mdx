@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import CodeCell from '../../../components/interactive/CodeCell.astro';
+import TracebackDecoder from '../../../components/visuals/m02/TracebackDecoder.astro';
 
 Later modules assume you can read a short Python script and change it. This page is the minimum that makes those scripts readable. It is not a full language course.
 
@@ -70,6 +71,8 @@ Use `pathlib` and an explicit encoding. Close files you open, or use `with open(
 ## Reading a traceback
 
 Read the last line first. It names the error and the reason. Then move up to the lowest line that is in your own code.
+
+<TracebackDecoder />
 
 | Error | Usual meaning |
 | --- | --- |

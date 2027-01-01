@@ -1,0 +1,228 @@
+<section class="ix m02-kern" data-m02-kern aria-labelledby="m02-kern-title">
+	<p class="ix-kicker">Interactive kernel wiring</p>
+	<h3 id="m02-kern-title">Why <code>uv add pandas</code> still fails until you switch the kernel</h3>
+	<p class="ix-help">
+		Switch the notebook's <strong>Kernel Picker</strong> below to see which Python interpreter actually runs your cells — and why <code>sys.executable</code> proves it.
+	</p>
+
+	<div class="m02-nb-shell">
+		<div class="m02-nb-topbar">
+			<span class="m02-nb-file">analysis.ipynb</span>
+			<div class="m02-nb-picker" role="group" aria-label="Select notebook kernel">
+				<span class="m02-picker-lbl">Kernel:</span>
+				<button type="button" data-kern-choice="sys" aria-pressed="true">System Python (<code>/usr/bin/python3</code>)</button>
+				<button type="button" data-kern-choice="venv" aria-pressed="false">Project <code>.venv</code> (<code>project-demo</code>)</button>
+			</div>
+		</div>
+
+		<div class="m02-kern-body">
+			<div class="m02-cell-panel">
+				<div class="m02-cell-in">
+					<span class="m02-cell-tag">In [1]:</span>
+					<pre><code>import sys, pandas
+print(sys.executable)
+print("pandas:", pandas.__version__)</code></pre>
+				</div>
+				<div class="m02-cell-out" data-kern-out aria-live="polite"></div>
+			</div>
+
+			<svg class="m02-kern-svg" data-kern-svg viewBox="0 0 360 198" role="img" aria-label="Routing diagram from notebook cells to either System Python or project .venv Python"></svg>
+		</div>
+
+		<div class="m02-kern-note" data-kern-note aria-live="polite"></div>
+	</div>
+</section>
+
+<style>
+	.m02-nb-shell {
+		border-radius: 0.7rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		overflow: hidden;
+		margin-top: 0.75rem;
+	}
+	.m02-nb-topbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding: 0.55rem 0.75rem;
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+	}
+	.m02-nb-file {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: var(--sl-color-white);
+		margin-top: 0;
+	}
+	.m02-nb-picker {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
+		margin-top: 0;
+	}
+	.m02-picker-lbl {
+		font-size: 0.74rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--ix-muted);
+		margin-top: 0;
+	}
+	.m02-nb-picker button {
+		height: auto;
+		padding: 0.3rem 0.62rem;
+		font-size: 0.78rem;
+		margin-top: 0;
+	}
+	.m02-nb-picker button[aria-pressed='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m02-nb-picker button[aria-pressed='true'] {
+		color: #072220;
+	}
+	.m02-nb-picker button code {
+		background: transparent;
+		color: inherit;
+		padding: 0;
+	}
+	.m02-kern-body {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		gap: 0.75rem;
+		padding: 0.75rem;
+		align-items: stretch;
+	}
+	.m02-cell-panel {
+		display: grid;
+		gap: 0.5rem;
+		align-content: start;
+		margin-top: 0;
+	}
+	.m02-cell-in {
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		padding: 0.55rem 0.65rem;
+		margin-top: 0;
+	}
+	.m02-cell-tag {
+		display: block;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--sl-color-accent);
+		margin-bottom: 0.25rem;
+	}
+	.m02-cell-in pre {
+		margin: 0;
+		padding: 0;
+		background: transparent;
+		border: none;
+		font-size: 0.78rem;
+		line-height: 1.45;
+		overflow-x: auto;
+	}
+	.m02-cell-out {
+		border-radius: 0.55rem;
+		padding: 0.6rem 0.7rem;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		line-height: 1.48;
+		border: 1px solid var(--sl-color-hairline-light);
+		margin-top: 0;
+		word-break: break-word;
+	}
+	.m02-cell-out[data-state='bad'] {
+		background: var(--ix-bad-bg);
+		border-color: var(--ix-bad);
+		color: var(--ix-bad);
+	}
+	.m02-cell-out[data-state='ok'] {
+		background: var(--ix-ok-bg);
+		border-color: var(--ix-ok);
+		color: var(--ix-ok);
+	}
+	.m02-kern-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		margin-top: 0;
+	}
+	.m02-kern-note {
+		padding: 0.55rem 0.75rem;
+		border-top: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		font-size: 0.82rem;
+		color: var(--sl-color-gray-2);
+		margin-top: 0;
+	}
+	@media (max-width: 48rem) {
+		.m02-kern-body {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-m02-kern]').forEach((root) => {
+		const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-kern-choice]'));
+		const outEl = root.querySelector<HTMLElement>('[data-kern-out]')!;
+		const svgEl = root.querySelector<SVGSVGElement>('[data-kern-svg]')!;
+		const noteEl = root.querySelector<HTMLElement>('[data-kern-note]')!;
+
+		const render = (choice: 'sys' | 'venv') => {
+			btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kernChoice === choice)));
+			const isVenv = choice === 'venv';
+
+			outEl.setAttribute('data-state', isVenv ? 'ok' : 'bad');
+			outEl.innerHTML = isVenv
+				? `<strong>✓ Output</strong><br>/home/you/projects/demo/.venv/bin/python<br>pandas: 2.2.3`
+				: `<strong>✕ ModuleNotFoundError</strong><br>sys.executable → /usr/bin/python3<br>No module named 'pandas'`;
+
+			noteEl.innerHTML = isVenv
+				? `<strong>Wired correctly:</strong> the notebook kernel now points at <code>.venv/bin/python</code>, where <code>uv add pandas</code> installed the package. Remember: kernels live per machine, so register again on a remote workspace.`
+				: `<strong>Why it failed:</strong> <code>uv add pandas</code> installed into <code>.venv/</code>, but the notebook's kernel picker is still aimed at <code>/usr/bin/python3</code>. Switch the kernel above (then restart &amp; run from top).`;
+
+			svgEl.innerHTML = `
+				<!-- Notebook box -->
+				<rect x="14" y="68" width="96" height="62" rx="9" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" stroke-width="1.8"/>
+				<text x="62" y="94" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Notebook</text>
+				<text x="62" y="112" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9" font-family="ui-monospace,monospace">.ipynb cells</text>
+
+				<!-- Wire to System Python -->
+				<path d="M110 90 C142 90, 146 50, 178 50" fill="none" stroke="${isVenv ? 'var(--sl-color-hairline-light)' : 'var(--ix-bad)'}" stroke-width="${isVenv ? '1.4' : '2.8'}" stroke-dasharray="${isVenv ? '4 4' : 'none'}"/>
+				${!isVenv ? '<circle r="3.8" fill="var(--ix-bad)" class="lae-pulse-dot"><animateMotion dur="2s" repeatCount="indefinite" path="M110 90 C142 90, 146 50, 178 50"/></circle>' : ''}
+
+				<!-- Wire to .venv Python -->
+				<path d="M110 108 C142 108, 146 146, 178 146" fill="none" stroke="${isVenv ? 'var(--ix-ok)' : 'var(--sl-color-hairline-light)'}" stroke-width="${isVenv ? '2.8' : '1.4'}" stroke-dasharray="${isVenv ? 'none' : '4 4'}"/>
+				${isVenv ? '<circle r="3.8" fill="var(--ix-ok)" class="lae-pulse-dot"><animateMotion dur="2s" repeatCount="indefinite" path="M110 108 C142 108, 146 146, 178 146"/></circle>' : ''}
+
+				<!-- Top target: System Python -->
+				<rect x="180" y="18" width="166" height="68" rx="9" fill="${isVenv ? 'var(--sl-color-black)' : 'var(--ix-bad-bg)'}" stroke="${isVenv ? 'var(--sl-color-hairline-light)' : 'var(--ix-bad)'}" stroke-width="${isVenv ? '1.2' : '2'}"/>
+				<text x="263" y="40" text-anchor="middle" fill="${isVenv ? 'var(--sl-color-gray-2)' : 'var(--ix-bad)'}" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">System Python</text>
+				<text x="263" y="56" text-anchor="middle" fill="var(--sl-color-white)" font-size="9" font-family="ui-monospace,monospace">/usr/bin/python3</text>
+				<text x="263" y="73" text-anchor="middle" fill="${isVenv ? 'var(--sl-color-gray-3)' : 'var(--ix-bad)'}" font-size="9" font-weight="700" font-family="system-ui,sans-serif">pandas not installed ✕</text>
+
+				<!-- Bottom target: Project .venv -->
+				<rect x="180" y="110" width="166" height="72" rx="9" fill="${isVenv ? 'var(--ix-ok-bg)' : 'var(--sl-color-black)'}" stroke="${isVenv ? 'var(--ix-ok)' : 'var(--sl-color-accent)'}" stroke-width="${isVenv ? '2' : '1.3'}"/>
+				<text x="263" y="132" text-anchor="middle" fill="${isVenv ? 'var(--ix-ok)' : 'var(--sl-color-accent)'}" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Project .venv Kernel</text>
+				<text x="263" y="148" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="ui-monospace,monospace">.venv/bin/python</text>
+				<text x="263" y="166" text-anchor="middle" fill="var(--ix-ok)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">pandas 2.2.3 · ipykernel ✓</text>
+			`;
+		};
+
+		btns.forEach((b) =>
+			b.addEventListener('click', () => render(b.dataset.kernChoice === 'venv' ? 'venv' : 'sys'))
+		);
+		render('sys');
+	});
+</script>

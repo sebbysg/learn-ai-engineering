@@ -5,7 +5,12 @@ sidebar:
   order: 2
 ---
 
+import NameBindingVisualizer from '../../../components/visuals/m02/NameBindingVisualizer.astro';
+import TruthinessMatrix from '../../../components/visuals/m02/TruthinessMatrix.astro';
+
 Most surprising Python behaviour comes from two facts. **Names point to objects**, so assignment never copies. And **some expressions run once**, so a default argument is created when the function is defined, not each time it is called.
+
+<NameBindingVisualizer />
 
 | Snippet | Result | Why |
 | --- | --- | --- |
@@ -17,6 +22,8 @@ Most surprising Python behaviour comes from two facts. **Names point to objects*
 | `not [0]` | `False` | A non-empty list is truthy. Test `x is None` for missing. |
 | `s = nums.sort()` | `s` is `None` | In-place sort. `sorted()` returns a new list. |
 | `round(2.5)` | `2` | Halves round to the nearest even number. |
+
+<TruthinessMatrix />
 
 ## Try it
 
