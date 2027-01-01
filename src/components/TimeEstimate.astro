@@ -1,0 +1,19 @@
+---
+import { estimatePage, formatMinutes } from '../lib/reading-time';
+import { quizForPage } from '../data/quizzes';
+
+interface Props {
+	pageId: string;
+	source: string;
+}
+
+const { pageId, source } = Astro.props;
+const quiz = quizForPage(pageId);
+const estimate = estimatePage(source, quiz?.questions.length ?? 0);
+---
+
+<p class="time-estimate" data-time-estimate data-words={estimate.words} data-practice={estimate.practiceMinutes}>
+	<span>Read {formatMinutes(estimate.readMinutes)}</span>
+	<span data-listen-time>Listen {formatMinutes(estimate.listenMinutes)}</span>
+	{estimate.practiceMinutes > 0 && <span>Practice {formatMinutes(estimate.practiceMinutes)}</span>}
+</p>

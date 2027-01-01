@@ -4,6 +4,9 @@ import ModuleBanner from './visuals/ModuleBanner.astro';
 import ConceptDiagram from './visuals/ConceptDiagram.astro';
 import LessonQuiz from './interactive/LessonQuiz.astro';
 import LessonProgress from './interactive/LessonProgress.astro';
+import TimeEstimate from './TimeEstimate.astro';
+import LessonTimes from './LessonTimes.astro';
+import ReadAloud from './ReadAloud.astro';
 
 const route = Astro.locals.starlightRoute;
 const rawId = route.entry.id.replace(/\.(md|mdx)$/i, '');
@@ -11,10 +14,14 @@ const pageId = rawId.endsWith('/index') ? rawId.slice(0, -'/index'.length) : raw
 const resolvedId = pageId === '' ? 'index' : pageId;
 const href = resolvedId === 'index' ? '/' : `/${resolvedId}/`;
 const isModuleOverview = /^\d{2}-[^/]+$/.test(resolvedId);
+const showLessonTimes = isModuleOverview || resolvedId === 'system-design';
 ---
 
 {isModuleOverview && <ModuleBanner moduleId={resolvedId} />}
 {resolvedId === '02-python-git/uv-environments' && <ConceptDiagram name="uv-isolation" />}
+<TimeEstimate pageId={resolvedId} source={route.entry.body ?? ''} />
+<ReadAloud />
+{showLessonTimes && <LessonTimes prefix={resolvedId} />}
 <Default><slot /></Default>
 <LessonProgress pageId={resolvedId} title={route.entry.data.title} href={href} />
 <LessonQuiz pageId={resolvedId} />

@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import { estimatePage, formatMinutes } from '../lib/reading-time';
+import { quizForPage } from '../data/quizzes';
+
+interface Props {
+	prefix: string;
+}
+
+const { prefix } = Astro.props;
+const entries = (await getCollection('docs'))
+	.filter((entry) => {
+		const id = entry.id.replace(/\.(md|mdx)$/i, '').replace(/\/index$/, '');
+		return id.startsWith(`${prefix}/`) && !id.endsWith('/topic-map');
+	})
+	.sort((a, b) => (a.data.sidebar?.order ?? 99) - (b.data.sidebar?.order ?? 99));
+
+const rows = entries.map((entry) => {
+	const id = entry.id.replace(/\.(md|mdx)$/i, '').replace(/\/index$/, '');
+	const quiz = quizForPage(id);
+	const estimate = estimatePage(entry.body ?? '', quiz?.questions.length ?? 0);
+	const total = estimate.readMinutes + estimate.practiceMinutes;
+	return { id, title: entry.data.title, href: `/${id}/`, total };
+});
+const moduleTotal = rows.reduce((sum, row) => sum + row.total, 0);
+---
+
+{
+	rows.length > 0 && (
+		<section class="lesson-times" data-lesson-times>
+			<h2>Time for this section</h2>
+			<ul>
+				{rows.map((row) => (
+					<li>
+						<a href={row.href}>{row.title}</a>
+						<span>{formatMinutes(row.total)}</span>
+					</li>
+				))}
+			</ul>
+			<p>
+				<strong>Total {formatMinutes(moduleTotal)}</strong>
+			</p>
+		</section>
+	)
+}
