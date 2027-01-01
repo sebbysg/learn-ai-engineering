@@ -58,3 +58,12 @@ Mark a lesson done yourself, or finish its quiz with every answer correct. [Star
 The [practice hub](/reference/) links three timed mock exams. They hide feedback until you submit, then send misses to review.
 
 Each [capstone](/capstones/) ends with a self-review checklist. Ticks are saved in the same progress store as lesson marks.
+
+## System design case studies
+
+The [System design](/system-design/) section applies the building blocks across 19 worked architectures (Classic systems, Data & ML systems, and LLM & AI systems). Each case study includes a back-of-envelope capacity estimator, an expandable architecture diagram, a request step-through, a **What breaks at 10x** load explorer, and a scored quiz that feeds into [Review missed questions](/review/).
+
+## Display settings and Read Aloud
+
+Use **Aa Display** in the top bar on any page to switch light/dark mode, High Contrast, Reduce Motion, font family (including Atkinson Hyperlegible and OpenDyslexic), text size, line spacing, and reading width. Every lesson and case study also includes an estimated reading time and a browser-local **Read Aloud** bar with speed and voice controls.
+

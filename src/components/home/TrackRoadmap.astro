@@ -45,6 +45,46 @@ const tracks = [
 	},
 ];
 
+const systemDesignGroups = [
+	{
+		label: 'Classic systems (8)',
+		tone: 'teal',
+		cases: [
+			{ title: 'URL shortener', href: '/system-design/url-shortener/' },
+			{ title: 'Chat app', href: '/system-design/chat/' },
+			{ title: 'Social news feed', href: '/system-design/news-feed/' },
+			{ title: 'Checkout & payments', href: '/system-design/checkout/' },
+			{ title: 'Ride-hailing', href: '/system-design/ride-hailing/' },
+			{ title: 'Video streaming', href: '/system-design/video-streaming/' },
+			{ title: 'Search & autocomplete', href: '/system-design/search-autocomplete/' },
+			{ title: 'Notifications & queues', href: '/system-design/notifications/' },
+		],
+	},
+	{
+		label: 'Data & ML systems (4)',
+		tone: 'blue',
+		cases: [
+			{ title: 'Recommendation engine', href: '/system-design/recommendation-engine/' },
+			{ title: 'Real-time fraud detection', href: '/system-design/fraud-detection/' },
+			{ title: 'Pipelines & feature store', href: '/system-design/data-pipelines-feature-store/' },
+			{ title: 'ML platform', href: '/system-design/ml-platform/' },
+		],
+	},
+	{
+		label: 'LLM & AI systems (7)',
+		tone: 'warm',
+		cases: [
+			{ title: 'Enterprise RAG assistant', href: '/system-design/enterprise-rag/' },
+			{ title: 'Customer support agent', href: '/system-design/support-agent/' },
+			{ title: 'LLM gateway', href: '/system-design/llm-gateway/' },
+			{ title: 'Document pipeline', href: '/system-design/document-processing/' },
+			{ title: 'Real-time voice assistant', href: '/system-design/voice-assistant/' },
+			{ title: 'Agent platform', href: '/system-design/agent-platform/' },
+			{ title: 'Multi-tenant AI SaaS', href: '/system-design/multi-tenant-saas/' },
+		],
+	},
+];
+
 const quickLinks = [
 	{ title: 'Interactive practice', desc: 'How explorables, step-throughs, drills, and Python cells work.', href: '/interactive/' },
 	{ title: 'Review missed questions', desc: 'Spaced repetition queue saved locally in your browser.', href: '/review/' },
@@ -85,6 +125,37 @@ const quickLinks = [
 			))
 		}
 	</div>
+
+	<article class="lae-track-card lae-tone-blue lae-sd-card" aria-label="System design case studies">
+		<div class="lae-track-top">
+			<span class="lae-track-tag">Practice · 19 Worked Architectures</span>
+			<h3>System Design Case Studies</h3>
+			<p class="lae-track-summary">
+				Apply the building blocks to real systems — each page includes back-of-envelope numbers, an interactive architecture diagram, a request walkthrough, what breaks at 10x, trade-offs, and a quiz.
+			</p>
+		</div>
+		<div class="lae-sd-groups">
+			{
+				systemDesignGroups.map((group) => (
+					<div class={`lae-sd-group lae-tone-${group.tone}`}>
+						<span class="lae-sd-group-label">{group.label}</span>
+						<div class="lae-sd-chips">
+							{group.cases.map((item) => (
+								<a href={item.href} class="lae-sd-chip">
+									{item.title}
+								</a>
+							))}
+						</div>
+					</div>
+				))
+			}
+		</div>
+		<div class="lae-track-foot">
+			<a href="/system-design/" class="lae-capstone-link">
+				Start with: How to approach any system design &rarr;
+			</a>
+		</div>
+	</article>
 
 	<div class="lae-hub-strip" aria-label="Practice and reference tools">
 		{
@@ -281,6 +352,63 @@ const quickLinks = [
 	.lae-hub-card strong {
 		font-size: 0.92rem;
 		color: var(--sl-color-white);
+	}
+
+	.lae-sd-card {
+		margin-top: 1.15rem;
+	}
+
+	.lae-sd-groups {
+		display: grid;
+		gap: 0.9rem;
+		padding: 0.95rem 1.25rem 1.05rem;
+	}
+
+	.lae-sd-group {
+		display: grid;
+		gap: 0.45rem;
+		margin-top: 0;
+	}
+
+	.lae-sd-group-label {
+		font-size: 0.76rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--track-accent);
+	}
+
+	.lae-sd-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin-top: 0;
+	}
+
+	.lae-sd-chip {
+		display: inline-flex;
+		align-items: center;
+		margin-top: 0;
+		padding: 0.3rem 0.68rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		color: var(--sl-color-white);
+		font-size: 0.83rem;
+		font-weight: 550;
+		text-decoration: none;
+		transition:
+			border-color 150ms var(--lae-ease),
+			background-color 150ms var(--lae-ease),
+			color 150ms var(--lae-ease),
+			transform 140ms var(--lae-ease);
+	}
+
+	.lae-sd-chip:hover {
+		border-color: var(--track-accent);
+		background: var(--track-soft);
+		color: var(--track-accent);
+		transform: translateY(-1px);
 	}
 
 	.lae-hub-card span {
