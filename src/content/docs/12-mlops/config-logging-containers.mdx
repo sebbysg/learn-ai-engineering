@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import DockerLayers from '../../../components/interactive/DockerLayers.astro';
+import ConfigAndContainerNetworking from '../../../components/visuals/m12/ConfigAndContainerNetworking.astro';
 
 Code describes behaviour. Configuration describes the situation it runs in. Keep them apart so the same code runs in development and production without edits.
 
@@ -49,6 +50,8 @@ A container packages the application with its runtime, so "it works on my machin
 Copy the dependency file and install packages before copying the code. Editing code then reuses the slow install layer.
 
 <DockerLayers />
+
+<ConfigAndContainerNetworking />
 
 A server inside a container must bind to `0.0.0.0`. `127.0.0.1` means this container only, so traffic from the published port never arrives. If a request from inside the container works and a request from outside is refused, check the bind address.
 

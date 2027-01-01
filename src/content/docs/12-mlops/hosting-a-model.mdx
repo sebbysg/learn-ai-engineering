@@ -7,6 +7,7 @@ sidebar:
 
 import VramBudget from '../../../components/interactive/VramBudget.astro';
 import PrefillStepper from '../../../components/interactive/PrefillStepper.astro';
+import ServingChecksAndSymptoms from '../../../components/visuals/m12/ServingChecksAndSymptoms.astro';
 
 Serving a model is a memory problem first and a compute problem second. GPU memory must hold the weights once, and a key-value cache for every token of every user.
 
@@ -15,6 +16,8 @@ Serving a model is a memory problem first and a compute problem second. GPU memo
 1. Does it fit? Weights, cache, and overhead must fit in GPU memory with headroom.
 2. Can the serving engine run it? Architecture, weight format, and GPU generation all matter.
 3. Does the licence allow the use? Commercial use, redistribution, and attribution.
+
+<ServingChecksAndSymptoms />
 
 Only then do task quality and benchmark scores matter. A fine-tune keeps its base model's licence. A research-only licence can be fine for a prototype and block production.
 
