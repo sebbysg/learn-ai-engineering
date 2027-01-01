@@ -178,3 +178,45 @@ test('accessibility settings switch theme, OpenDyslexic font, text size, contras
 		expect(await page.locator('html').getAttribute(attr)).toBeNull();
 	}
 });
+
+test('accessibility settings propagate to SVG visuals, System Design pages, and embedded DiagramFrame iframes', async ({ page }) => {
+	await page.goto('/system-design/enterprise-rag/');
+	await page.locator('[data-a11y-open]').first().click();
+	const dialog = page.locator('#lae-a11y-dialog');
+	await dialog.locator('[data-a11y-font="opendyslexic"]').click();
+	await dialog.locator('[data-a11y-contrast]').click();
+	await dialog.locator('[data-a11y-motion]').click();
+	await dialog.locator('[data-a11y-done]').click();
+
+	// DiagramFrame iframe receives data-contrast, data-motion, and data-font
+	const iframe = page.locator('[data-diagram-iframe]').first();
+	await iframe.scrollIntoViewIfNeeded();
+	await expect
+		.poll(async () =>
+			iframe.evaluate((el: HTMLIFrameElement) => {
+				const doc = el.contentDocument?.documentElement;
+				return doc
+					? {
+							contrast: doc.getAttribute('data-contrast'),
+							motion: doc.getAttribute('data-motion'),
+							font: doc.getAttribute('data-font'),
+						}
+					: null;
+			}),
+		)
+		.toEqual({ contrast: 'high', motion: 'reduced', font: 'opendyslexic' });
+
+	// SVG diagram labels on lesson pages also inherit OpenDyslexic
+	await page.goto('/13-scoping/scoping-and-discovery/');
+	const svgFont = await page
+		.locator('.lae-concept-card svg text')
+		.first()
+		.evaluate((el) => getComputedStyle(el).fontFamily);
+	expect(svgFont).toContain('OpenDyslexic');
+
+	// Start Here homepage stays clean without a Read Aloud bar above the hero
+	await page.goto('/');
+	await expect(page.locator('[data-read-aloud]')).toHaveCount(0);
+	await expect(page.locator('[data-time-estimate]')).toHaveCount(0);
+});
+

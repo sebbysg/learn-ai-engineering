@@ -15,12 +15,13 @@ const resolvedId = pageId === '' ? 'index' : pageId;
 const href = resolvedId === 'index' ? '/' : `/${resolvedId}/`;
 const isModuleOverview = /^\d{2}-[^/]+$/.test(resolvedId);
 const showLessonTimes = isModuleOverview || resolvedId === 'system-design';
+const showReadingTools = !['index', 'review', 'topic-maps'].includes(resolvedId);
 ---
 
 {isModuleOverview && <ModuleBanner moduleId={resolvedId} />}
 {resolvedId === '02-python-git/uv-environments' && <ConceptDiagram name="uv-isolation" />}
-<TimeEstimate pageId={resolvedId} source={route.entry.body ?? ''} />
-<ReadAloud />
+{showReadingTools && <TimeEstimate pageId={resolvedId} source={route.entry.body ?? ''} />}
+{showReadingTools && <ReadAloud />}
 {showLessonTimes && <LessonTimes prefix={resolvedId} />}
 <Default><slot /></Default>
 <LessonProgress pageId={resolvedId} title={route.entry.data.title} href={href} />

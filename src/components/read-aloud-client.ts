@@ -1,5 +1,6 @@
 const STORE_KEY = 'learn-ai-engineering:read-aloud:v1';
-const SKIP_SELECTOR = 'pre, code, .ix, .diagram-frame, iframe, .time-badge, .read-aloud, [data-quiz] .ix-feedback, script, style';
+const SKIP_SELECTOR =
+	'pre, code, svg, .ix, .diagram-frame, iframe, .time-badge, .read-aloud, .lae-mod-banner, .lae-hero, .lae-tracks, .lae-finder, [data-quiz] .ix-feedback, script, style';
 
 interface Saved {
 	voice?: string;
@@ -34,6 +35,12 @@ function isSkipped(node: Node): boolean {
 	return Boolean(element?.closest(SKIP_SELECTOR));
 }
 
+function skipSubtree(walker: TreeWalker, container: HTMLElement): HTMLElement | null {
+	let next = walker.nextNode() as HTMLElement | null;
+	while (next && container.contains(next)) next = walker.nextNode() as HTMLElement | null;
+	return next;
+}
+
 function collect(root: HTMLElement): { text: string; node: HTMLElement | null; skip?: string }[] {
 	const items: { text: string; node: HTMLElement | null; skip?: string }[] = [];
 	const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
@@ -41,21 +48,28 @@ function collect(root: HTMLElement): { text: string; node: HTMLElement | null; s
 	while (current) {
 		if (current.matches('pre, .diagram-frame, iframe')) {
 			items.push({ text: current.matches('pre') ? 'Code example skipped.' : 'Diagram skipped.', node: current, skip: 'skip' });
-			current = walker.nextNode() as HTMLElement | null;
+			current = skipSubtree(walker, current);
 			continue;
 		}
-		if (current.matches('[data-quiz]')) {
-			let next = walker.nextNode() as HTMLElement | null;
-			while (next && current.contains(next)) next = walker.nextNode() as HTMLElement | null;
-			current = next;
+		if (current.matches('.lae-concept-card')) {
+			const caption = current.querySelector('figcaption')?.textContent?.replace(/\s+/g, ' ').trim();
+			const title = current.querySelector('.lae-concept-head strong')?.textContent?.replace(/\s+/g, ' ').trim();
+			const summary = caption || title;
+			if (summary) {
+				items.push({ text: `Diagram: ${summary}`, node: current });
+			} else {
+				items.push({ text: 'Diagram skipped.', node: current, skip: 'skip' });
+			}
+			current = skipSubtree(walker, current);
+			continue;
+		}
+		if (current.matches('[data-quiz], .lae-mod-banner, .lae-hero, .lae-tracks, .lae-finder')) {
+			current = skipSubtree(walker, current);
 			continue;
 		}
 		if (current.matches('.ix')) {
 			items.push({ text: 'Interactive exercise skipped.', node: current, skip: 'skip' });
-			// Skip descendants of the widget.
-			let next = walker.nextNode() as HTMLElement | null;
-			while (next && current.contains(next)) next = walker.nextNode() as HTMLElement | null;
-			current = next;
+			current = skipSubtree(walker, current);
 			continue;
 		}
 		if (current.matches('h2, h3, p, li') && !isSkipped(current) && current.closest('.sl-markdown-content, [data-quiz]')) {
@@ -155,7 +169,10 @@ export function mountReadAloud(): void {
 		clearHighlight();
 		if (item.node) {
 			item.node.classList.add('read-aloud-active');
-			item.node.scrollIntoView({ block: 'center', behavior: 'smooth' });
+			const reduceMotion =
+				document.documentElement.dataset.motion === 'reduced' ||
+				window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			item.node.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
 		}
 		const utterance = new SpeechSynthesisUtterance(item.text);
 		utterance.rate = Number(speedSelect?.value || 1);
@@ -206,7 +223,7 @@ export function mountReadAloud(): void {
 	});
 
 	for (const heading of document.querySelectorAll<HTMLElement>('.sl-markdown-content h2')) {
-		if (heading.closest('.ix, .diagram-frame, [data-quiz]')) continue;
+		if (heading.closest('.ix, .diagram-frame, .lae-concept-card, .lae-mod-banner, .lae-hero, .lae-tracks, .lae-finder, [data-quiz]')) continue;
 		const button = document.createElement('button');
 		button.type = 'button';
 		button.className = 'read-from-here';
