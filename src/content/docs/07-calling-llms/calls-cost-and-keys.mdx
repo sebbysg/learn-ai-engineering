@@ -7,6 +7,7 @@ sidebar:
 
 import CostCalculator from '../../../components/interactive/CostCalculator.astro';
 import ConceptDiagram from '../../../components/visuals/ConceptDiagram.astro';
+import PromptCachePrefixVisual from '../../../components/visuals/m07/PromptCachePrefixVisual.astro';
 
 ## The model does not remember
 
@@ -43,6 +44,8 @@ total input ≈ n × b + c × n × (n - 1) / 2
 The second term grows with the square of the number of turns. Long chats need trimming or summarising.
 
 **Prompt caching** reuses an identical prefix, starting at the first token. Put stable text first, such as instructions and a handbook, and the changing question last. A timestamp at the top of the system prompt makes every prefix different, so nothing after it is cached.
+
+<PromptCachePrefixVisual />
 
 ## A first call
 

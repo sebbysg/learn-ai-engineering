@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import Sampler from '../../../components/interactive/Sampler.astro';
+import PromptAnatomyCard from '../../../components/visuals/m07/PromptAnatomyCard.astro';
 
 At each step the model scores every token in its vocabulary. Softmax turns those scores into probabilities. A decoding rule then picks one token.
 
@@ -28,6 +29,8 @@ A prompt is a specification for one call:
 - the input
 - examples, if the format is easier to show than to describe
 - constraints, including what to do when the answer is not in the input
+
+<PromptAnatomyCard />
 
 | Strategy | What it does | Cost |
 | --- | --- | --- |

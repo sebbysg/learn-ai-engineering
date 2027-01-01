@@ -7,6 +7,7 @@ sidebar:
 
 import SchemaCheck from '../../../components/interactive/SchemaCheck.astro';
 import Scenario from '../../../components/interactive/Scenario.astro';
+import RetryAndSelectionFlow from '../../../components/visuals/m07/RetryAndSelectionFlow.astro';
 
 Code cannot reliably parse free prose. Ask for structure, then still check the result.
 
@@ -47,6 +48,8 @@ A refusal or a content-filter block returns no parsed object. Give that case its
 | --- | --- | --- |
 | 429, 5xx, timeout | Transient | Wait and retry |
 | 400, 401, 403, 404 | Permanent | Fix the request. Retrying the same call fails the same way |
+
+<RetryAndSelectionFlow />
 
 Exponential backoff doubles the wait. Jitter adds randomness so many clients do not retry in the same instant. Honour a `Retry-After` header, and cap the attempts.
 

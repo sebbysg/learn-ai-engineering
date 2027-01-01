@@ -1,0 +1,54 @@
+<figure class="lae-concept-card" aria-label="Transient versus permanent HTTP retry rules and four-step model selection funnel">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Reliability &amp; model selection</span>
+		<strong>Retry only transient failures around the model call — pick models against a pre-set quality bar</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 232" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: Transient 429/5xx errors use exponential backoff with jitter on the model call only; Permanent 400/401/403 errors stop and fix the request. Bottom: 4-step model selection from quality bar to pinned version.">
+			<!-- Left: Transient -->
+			<rect x="16" y="14" width="296" height="106" rx="10" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.6" />
+			<text x="30" y="34" fill="var(--ix-ok)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✓ TRANSIENT: 429 · 5xx · Timeout</text>
+			<text x="30" y="54" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">• Exponential backoff + random jitter + max cap</text>
+			<text x="30" y="71" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">• Honour Retry-After · avoid nested retries (4×3=12)</text>
+			<text x="30" y="88" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">• Retry ONLY the model call, never email/payment</text>
+			<text x="30" y="106" fill="var(--ix-ok)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">Use idempotency keys on side effects</text>
+
+			<!-- Right: Permanent -->
+			<rect x="328" y="14" width="296" height="106" rx="10" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.6" />
+			<text x="342" y="34" fill="var(--ix-bad)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✕ PERMANENT: 400 · 401 · 403 · 404</text>
+			<text x="342" y="54" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">• Request itself is invalid or unauthorised</text>
+			<text x="342" y="71" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">• Retrying unchanged wastes budget &amp; hides bugs</text>
+			<text x="342" y="88" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">• Fail fast, log clearly, fix request/auth</text>
+			<text x="342" y="106" fill="var(--ix-bad)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">Never send policy failures back to model to "fix"</text>
+
+			<!-- Divider -->
+			<line x1="16" y1="138" x2="624" y2="138" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+
+			<!-- Bottom: 4-step selection -->
+			<text x="16" y="158" fill="var(--sl-color-accent)" font-size="9.8" font-weight="700" font-family="system-ui,sans-serif">MODEL SELECTION PLAN (BENCHMARKS SHORTLIST ONLY — YOUR LABELLED SET DECIDES)</text>
+			<path d="M126 196 H514" stroke="var(--sl-color-accent)" stroke-width="1.8" />
+			<circle r="3.5" fill="var(--sl-color-accent)" class="lae-pulse-dot">
+				<animateMotion dur="3.4s" repeatCount="indefinite" path="M88 196 H552" />
+			</circle>
+
+			<rect x="16" y="170" width="142" height="50" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-accent)" />
+			<text x="87" y="191" text-anchor="middle" fill="var(--sl-color-accent)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">1. Set quality bar</text>
+			<text x="87" y="207" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Before looking</text>
+
+			<rect x="172" y="170" width="142" height="50" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" />
+			<text x="243" y="191" text-anchor="middle" fill="var(--lae-blue)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">2. Prove on strong</text>
+			<text x="243" y="207" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Fix prompt/task first</text>
+
+			<rect x="328" y="170" width="142" height="50" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--lae-warm)" />
+			<text x="399" y="191" text-anchor="middle" fill="var(--lae-warm)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">3. Step down cost</text>
+			<text x="399" y="207" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Judge worst run</text>
+
+			<rect x="484" y="170" width="140" height="50" rx="8" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" />
+			<text x="554" y="191" text-anchor="middle" fill="var(--ix-ok)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">4. Pin version ✓</text>
+			<text x="554" y="207" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Dated snapshot</text>
+		</svg>
+	</div>
+	<figcaption>
+		Turn off SDK-level retries if your own wrapper retries (or vice versa) so retry counts do not multiply silently during an outage.
+	</figcaption>
+</figure>
