@@ -119,6 +119,18 @@ export default defineConfig({
 								{ label: 'ML platform', slug: 'system-design/ml-platform' },
 							],
 						},
+						{
+							label: 'LLM and AI systems',
+							items: [
+								{ label: 'Enterprise RAG knowledge assistant', slug: 'system-design/enterprise-rag' },
+								{ label: 'Customer support agent', slug: 'system-design/support-agent' },
+								{ label: 'LLM gateway', slug: 'system-design/llm-gateway' },
+								{ label: 'Document processing pipeline', slug: 'system-design/document-processing' },
+								{ label: 'Real-time voice assistant', slug: 'system-design/voice-assistant' },
+								{ label: 'Agent platform', slug: 'system-design/agent-platform' },
+								{ label: 'Multi-tenant AI SaaS', slug: 'system-design/multi-tenant-saas' },
+							],
+						},
 					],
 				},
 				{

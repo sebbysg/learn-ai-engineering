@@ -1,0 +1,105 @@
+---
+title: Customer support agent
+description: Let an agent use tools, stop unsafe actions, remember the conversation, and hand off to a person.
+sidebar:
+  order: 14
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+A customer wants an order status, a change, or a refund. An agent can look things up and, within limits, make a change. It must not invent a policy, leak another customer’s data, or keep looping when it is stuck. Some cases need a person.
+
+A tool is a named action with inputs, such as “read this order”. A guardrail is a check that runs before or after the model. Memory is the conversation and the facts already confirmed. Deflection is the share of conversations finished without a person. A high deflection rate is not a win if customers come back angry.
+
+## Requirements
+
+Functional requirements:
+
+- Answer common questions and look up the customer’s own orders.
+- Call only approved tools, and ask for confirmation before a change that is hard to undo.
+- Escalate to a person when the customer asks, when confidence is low, or when a tool fails.
+- Keep the conversation memory for this customer and this case.
+- Record whether the case was resolved, escalated, or abandoned.
+
+Non-functional requirements:
+
+- A reply should arrive within a few seconds, including one tool call.
+- A tool that writes must check that the order belongs to this customer.
+- The agent must stop after a step limit. A loop is a failure, not persistence.
+- Deflection is reported with repeat-contact rate and escalation reasons.
+
+## Back-of-envelope numbers
+
+Suppose 40,000 conversations a day, and each conversation takes 5 agent turns. That is 200,000 model calls, about 2 a second on average, and a peak near 10 a second. If each turn uses 2,000 tokens, the day uses about 400 million tokens. Tool calls are fewer than model calls, but a slow order system stalls the reply.
+
+<CapacityEstimator />
+
+Set daily users to 40,000, requests per user to 5, and tokens per request to 2,000. That matches one model call per turn. Raise the price if the support model is more expensive than the default.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/support-agent.html" title="Support agent architecture" />
+
+## One support turn
+
+<Stepper
+	id="support-walk"
+	title="Handling one customer message"
+	help="A turn may call a tool, reply, or hand the case to a person."
+	steps={[
+		{ title: 'Receive', body: 'The customer message is checked by the guardrail. An unsafe or out-of-scope ask is refused or escalated.' },
+		{ title: 'Remember', body: 'The agent reads the conversation and the facts already confirmed for this case.' },
+		{ title: 'Decide', body: 'The model chooses a reply, a tool, or an escalation.' },
+		{ title: 'Tool', body: 'A lookup runs only for this customer’s records. A change waits for confirmation when the policy requires it.' },
+		{ title: 'Reply', body: 'The agent answers from the tool result, not from a guess. The turn is saved to memory.' },
+		{ title: 'Measure', body: 'The case records resolution, escalation, and whether the customer returned about the same issue.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked peak is about 10 agent turns a second. The model is the first part to struggle.
+
+<LoadBreak
+	id="load-support"
+	baseQps={10}
+	parts={[
+		{ name: 'the order lookup tool', capacity: 200, fix: 'cache read-only order status and add capacity to the order service' },
+		{ name: 'the human queue', capacity: 40, fix: 'escalate earlier only when needed, and staff the queue for the peak' },
+		{ name: 'the agent model', capacity: 30, fix: 'raise model capacity, shorten the prompt, or queue low-priority chats' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Tools for live order data | Answers that match the current order | A dependency on the order system |
+| Confirm before a refund | Fewer wrong changes | An extra turn for the customer |
+| A step limit | Loops stop | A hard case may escalate sooner |
+| Optimise for deflection alone | Fewer human chats | Hidden repeat contacts and wrong answers |
+
+## Common mistakes
+
+- Letting the agent call a write tool with an order id the customer typed, without an ownership check.
+- Counting a chat as deflected when the customer immediately opens another chat.
+- Storing the whole history with no limit, until the prompt no longer fits.
+- Giving the agent a tool that can do more than the support task needs.
+- Hiding the path to a person.
+
+## Building blocks and AI systems
+
+This design uses a model, tools, a permission check, and a queue for people. Any agent that can change a record needs the same ownership check and the same stop condition.
+
+## Further reading
+
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+Next: [LLM gateway](/system-design/llm-gateway/).

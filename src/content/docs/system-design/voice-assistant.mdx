@@ -1,0 +1,107 @@
+---
+title: Real-time voice assistant
+description: Stream speech to text, answer, and speak back within a latency budget, and stop when the person interrupts.
+sidebar:
+  order: 17
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+A person speaks, and the assistant should answer out loud without a long silence. Speech-to-text turns audio into words while the person is still talking. Turn detection decides that the person has finished. The model writes a reply. Text-to-speech starts playing before the whole reply is finished. Barge-in means the person starts talking again and the assistant stops speaking.
+
+The latency budget is the wait from the end of the person’s speech to the first sound of the reply. A budget of about one second feels conversational. Several seconds feels broken, even if the answer is good.
+
+## Requirements
+
+Functional requirements:
+
+- Stream microphone audio and produce partial transcripts.
+- Detect the end of a turn without cutting the person off too early.
+- Generate a spoken reply, starting playback before the full reply is ready.
+- Stop playback and cancel the rest of the reply when the person barges in.
+- Keep the conversation so the next turn has context.
+
+Non-functional requirements:
+
+- The wait from end of speech to first reply audio should stay inside the stated budget for most turns.
+- A partial transcript may be revised. The model should wait for the turn to end before treating the text as final.
+- Barge-in should stop audio quickly. Continuing to talk over the person is a failure.
+- Audio and transcripts are personal data. Retention and access need a stated rule.
+
+## Back-of-envelope numbers
+
+Suppose 20,000 sessions a day, and each session has 8 turns. That is 160,000 turns, about 2 a second on average, and a peak near 12 turns a second. Each turn may send a few seconds of audio and receive a few seconds of speech. Bandwidth is modest. The hard limits are the speech models and the latency budget, not the disk.
+
+If speech-to-text takes 200 ms after the turn ends, the model takes 500 ms to the first token, and text-to-speech takes 200 ms to the first audio, the budget is already used. Each stage needs its own share.
+
+<CapacityEstimator />
+
+Set daily users to 20,000 and requests per user to 8 if each request is one turn. Tokens per request can stand for the model input and output of that turn.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/voice-assistant.html" title="Voice assistant architecture" />
+
+## One spoken turn
+
+<Stepper
+	id="voice-walk"
+	title="One turn of a spoken conversation"
+	help="Playback starts before the full answer exists. Barge-in can cancel the rest."
+	steps={[
+		{ title: 'Listen', body: 'Audio chunks stream to speech-to-text. Partial words appear while the person is still speaking.' },
+		{ title: 'End of turn', body: 'The turn detector waits for a pause that is long enough, then marks the transcript final.' },
+		{ title: 'Answer', body: 'The model starts writing a reply from the conversation so far.' },
+		{ title: 'Speak', body: 'Text-to-speech starts on the first sentence, while later sentences are still being written.' },
+		{ title: 'Barge-in', body: 'If the microphone hears the person again, playback stops and the unfinished reply is cancelled.' },
+		{ title: 'Save', body: 'The final transcript and the spoken reply are stored for the next turn, under the retention rule.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked peak is about 12 turns a second. The answer model is the first part to struggle, and a slow model also breaks the latency budget.
+
+<LoadBreak
+	id="load-voice"
+	baseQps={12}
+	parts={[
+		{ name: 'speech to text', capacity: 200, fix: 'add speech recognition capacity and keep audio chunks small' },
+		{ name: 'text to speech', capacity: 150, fix: 'add speech synthesis capacity and start playback on the first sentence' },
+		{ name: 'the answer model', capacity: 40, fix: 'raise model capacity, shorten the reply, or limit concurrent sessions' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Stream partial transcripts | A faster start after the person stops | Revisions, if the model acts on unfinished text |
+| Start speaking early | A shorter silence | A barge-in must cancel audio that already started |
+| A short pause for turn end | A snappier reply | The assistant may cut in while the person is thinking |
+| Keep full audio | Better review of mistakes | A larger store of personal recordings |
+
+## Common mistakes
+
+- Waiting for the full written reply before starting speech.
+- Treating a partial transcript as final.
+- Ignoring barge-in, so the assistant talks over the person.
+- Spending the whole latency budget in one stage and leaving none for the others.
+- Logging raw audio with no retention limit.
+
+## Building blocks and AI systems
+
+This design uses streaming, a time budget, and cancellation. A text chat that streams tokens has the same shape: start showing the answer early, and stop the rest when the person cancels.
+
+## Further reading
+
+- [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)
+- [vLLM documentation](https://docs.vllm.ai/en/latest/)
+- [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+
+Next: [Agent platform](/system-design/agent-platform/).

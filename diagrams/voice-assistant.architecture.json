@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Voice assistant: hear, decide the turn, answer, and stop when interrupted",
+    "locale": "en",
+    "output": "voice-assistant.html",
+    "quality_profile": "standard"
+  },
+  "layout": { "mode": "grid" },
+  "components": [
+    { "id": "mic", "type": "frontend", "label": "Microphone", "sublabel": "Streaming audio", "row": 0, "col": 0 },
+    { "id": "stt", "type": "backend", "label": "Speech to text", "sublabel": "Partial words", "row": 0, "col": 1 },
+    { "id": "turn", "type": "security", "label": "Turn detector", "sublabel": "Speech ended?", "row": 0, "col": 2 },
+    { "id": "llm", "type": "backend", "label": "Answer model", "sublabel": "Streaming text", "row": 1, "col": 2 },
+    { "id": "tts", "type": "backend", "label": "Text to speech", "sublabel": "Streaming audio", "row": 1, "col": 1 },
+    { "id": "speaker", "type": "frontend", "label": "Speaker", "sublabel": "Plays the reply", "row": 1, "col": 0 }
+  ],
+  "connections": [
+    { "id": "c1", "from": "mic", "to": "stt", "label": "Audio chunks" },
+    { "id": "c2", "from": "stt", "to": "turn", "label": "Partial text" },
+    { "id": "c3", "from": "turn", "to": "llm", "label": "Turn complete" },
+    { "id": "c4", "from": "llm", "to": "tts", "label": "Text chunks" },
+    { "id": "c5", "from": "tts", "to": "speaker", "label": "Audio" },
+    { "id": "c6", "from": "mic", "to": "tts", "label": "Barge-in stops playback" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Read the arrows", "items": ["The latency budget is the wait from the end of speech to the first audio of the reply."] }
+  ]
+}

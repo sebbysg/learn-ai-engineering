@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Enterprise RAG: retrieve only allowed documents, then answer with citations",
+    "locale": "en",
+    "output": "enterprise-rag.html",
+    "quality_profile": "standard"
+  },
+  "layout": { "mode": "grid" },
+  "components": [
+    { "id": "user", "type": "frontend", "label": "Employee", "sublabel": "Asks a question", "row": 0, "col": 0 },
+    { "id": "api", "type": "backend", "label": "Assistant API", "sublabel": "Checks identity", "row": 0, "col": 1 },
+    { "id": "acl", "type": "security", "label": "Access filter", "sublabel": "Per document", "row": 0, "col": 2 },
+    { "id": "index", "type": "database", "label": "Hybrid index", "sublabel": "Words and vectors", "row": 1, "col": 0 },
+    { "id": "rerank", "type": "backend", "label": "Reranker", "sublabel": "Orders passages", "row": 1, "col": 1 },
+    { "id": "model", "type": "backend", "label": "Answer model", "sublabel": "Cites sources", "row": 1, "col": 2 }
+  ],
+  "connections": [
+    { "id": "c1", "from": "user", "to": "api", "label": "Question" },
+    { "id": "c2", "from": "api", "to": "acl", "label": "Who is asking" },
+    { "id": "c3", "from": "acl", "to": "index", "label": "Allowed search" },
+    { "id": "c4", "from": "index", "to": "rerank", "label": "Candidate passages" },
+    { "id": "c5", "from": "rerank", "to": "model", "label": "Top passages" },
+    { "id": "c6", "from": "model", "to": "user", "label": "Answer and citations" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Read the arrows", "items": ["A passage the reader cannot open must never reach the model."] }
+  ]
+}

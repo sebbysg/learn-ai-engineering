@@ -1,0 +1,106 @@
+---
+title: LLM gateway
+description: Put one door in front of model providers, with limits, caching, fallbacks, cost records, and redaction.
+sidebar:
+  order: 15
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+Several product apps call language models. If each app holds its own provider key, limits, and logs, cost and safety drift apart. A gateway is the shared door. It checks the caller, removes sensitive fields, applies a rate limit, looks in a cache, chooses a provider, and falls back when that provider fails. It records tokens and cost for every call.
+
+PII is personal data such as a name, an email, or an account number. Redaction replaces it before the prompt leaves the gateway, when the task does not need the raw value. A fallback is a second provider or a smaller model used when the first choice is down or over quota.
+
+## Requirements
+
+Functional requirements:
+
+- Accept model requests from approved apps through one interface.
+- Route a request to a provider based on the task, the cost, and the current health.
+- Fall back when the chosen provider errors or times out.
+- Cache a response when the same safe prompt may be reused.
+- Record tokens, latency, provider, and cost for each call.
+- Redact configured personal fields before the provider call and before the log.
+
+Non-functional requirements:
+
+- The gateway should add little delay compared with the model call.
+- A provider key stays in the gateway. Product apps do not hold it.
+- A rate limit applies per app and per user, so one caller cannot exhaust the shared quota.
+- A cache must not return one user’s answer to another user.
+
+## Back-of-envelope numbers
+
+Suppose the apps send 2 million model requests a day. That is about 23 a second on average, and a peak near 80 a second. If each request uses 1,500 tokens, the day uses 3 billion tokens. A cache hit rate of 20% on safe, repeated prompts saves a large share of that cost. The provider quota, not the gateway CPU, is usually the ceiling.
+
+<CapacityEstimator />
+
+Set daily users and requests so the daily total is about 2 million, and set tokens per request to 1,500. Compare the daily cost with and without a lower token count.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/llm-gateway.html" title="LLM gateway architecture" />
+
+## One model call
+
+<Stepper
+	id="gateway-walk"
+	title="Sending one prompt through the gateway"
+	help="A cache hit skips the provider. A miss may still fall back."
+	steps={[
+		{ title: 'Accept', body: 'The gateway identifies the app and the user, and rejects an unknown caller.' },
+		{ title: 'Redact', body: 'Configured personal fields are replaced. The original values stay inside the product boundary when the task needs them later.' },
+		{ title: 'Limit', body: 'The rate limit checks the app and the user. Over the limit, the call is refused with a clear error.' },
+		{ title: 'Cache', body: 'A safe, identical prompt may return a cached answer. The cache key includes the app, so tenants do not share answers.' },
+		{ title: 'Route', body: 'The router picks a healthy provider. On a timeout or an error, it tries the fallback once.' },
+		{ title: 'Record', body: 'The gateway logs tokens, latency, provider, cache hit or miss, and cost. The log stores the redacted prompt, not the raw personal fields.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked peak is about 80 requests a second. The provider quota is the first part to struggle.
+
+<LoadBreak
+	id="load-gateway"
+	baseQps={80}
+	parts={[
+		{ name: 'the gateway servers', capacity: 2000, fix: 'add gateway servers behind a load balancer' },
+		{ name: 'the response cache', capacity: 1500, fix: 'add cache memory and keep cached answers small' },
+		{ name: 'the provider quota', capacity: 250, fix: 'raise the quota, shed low-priority traffic, or fall back to a second provider' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| One gateway | Shared limits, keys, and cost records | A shared dependency for every app |
+| Cache repeated prompts | Lower cost and faster repeats | A stale or cross-user answer if the key is wrong |
+| Automatic fallback | Fewer failed calls | A different model may answer, so quality can change |
+| Redact before the provider | Less personal data leaves the boundary | A task that needed the raw value must restore it after the call |
+
+## Common mistakes
+
+- Letting each app call the provider directly, with no shared limit.
+- Caching by prompt text alone, so one user receives another user’s answer.
+- Retrying a failed provider call many times and multiplying the cost.
+- Logging the raw prompt, including personal data.
+- Falling back silently, with no record of which model answered.
+
+## Building blocks and AI systems
+
+This design uses a rate limit, a cache, a timeout, and a log. Any product that calls more than one model benefits from the same door: one place for keys, cost, and redaction.
+
+## Further reading
+
+- [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
+- [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+- [vLLM documentation](https://docs.vllm.ai/en/latest/)
+
+Next: [Document processing pipeline](/system-design/document-processing/).

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "LLM gateway: redact, limit, cache, route, and fall back",
+    "locale": "en",
+    "output": "llm-gateway.html",
+    "quality_profile": "standard"
+  },
+  "layout": { "mode": "grid" },
+  "components": [
+    { "id": "app", "type": "frontend", "label": "Product apps", "sublabel": "Send a prompt", "row": 0, "col": 0 },
+    { "id": "redact", "type": "security", "label": "PII redaction", "sublabel": "Before the provider", "row": 0, "col": 1 },
+    { "id": "limit", "type": "security", "label": "Rate limit", "sublabel": "Per app and user", "row": 0, "col": 2 },
+    { "id": "cache", "type": "database", "label": "Cache", "sublabel": "Repeat prompts", "row": 1, "col": 0 },
+    { "id": "router", "type": "backend", "label": "Router", "sublabel": "Pick a provider", "row": 1, "col": 1 },
+    { "id": "providers", "type": "external", "label": "Model providers", "sublabel": "Primary and fallback", "row": 1, "col": 2 }
+  ],
+  "connections": [
+    { "id": "c1", "from": "app", "to": "redact", "label": "Request" },
+    { "id": "c2", "from": "redact", "to": "limit", "label": "Cleaned prompt" },
+    { "id": "c3", "from": "limit", "to": "cache", "label": "Allowed" },
+    { "id": "c4", "from": "cache", "to": "router", "label": "On a miss" },
+    { "id": "c5", "from": "router", "to": "providers", "label": "Call or fall back" },
+    { "id": "c6", "from": "router", "to": "app", "label": "Answer and cost" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Read the arrows", "items": ["Cost and provider choice are recorded on every call, including a cache hit."] }
+  ]
+}

@@ -39,5 +39,7 @@ These are public pages. They are optional. The lessons on this site are enough t
 - [Google: recommendation systems overview](https://developers.google.com/machine-learning/recommendation/overview)
 - [Feast documentation](https://docs.feast.dev/)
 - [MLflow documentation](https://mlflow.org/docs/latest/index.html)
+- [Retrieval-augmented generation paper](https://arxiv.org/abs/2005.11401)
+- [OWASP Multi Tenant Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html)
 
 Links were chosen because they are public and stable enough to cite. If a page moves, search for the title.
