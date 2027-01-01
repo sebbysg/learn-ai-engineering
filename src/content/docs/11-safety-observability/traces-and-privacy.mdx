@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import TraceExplorer from '../../../components/interactive/TraceExplorer.astro';
+import TracePrivacyLadder from '../../../components/visuals/m11/TracePrivacyLadder.astro';
 
 Observability means understanding what an application did from the records it produces.
 
@@ -23,6 +24,8 @@ P99 latency is the time below which 99% of requests finish. It shows the slow ta
 Record the permission decision and the execution outcome as separate fields. A denied action can return normally, so error counts never show it. A missing outcome means unknown, not blocked.
 
 A dashboard can show a 0.2% error rate while 9% of proposed actions are denied. Only a decision field on the span reveals that. Rising denials can mean an attack, a confused prompt, or a policy that blocks legitimate work.
+
+<TracePrivacyLadder />
 
 Sampling and retention remove traces. A missing trace does not mean nothing went wrong.
 

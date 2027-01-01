@@ -1,0 +1,51 @@
+<figure class="lae-concept-card" aria-label="Separating error rate from permission denial rate and the five-step telemetry privacy ladder">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Observability &amp; telemetry privacy</span>
+		<strong>Log permission decisions separately from errors — keep personal data out of traces</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 218" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: A dashboard showing 0.2% errors can hide 9% denied actions unless decision and outcome are logged as separate fields. Bottom: Five privacy levels from safest (Do not capture) to Generalise.">
+			<!-- Top: Error rate vs Denial rate -->
+			<text x="16" y="20" fill="var(--sl-color-accent)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">1. WHY DENIALS DISAPPEAR FROM ORDINARY ERROR METRICS</text>
+
+			<rect x="16" y="30" width="296" height="66" rx="9" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.5" />
+			<text x="30" y="51" fill="var(--ix-ok)" font-size="9.8" font-weight="700" font-family="ui-monospace,monospace">execution_outcome: error = 0.2%</text>
+			<text x="30" y="70" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">Dashboard looks calm &amp; green — denied actions</text>
+			<text x="30" y="84" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="system-ui,sans-serif">return normally without throwing exceptions!</text>
+
+			<rect x="328" y="30" width="296" height="66" rx="9" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.6" />
+			<text x="342" y="51" fill="var(--lae-warm)" font-size="9.8" font-weight="700" font-family="ui-monospace,monospace">permission_decision: denied = 9.0% !</text>
+			<text x="342" y="70" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">Only visible when logged as its own span field</text>
+			<text x="342" y="84" fill="var(--lae-warm)" font-size="8.5" font-weight="700" font-family="system-ui,sans-serif">Signals attack, bad prompt, or overly tight rule</text>
+
+			<!-- Divider -->
+			<line x1="16" y1="114" x2="624" y2="114" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+
+			<!-- Bottom: 5-step privacy ladder -->
+			<text x="16" y="134" fill="var(--sl-color-accent)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">2. PRIVACY IN TELEMETRY (SAFEST FIRST — NEVER LOG CLEAR SECRETS OR PII)</text>
+
+			<rect x="16" y="146" width="118" height="54" rx="8" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.8" />
+			<text x="75" y="168" text-anchor="middle" fill="var(--ix-ok)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">1. Don't capture</text>
+			<text x="75" y="185" text-anchor="middle" fill="var(--sl-color-white)" font-size="8" font-family="system-ui,sans-serif">Safest default ✓</text>
+
+			<rect x="142" y="146" width="114" height="54" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="199" y="168" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">2. Redact</text>
+			<text x="199" y="185" text-anchor="middle" fill="var(--sl-color-white)" font-size="8" font-family="system-ui,sans-serif">Strip before write</text>
+
+			<rect x="264" y="146" width="114" height="54" rx="8" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" />
+			<text x="321" y="168" text-anchor="middle" fill="var(--lae-blue)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">3. Mask</text>
+			<text x="321" y="185" text-anchor="middle" fill="var(--sl-color-white)" font-size="8" font-family="system-ui,sans-serif">e.g. ***-1234</text>
+
+			<rect x="386" y="146" width="116" height="54" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--lae-warm)" />
+			<text x="444" y="168" text-anchor="middle" fill="var(--lae-warm)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">4. Pseudonymise</text>
+			<text x="444" y="185" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8" font-family="system-ui,sans-serif">Separate key</text>
+
+			<rect x="510" y="146" width="114" height="54" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+			<text x="567" y="168" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">5. Generalise</text>
+			<text x="567" y="185" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8" font-family="system-ui,sans-serif">Age band</text>
+		</svg>
+	</div>
+	<figcaption>
+		Log argument <em>shapes</em> and span metadata rather than clear message bodies, and set short retention on raw content compared with structured telemetry.
+	</figcaption>
+</figure>
