@@ -1,0 +1,86 @@
+<figure class="m01-hops" aria-label="Quick reference of tools for Hop 1 versus Hop 2">
+	<div class="m01-hops-grid">
+		<div class="m01-hop m01-hop-1">
+			<span class="m01-hop-tag">Hop 1 · Same laptop</span>
+			<h4>Windows &harr; WSL Ubuntu</h4>
+			<ul>
+				<li><code>cp /mnt/c/Users/you/Downloads/file.csv ~/data/</code> — copy into Linux home</li>
+				<li><code>explorer.exe .</code> — open the current Ubuntu folder in File Explorer</li>
+				<li><code>\\wsl.localhost\Ubuntu\home\you</code> — browse Ubuntu from Windows</li>
+			</ul>
+		</div>
+
+		<div class="m01-hop m01-hop-2">
+			<span class="m01-hop-tag">Hop 2 · Over the network</span>
+			<h4>Laptop &harr; Remote workspace</h4>
+			<ul>
+				<li><strong>VS Code drag-and-drop</strong> — drop into Explorer while connected over SSH</li>
+				<li><code>scp ~/data/file.csv coder.ws:~/data/</code> — copy private/large files directly</li>
+				<li><code>git push</code> then <code>git pull</code> — for project code that belongs in Git</li>
+			</ul>
+		</div>
+	</div>
+</figure>
+
+<style>
+	.m01-hops {
+		margin: 1.35rem 0;
+	}
+	.m01-hops-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.9rem;
+	}
+	.m01-hop {
+		padding: 0.95rem 1.05rem;
+		border-radius: 0.75rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		box-shadow: var(--lae-shadow-sm);
+		margin-top: 0;
+	}
+	.m01-hop-1 {
+		border-top: 4px solid var(--sl-color-accent);
+	}
+	.m01-hop-2 {
+		border-top: 4px solid var(--lae-warm);
+	}
+	.m01-hop-tag {
+		display: inline-block;
+		padding: 0.12rem 0.5rem;
+		border-radius: 999px;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+	.m01-hop-1 .m01-hop-tag {
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+	.m01-hop-2 .m01-hop-tag {
+		background: var(--lae-warm-soft);
+		color: var(--lae-warm);
+	}
+	.m01-hop h4 {
+		margin: 0.45rem 0 0.5rem;
+		font-size: 1rem;
+		color: var(--sl-color-white);
+	}
+	.m01-hop ul {
+		margin: 0;
+		padding-left: 1.15rem;
+		display: grid;
+		gap: 0.4rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+	}
+	.m01-hop li {
+		margin: 0;
+	}
+	@media (max-width: 44rem) {
+		.m01-hops-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

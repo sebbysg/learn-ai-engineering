@@ -6,10 +6,14 @@ sidebar:
 ---
 
 import TerminalDrill from '../../../components/interactive/TerminalDrill.astro';
+import PromptDecoder from '../../../components/visuals/m01/PromptDecoder.astro';
+import PathTreeExplorer from '../../../components/visuals/m01/PathTreeExplorer.astro';
 
 A terminal is a text window where you type a command and read the result. The hard part at the start is knowing **which** terminal you are in.
 
 ## Which one am I in?
+
+<PromptDecoder />
 
 | Where you are | Typical prompt | What it is |
 | --- | --- | --- |
@@ -61,6 +65,8 @@ A path is an address.
 - `.` is the current folder.
 - `..` is the parent folder.
 - `/mnt/c` is the Windows `C:` drive, seen from Ubuntu.
+
+<PathTreeExplorer />
 
 An **absolute** path starts at `/` or `~`:
 

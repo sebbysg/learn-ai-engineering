@@ -6,10 +6,14 @@ sidebar:
 ---
 
 import TerminalDrill from '../../../components/interactive/TerminalDrill.astro';
+import VsCodeRemoteMockup from '../../../components/visuals/m01/VsCodeRemoteMockup.astro';
+import TmuxLifecycleDiagram from '../../../components/visuals/m01/TmuxLifecycleDiagram.astro';
 
 VS Code can edit files that are not on the Windows side of the laptop. The window looks the same. The label in the bottom-left corner tells you where the files and the terminal actually are.
 
 Install the **Windows** build of VS Code from [code.visualstudio.com](https://code.visualstudio.com/). The Linux tools then run in Ubuntu or on the remote workspace.
+
+<VsCodeRemoteMockup />
 
 ## Connect VS Code to Ubuntu
 
@@ -54,6 +58,8 @@ If VS Code is connected to WSL, the terminal is Ubuntu on the laptop. If VS Code
 ## tmux on a remote workspace
 
 A browser terminal often dies when the tab closes. `tmux` keeps a session alive on the machine:
+
+<TmuxLifecycleDiagram />
 
 ```bash
 tmux new -s work

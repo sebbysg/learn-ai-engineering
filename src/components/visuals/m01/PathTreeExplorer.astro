@@ -1,0 +1,307 @@
+<section class="ix m01-tree-widget" data-m01-tree aria-labelledby="m01-tree-title">
+	<p class="ix-kicker">Interactive path explorer</p>
+	<h3 id="m01-tree-title">Click a command to move around the Linux filesystem</h3>
+	<p class="ix-help">
+		Watch how <code>pwd</code>, absolute paths (starting at <code>/</code> or <code>~</code>), and relative paths (<code>..</code>, <code>demo/data.csv</code>) relate on the tree.
+	</p>
+
+	<div class="m01-cmd-bar" role="group" aria-label="Try navigation commands">
+		<button type="button" data-tree-cmd="home"><code>cd ~</code></button>
+		<button type="button" data-tree-cmd="demo"><code>cd ~/projects/demo</code></button>
+		<button type="button" data-tree-cmd="up"><code>cd ..</code> (parent)</button>
+		<button type="button" data-tree-cmd="win"><code>cd /mnt/c/Users/you/Downloads</code></button>
+		<button type="button" data-tree-hidden aria-pressed="false"><code>ls -la</code> (show hidden)</button>
+	</div>
+
+	<div class="m01-tree-layout">
+		<svg class="m01-tree-svg" data-tree-svg viewBox="0 0 380 235" role="img" aria-label="Visual Linux filesystem tree showing active folder"></svg>
+		<div class="m01-tree-readout" aria-live="polite">
+			<div class="m01-read-row">
+				<span class="m01-read-label">Current prompt</span>
+				<code data-tree-prompt>you@YOUR-PC:~$</code>
+			</div>
+			<div class="m01-read-row">
+				<span class="m01-read-label">pwd (absolute)</span>
+				<code data-tree-pwd>/home/you</code>
+			</div>
+			<div class="m01-read-row">
+				<span class="m01-read-label">Relative path to data.csv</span>
+				<code data-tree-rel>projects/demo/data.csv</code>
+			</div>
+			<div class="m01-read-row">
+				<span class="m01-read-label">Files visible here</span>
+				<div class="m01-ls-out" data-tree-ls></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.m01-cmd-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 0.75rem 0;
+	}
+	.m01-cmd-bar button {
+		height: auto;
+		padding: 0.35rem 0.65rem;
+		font-size: 0.82rem;
+		margin-top: 0;
+	}
+	.m01-cmd-bar button[aria-pressed='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m01-cmd-bar button[aria-pressed='true'] {
+		color: #072220;
+	}
+	.m01-cmd-bar button code {
+		background: transparent;
+		color: inherit;
+		padding: 0;
+	}
+	.m01-tree-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		gap: 0.9rem;
+		align-items: stretch;
+	}
+	.m01-tree-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+	.m01-tree-readout {
+		display: grid;
+		gap: 0.6rem;
+		align-content: start;
+		padding: 0.8rem;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		margin-top: 0;
+	}
+	.m01-read-row {
+		display: grid;
+		gap: 0.2rem;
+		margin-top: 0;
+	}
+	.m01-read-label {
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--ix-muted);
+	}
+	.m01-ls-out {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.8rem;
+	}
+	.m01-ls-out :global(.ls-item) {
+		padding: 0.1rem 0.42rem;
+		border-radius: 0.3rem;
+		background: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-hairline-light);
+		margin-top: 0;
+	}
+	.m01-ls-out :global(.ls-dot) {
+		border-style: dashed;
+		border-color: var(--lae-warm);
+		color: var(--lae-warm);
+	}
+	@media (max-width: 46rem) {
+		.m01-tree-layout {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	type NodeId = 'root' | 'home' | 'projects' | 'demo' | 'win';
+	interface TreeNode {
+		id: NodeId;
+		label: string;
+		parent: NodeId | null;
+		pwd: string;
+		prompt: string;
+		relToData: string;
+		visible: string[];
+		hidden: string[];
+		x: number;
+		y: number;
+		tone: 'accent' | 'warm';
+	}
+
+	const NODES: Record<NodeId, TreeNode> = {
+		root: {
+			id: 'root',
+			label: '/ (root)',
+			parent: null,
+			pwd: '/',
+			prompt: 'you@YOUR-PC:/$',
+			relToData: 'home/you/projects/demo/data.csv',
+			visible: ['home/', 'mnt/', 'etc/', 'usr/'],
+			hidden: [],
+			x: 24,
+			y: 22,
+			tone: 'accent',
+		},
+		home: {
+			id: 'home',
+			label: '/home/you (~)',
+			parent: 'root',
+			pwd: '/home/you',
+			prompt: 'you@YOUR-PC:~$',
+			relToData: 'projects/demo/data.csv',
+			visible: ['projects/', 'notes.txt'],
+			hidden: ['.bashrc', '.ssh/'],
+			x: 68,
+			y: 66,
+			tone: 'accent',
+		},
+		projects: {
+			id: 'projects',
+			label: 'projects/',
+			parent: 'home',
+			pwd: '/home/you/projects',
+			prompt: 'you@YOUR-PC:~/projects$',
+			relToData: 'demo/data.csv',
+			visible: ['demo/'],
+			hidden: [],
+			x: 112,
+			y: 110,
+			tone: 'accent',
+		},
+		demo: {
+			id: 'demo',
+			label: 'demo/ (data.csv)',
+			parent: 'projects',
+			pwd: '/home/you/projects/demo',
+			prompt: 'you@YOUR-PC:~/projects/demo$',
+			relToData: 'data.csv  (or ./data.csv)',
+			visible: ['data.csv', 'README.md'],
+			hidden: ['.git/', '.env'],
+			x: 156,
+			y: 154,
+			tone: 'accent',
+		},
+		win: {
+			id: 'win',
+			label: '/mnt/c/Users/you/Downloads',
+			parent: 'root',
+			pwd: '/mnt/c/Users/you/Downloads',
+			prompt: 'you@YOUR-PC:/mnt/c/Users/you/Downloads$',
+			relToData: '~/projects/demo/data.csv (use ~)',
+			visible: ['sales.csv', 'setup.exe'],
+			hidden: ['desktop.ini'],
+			x: 68,
+			y: 198,
+			tone: 'warm',
+		},
+	};
+
+	const rootEl = document.querySelector<HTMLElement>('[data-m01-tree]');
+	if (rootEl && rootEl.dataset.ready !== 'true') {
+		rootEl.dataset.ready = 'true';
+		const svg = rootEl.querySelector<SVGSVGElement>('[data-tree-svg]');
+		const promptEl = rootEl.querySelector('[data-tree-prompt]');
+		const pwdEl = rootEl.querySelector('[data-tree-pwd]');
+		const relEl = rootEl.querySelector('[data-tree-rel]');
+		const lsEl = rootEl.querySelector('[data-tree-ls]');
+		const hiddenBtn = rootEl.querySelector<HTMLButtonElement>('[data-tree-hidden]');
+
+		let current: NodeId = 'home';
+		let showHidden = false;
+
+		const paint = () => {
+			const node = NODES[current];
+			if (promptEl) promptEl.textContent = node.prompt;
+			if (pwdEl) pwdEl.textContent = node.pwd;
+			if (relEl) relEl.textContent = node.relToData;
+			if (lsEl) {
+				const items = [...node.visible.map((f) => ({ f, dot: false }))];
+				if (showHidden) items.push(...node.hidden.map((f) => ({ f, dot: true })));
+				lsEl.innerHTML = items
+					.map((it) => `<span class="ls-item${it.dot ? ' ls-dot' : ''}">${it.f}</span>`)
+					.join('');
+			}
+			if (svg) {
+				const edges = [
+					['root', 'home'],
+					['home', 'projects'],
+					['projects', 'demo'],
+					['root', 'win'],
+				] as [NodeId, NodeId][];
+
+				const edgeSvg = edges
+					.map(([a, b]) => {
+						const na = NODES[a];
+						const nb = NODES[b];
+						const isWin = b === 'win';
+						return `<path d="M ${na.x + 14} ${na.y + 24} V ${nb.y + 12} H ${nb.x}" fill="none" stroke="${isWin ? 'var(--lae-warm)' : 'var(--sl-color-hairline-light)'}" stroke-width="1.6" stroke-dasharray="${isWin ? '4 3' : ''}" />`;
+					})
+					.join('');
+
+				const nodeSvg = (Object.values(NODES) as TreeNode[])
+					.map((n) => {
+						const active = n.id === current;
+						const w = n.id === 'win' ? 286 : n.id === 'demo' ? 180 : 152;
+						const stroke = active
+							? n.tone === 'warm'
+								? 'var(--lae-warm)'
+								: 'var(--sl-color-accent)'
+							: 'var(--sl-color-hairline-light)';
+						const fill = active
+							? n.tone === 'warm'
+								? 'var(--lae-warm-soft)'
+								: 'var(--sl-color-accent-low)'
+							: 'var(--sl-color-bg-nav)';
+						const txtColor = active
+							? n.tone === 'warm'
+								? 'var(--lae-warm)'
+								: 'var(--sl-color-accent-high)'
+							: 'var(--sl-color-white)';
+						const dot = active
+							? `<circle cx="${n.x + w - 14}" cy="${n.y + 13}" r="4.5" fill="${n.tone === 'warm' ? 'var(--lae-warm)' : 'var(--sl-color-accent)'}" />`
+							: '';
+						return `
+							<g>
+								<rect x="${n.x}" y="${n.y}" width="${w}" height="26" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 2 : 1.2}" />
+								<text x="${n.x + 10}" y="${n.y + 17}" fill="${txtColor}" font-size="11" font-weight="${active ? 700 : 500}" font-family="ui-monospace, monospace">${n.label}</text>
+								${dot}
+							</g>
+						`;
+					})
+					.join('');
+
+				svg.innerHTML = `${edgeSvg}${nodeSvg}`;
+			}
+		};
+
+		rootEl.querySelectorAll<HTMLButtonElement>('[data-tree-cmd]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const cmd = btn.dataset.treeCmd;
+				if (cmd === 'home') current = 'home';
+				else if (cmd === 'demo') current = 'demo';
+				else if (cmd === 'win') current = 'win';
+				else if (cmd === 'up') current = NODES[current].parent ?? 'root';
+				paint();
+			});
+		});
+
+		hiddenBtn?.addEventListener('click', () => {
+			showHidden = !showHidden;
+			hiddenBtn.setAttribute('aria-pressed', showHidden ? 'true' : 'false');
+			paint();
+		});
+
+		paint();
+	}
+</script>
