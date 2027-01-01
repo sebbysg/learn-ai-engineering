@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Checkout: reserve, charge, and confirm without double charging",
+    "locale": "en",
+    "output": "checkout.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "shopper",
+      "type": "frontend",
+      "label": "Shopper",
+      "sublabel": "Pays once",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Checkout API",
+      "sublabel": "Idempotency key",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "orders",
+      "type": "database",
+      "label": "Order store",
+      "sublabel": "Order state",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "stock",
+      "type": "database",
+      "label": "Inventory",
+      "sublabel": "Reserve items",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "pay",
+      "type": "external",
+      "label": "Payment provider",
+      "sublabel": "Charge the card",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Saga worker",
+      "sublabel": "Finish or undo",
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "shopper",
+      "to": "api",
+      "label": "Place order"
+    },
+    {
+      "id": "c2",
+      "from": "api",
+      "to": "orders",
+      "label": "Create order"
+    },
+    {
+      "id": "c3",
+      "from": "api",
+      "to": "stock",
+      "label": "Reserve"
+    },
+    {
+      "id": "c4",
+      "from": "api",
+      "to": "pay",
+      "label": "Charge"
+    },
+    {
+      "id": "c5",
+      "from": "api",
+      "to": "queue",
+      "label": "Continue later"
+    },
+    {
+      "id": "c6",
+      "from": "queue",
+      "to": "orders",
+      "label": "Confirm or cancel"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "Follow one request from the person to the store and back."
+      ]
+    }
+  ]
+}

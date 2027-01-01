@@ -1,0 +1,77 @@
+---
+title: Chat app
+description: Deliver messages quickly, keep them in order, and notice when someone is online.
+sidebar:
+  order: 2
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+
+## The problem
+
+Two people send short messages and expect to see them almost immediately. The server must be able to speak first: your phone is not asking every second whether a new message arrived.
+
+A WebSocket is a connection that stays open, so the server can push a message when it arrives. Polling means the phone asks again and again. Polling is simpler and slower to notice a new message.
+
+## Requirements
+
+- Send a message to one other person, or to a small group.
+- Deliver it quickly while both people are online.
+- Keep messages in one conversation in order.
+- Store history so a phone that was offline can catch up.
+
+## Back-of-envelope numbers
+
+Ten million daily users sending 40 messages each is 400 million messages a day, about 4,600 a second on average. Peaks can be several times that. Each message is small, so the hard part is the number of open connections and the writes, not the bytes.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/chat.html" title="Chat architecture" />
+
+## One message
+
+<Stepper
+	id="chat-walk"
+	title="Sending one message"
+	help="The connection stays open. The server pushes the message instead of waiting to be asked."
+	steps={[
+		{ title: 'Send', body: 'The phone sends the message on its open connection.' },
+		{ title: 'Save', body: 'The chat service stores the message with a place in that conversation’s order.' },
+		{ title: 'Find', body: 'Presence says which connection server holds the recipient.' },
+		{ title: 'Push', body: 'That server pushes the message. If the recipient is offline, the phone fetches history later.' },
+	]}
+/>
+
+## What breaks at 10x
+
+<LoadBreak
+	id="load-chat"
+	baseQps={4600}
+	parts={[
+		{ name: 'the connection servers', capacity: 20000, fix: 'add connection servers and route each user to one of them' },
+		{ name: 'the chat service', capacity: 15000, fix: 'add chat servers and keep a conversation on one owner while it is active' },
+		{ name: 'the message store', capacity: 8000, fix: 'split messages by conversation, so one machine does not take every write' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| WebSocket | The server can push at once | Many open connections to manage |
+| Polling | Simple requests | Delay, and wasted asks |
+| Strict order per conversation | Messages make sense | A conversation needs one place that assigns order |
+
+## Common mistakes
+
+- Using one global order for every conversation. Only one conversation needs order.
+- Dropping a message when the recipient is offline, instead of storing it.
+- Letting a retry create a second copy of the same message.
+
+## Building blocks and AI systems
+
+This design uses an open connection, a database, and a presence lookup. An AI chat uses the same open connection when it streams tokens, and the same store when it saves the conversation.
+
+Next: [Social news feed](/system-design/news-feed/).

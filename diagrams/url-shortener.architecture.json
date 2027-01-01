@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "URL shortener: create a short code, then redirect",
+    "locale": "en",
+    "output": "url-shortener.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "Browser",
+      "sublabel": "Clicks a short link",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API",
+      "sublabel": "Create and redirect",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "cache",
+      "type": "backend",
+      "label": "Cache",
+      "sublabel": "Hot codes",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Database",
+      "sublabel": "Code to long URL",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "counter",
+      "type": "backend",
+      "label": "ID maker",
+      "sublabel": "Unique codes",
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "client",
+      "to": "api",
+      "label": "Open short link"
+    },
+    {
+      "id": "c2",
+      "from": "api",
+      "to": "cache",
+      "label": "Look up code"
+    },
+    {
+      "id": "c3",
+      "from": "cache",
+      "to": "db",
+      "label": "Miss"
+    },
+    {
+      "id": "c4",
+      "from": "api",
+      "to": "counter",
+      "label": "New code"
+    },
+    {
+      "id": "c5",
+      "from": "api",
+      "to": "db",
+      "label": "Save mapping"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "Follow one request from the person to the store and back."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+---
+title: How to approach any system design
+description: A repeatable way to design a system, from requirements and rough numbers to bottlenecks and failures.
+sidebar:
+  order: 0
+---
+
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+
+System design is the skill of deciding how the parts of a product fit together before you build them. You do not need a perfect diagram. You need a clear job, a rough sense of scale, and a reason for each part.
+
+The building blocks themselves are on [System design building blocks](/13-scoping/system-design-blocks/). This section uses those blocks in worked examples.
+
+## A glossary, in plain words
+
+| Term | Plain meaning |
+| --- | --- |
+| Latency | How long one request waits for its answer |
+| Throughput | How many requests the system finishes per second |
+| Availability | The share of time the system can answer at all |
+| Consistency | Whether every reader sees the latest write, or a slightly older copy |
+| Idempotency | Doing the same request twice has the same effect as doing it once |
+| p50 and p99 | The wait that half of requests beat, and the wait that 99% of requests beat. p99 is the slow tail |
+
+## The same seven steps
+
+1. **Clarify the job.** Functional requirements are what the system must do. Non-functional requirements are how well: speed, uptime, and what a wrong answer costs.
+2. **Estimate roughly.** Turn users into requests per second, storage, and bandwidth. For an AI feature, also estimate tokens and cost.
+3. **Sketch the parts.** Draw the client, the API, the stores, and any queue or cache. Leave out parts you cannot justify.
+4. **Trace one request.** Follow a single click from the person to the data and back.
+5. **Find the bottleneck.** Name the part that runs out first: the database, the network, or a slow model call.
+6. **Scale that part.** Add a cache, a copy, a queue, or more machines, and say what that costs.
+7. **Name trade-offs and failures.** Every choice gives something up. Say what happens when a part is slow, down, or asked to do the same write twice.
+
+<Stepper
+	id="design-steps"
+	title="One pass through a design"
+	help="Step through the seven moves. Use the same order on every case study in this section."
+	steps={[
+		{ title: 'Clarify', body: 'Write what the system must do, and the limits: speed, uptime, and the cost of a mistake.' },
+		{ title: 'Estimate', body: 'Turn daily users into requests per second, storage, and bandwidth. Round freely.' },
+		{ title: 'Sketch', body: 'Draw only the parts the request needs. A part with no job does not belong.' },
+		{ title: 'Trace', body: 'Follow one request end to end and say what each part does.' },
+		{ title: 'Bottleneck', body: 'Find the part that saturates first as load grows.' },
+		{ title: 'Scale', body: 'Change that part, and name the new problem the change creates.' },
+		{ title: 'Failures', body: 'Say what the user sees when a part is slow, down, or receives a duplicate request.' },
+	]}
+/>
+
+## Rough numbers
+
+A day has 86,400 seconds. If one million people each make 20 requests, that is 20 million requests a day, or about 230 per second on average. Peaks are often about three times the average. Storage is requests times bytes times days kept. Bandwidth is requests per second times bytes times 8, because a byte is 8 bits.
+
+<CapacityEstimator />
+
+Set tokens per request above zero to see a daily AI cost. The estimator is a teaching tool, not a capacity plan.
+
+## Case studies
+
+1. [URL shortener](/system-design/url-shortener/)
+2. [Chat app](/system-design/chat/)
+3. [Social news feed](/system-design/news-feed/)
+4. [Checkout and payments](/system-design/checkout/)
+5. [Ride-hailing](/system-design/ride-hailing/)
+6. [Video streaming](/system-design/video-streaming/)
+7. [Search and autocomplete](/system-design/search-autocomplete/)
+8. [Notifications and job queues](/system-design/notifications/)
+
+Each page uses the same template: the problem, requirements, numbers, a diagram, a request walkthrough, what breaks at 10x, trade-offs, mistakes, and a quiz.

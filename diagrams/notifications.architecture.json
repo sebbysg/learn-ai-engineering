@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Notifications: queue the work, retry, and stop poison messages",
+    "locale": "en",
+    "output": "notifications.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "app",
+      "type": "backend",
+      "label": "App",
+      "sublabel": "Something happened",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "limit",
+      "type": "security",
+      "label": "Rate limit",
+      "sublabel": "Cap each user",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Queue",
+      "sublabel": "Waiting line",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Workers",
+      "sublabel": "Send messages",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "dead",
+      "type": "security",
+      "label": "Dead letter",
+      "sublabel": "Failed too often",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "channel",
+      "type": "external",
+      "label": "Email or push",
+      "sublabel": "Delivery",
+      "row": 1,
+      "col": 0
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "app",
+      "to": "limit",
+      "label": "Notify"
+    },
+    {
+      "id": "c2",
+      "from": "limit",
+      "to": "queue",
+      "label": "Allowed"
+    },
+    {
+      "id": "c3",
+      "from": "queue",
+      "to": "worker",
+      "label": "Deliver job"
+    },
+    {
+      "id": "c4",
+      "from": "worker",
+      "to": "channel",
+      "label": "Send"
+    },
+    {
+      "id": "c5",
+      "from": "worker",
+      "to": "queue",
+      "label": "Retry"
+    },
+    {
+      "id": "c6",
+      "from": "worker",
+      "to": "dead",
+      "label": "Give up"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "Follow one request from the person to the store and back."
+      ]
+    }
+  ]
+}

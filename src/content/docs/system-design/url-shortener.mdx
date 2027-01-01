@@ -1,0 +1,77 @@
+---
+title: URL shortener
+description: Turn a long link into a short code, then redirect quickly and safely.
+sidebar:
+  order: 1
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+
+## The problem
+
+People want a short link they can paste. The system stores the long address, gives back a short code, and later sends anyone who opens that code to the long address.
+
+## Requirements
+
+- Create a short code for a long URL.
+- Redirect a short code to the original URL.
+- A code should keep working, and two people should not receive the same code for different URLs.
+- Redirects should feel instant. Creating a link can be a little slower.
+
+## Back-of-envelope numbers
+
+Suppose 100 million new links a month. That is about 40 new links a second. If each link is opened 100 times, reads are about 4,000 a second. A mapping of 500 bytes means about 50 GB a month, or a few terabytes over several years. Reads dominate, so the redirect path is the one to keep cheap.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/url-shortener.html" title="URL shortener architecture" />
+
+## One redirect
+
+<Stepper
+	id="url-walk"
+	title="Opening a short link"
+	help="Follow one click. The create path is similar, but it writes instead of reading."
+	steps={[
+		{ title: 'Click', body: 'The browser asks the API for the short code.' },
+		{ title: 'Cache', body: 'The API checks a cache of popular codes. Most clicks end here.' },
+		{ title: 'Database', body: 'On a miss, the API reads the mapping from the database and fills the cache.' },
+		{ title: 'Redirect', body: 'The API answers with the long URL, and the browser opens it.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked example is about 4,000 reads a second. The database is the first part to struggle if every read misses the cache.
+
+<LoadBreak
+	id="load-url"
+	baseQps={4000}
+	parts={[
+		{ name: 'the API servers', capacity: 20000, fix: 'add more API servers behind a load balancer' },
+		{ name: 'the cache', capacity: 30000, fix: 'add cache memory, or split the cache' },
+		{ name: 'the database', capacity: 6000, fix: 'keep hot codes in the cache, and add read copies of the database' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Random codes | Hard to guess the next link | A uniqueness check on every create |
+| Counting codes | Simple and unique | Easy to guess nearby links |
+| Cache redirects | Fast reads | A deleted link can stay cached for a while |
+
+## Common mistakes
+
+- Generating a code without checking that it is unused.
+- Letting anyone create unlimited links, which fills the database.
+- Forgetting that a redirect is a read-heavy path, and putting all reads on one database.
+
+## Building blocks and AI systems
+
+This design uses an API, a cache, and a database. An AI product meets the same shape when it stores a short id for a long uploaded document, then looks that id up on every later question.
+
+Next: [Chat app](/system-design/chat/).

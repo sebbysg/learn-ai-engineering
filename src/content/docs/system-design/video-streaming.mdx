@@ -1,0 +1,79 @@
+---
+title: Video streaming
+description: Accept an upload, prepare playable versions, and serve them from machines near the viewer.
+sidebar:
+  order: 6
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+
+## The problem
+
+A creator uploads one large file. Viewers want to start watching quickly, on different networks. The system stores the original, makes several sizes, and serves the video from a CDN: a set of servers close to viewers.
+
+Object storage holds large files cheaply. It is not the place to run the website. Transcoding means converting the upload into those playable versions. That work can wait in a queue.
+
+## Requirements
+
+- Upload a video and keep the original.
+- Produce a few sizes so a slow network can still play.
+- Start playback quickly for viewers far from the origin.
+- A failed transcode should retry without losing the upload.
+
+## Back-of-envelope numbers
+
+A 500 MB upload is one write. If 100,000 viewers each watch 1 GB, that is 100 TB of download. Serving, not uploading, dominates bandwidth. The CDN exists so most of those bytes never leave a distant origin.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/video-streaming.html" title="Video streaming architecture" />
+
+## One playback
+
+<Stepper
+	id="video-walk"
+	title="Watching a video"
+	help="Upload and transcoding happen earlier. Playback should hit the CDN."
+	steps={[
+		{ title: 'Play', body: 'The viewer asks the CDN for the first seconds of a chosen size.' },
+		{ title: 'Edge hit', body: 'If that piece is already near the viewer, the CDN returns it.' },
+		{ title: 'Origin miss', body: 'Otherwise the CDN fetches the piece from object storage and keeps a copy.' },
+		{ title: 'Continue', body: 'The player requests the next pieces, and can switch size if the network changes.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The load here is playback starts, not uploads. The worked example treats 2,000 starts a second as 1x.
+
+<LoadBreak
+	id="load-video"
+	baseQps={2000}
+	parts={[
+		{ name: 'the CDN edge', capacity: 15000, fix: 'add edge capacity, and cache popular videos longer' },
+		{ name: 'object storage reads', capacity: 4000, fix: 'raise the CDN hit rate so fewer reads reach storage' },
+		{ name: 'transcode workers', capacity: 3000, fix: 'add workers, and queue uploads instead of transcoding inline' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Many output sizes | Playback on slow networks | More storage and transcode time |
+| Long CDN caching | Cheap, fast playback | A replaced video can stay stale |
+| Transcode in a queue | Uploads stay fast | The video is not ready immediately |
+
+## Common mistakes
+
+- Serving every viewer from the origin instead of a CDN.
+- Making the upload wait until transcoding finishes.
+- Deleting the original before the new versions are checked.
+
+## Building blocks and AI systems
+
+This design uses object storage, a queue, and a CDN. An AI product that accepts video or large PDFs uses the same split: store the file, process it later, and serve the result from nearby storage.
+
+Next: [Search and autocomplete](/system-design/search-autocomplete/).

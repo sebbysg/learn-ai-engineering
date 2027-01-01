@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Ride-hailing: locate drivers, match, and update the trip",
+    "locale": "en",
+    "output": "ride-hailing.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "rider",
+      "type": "frontend",
+      "label": "Rider",
+      "sublabel": "Requests a ride",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "driver",
+      "type": "frontend",
+      "label": "Driver",
+      "sublabel": "Sends location",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Trip API",
+      "sublabel": "Request and match",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "geo",
+      "type": "database",
+      "label": "Geo index",
+      "sublabel": "Nearby drivers",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "match",
+      "type": "backend",
+      "label": "Matcher",
+      "sublabel": "Pick a driver",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "trips",
+      "type": "database",
+      "label": "Trip store",
+      "sublabel": "Trip state",
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "driver",
+      "to": "api",
+      "label": "Location ping"
+    },
+    {
+      "id": "c2",
+      "from": "api",
+      "to": "geo",
+      "label": "Update cell"
+    },
+    {
+      "id": "c3",
+      "from": "rider",
+      "to": "api",
+      "label": "Request ride"
+    },
+    {
+      "id": "c4",
+      "from": "api",
+      "to": "match",
+      "label": "Find nearby"
+    },
+    {
+      "id": "c5",
+      "from": "match",
+      "to": "geo",
+      "label": "Query cell"
+    },
+    {
+      "id": "c6",
+      "from": "match",
+      "to": "trips",
+      "label": "Assign driver"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "Follow one request from the person to the store and back."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+---
+import Explorable from './Explorable.astro';
+---
+
+<Explorable
+	id="capacity"
+	title="Back-of-envelope estimator"
+	help="Change the inputs. The numbers are rough on purpose: they tell you which resource will hurt first."
+>
+	<div class="ix-row">
+		<label>Daily users <input data-cap-users type="number" min="1" value="1000000" /></label>
+		<label>Requests per user per day <input data-cap-rpu type="number" min="1" value="20" /></label>
+		<label>Bytes stored per request <input data-cap-bytes type="number" min="0" value="500" /></label>
+	</div>
+	<div class="ix-row">
+		<label>Days kept <input data-cap-days type="number" min="1" value="365" /></label>
+		<label>Tokens per AI request <input data-cap-tokens type="number" min="0" value="0" /></label>
+		<label>Price per million tokens <input data-cap-price type="number" min="0" step="0.01" value="1" /></label>
+	</div>
+	<p data-cap-result aria-live="polite"></p>
+</Explorable>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-explorable="capacity"]');
+	const num = (sel: string) => Number(root?.querySelector<HTMLInputElement>(sel)?.value || 0);
+	const paint = () => {
+		if (!root) return;
+		const users = num('[data-cap-users]');
+		const rpu = num('[data-cap-rpu]');
+		const bytes = num('[data-cap-bytes]');
+		const days = num('[data-cap-days]');
+		const tokens = num('[data-cap-tokens]');
+		const price = num('[data-cap-price]');
+		const daily = users * rpu;
+		const qps = daily / 86400;
+		const peak = qps * 3;
+		const storageGb = (daily * bytes * days) / 1_000_000_000;
+		const bandwidthMbps = (qps * bytes * 8) / 1_000_000;
+		const tokenCost = (daily * tokens * price) / 1_000_000;
+		const result = root.querySelector('[data-cap-result]');
+		if (result) {
+			result.textContent = `About ${qps.toFixed(1)} requests per second on average, and ${peak.toFixed(1)} at a peak of 3 times average. Storage after ${days} days: ${storageGb.toFixed(1)} GB. Bandwidth at the average rate: ${bandwidthMbps.toFixed(2)} Mb/s. AI token cost: ${tokenCost.toFixed(2)} per day.`;
+		}
+	};
+	root?.querySelectorAll('input').forEach((input) => input.addEventListener('input', paint));
+	paint();
+</script>

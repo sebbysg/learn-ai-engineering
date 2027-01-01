@@ -93,6 +93,10 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: '13-scoping' } }],
 				},
 				{
+					label: 'System design case studies',
+					items: [{ autogenerate: { directory: 'system-design' } }],
+				},
+				{
 					label: 'Capstones',
 					items: [{ autogenerate: { directory: 'capstones' } }],
 				},

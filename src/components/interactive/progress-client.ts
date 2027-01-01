@@ -25,10 +25,13 @@ const MODULES: { id: string; label: string }[] = [
 	{ id: '11-safety-observability', label: '11 · Safety' },
 	{ id: '12-mlops', label: '12 · MLOps' },
 	{ id: '13-scoping', label: '13 · Scoping' },
+	{ id: 'system-design', label: 'System design' },
 ];
 
 function trackable() {
-	return allQuizzes().filter((quiz) => /^\d{2}-/.test(quiz.pageId) && !quiz.pageId.endsWith('/topic-map'));
+	return allQuizzes().filter(
+		(quiz) => (/^\d{2}-/.test(quiz.pageId) && !quiz.pageId.endsWith('/topic-map')) || quiz.pageId === 'system-design' || quiz.pageId.startsWith('system-design/'),
+	);
 }
 
 function doneCount(store: ProgressStore, moduleId: string): { done: number; total: number } {
@@ -44,7 +47,7 @@ export function mountLessonProgress(): void {
 	const pageId = root.dataset.pageId ?? '';
 	const title = root.dataset.title ?? '';
 	const href = root.dataset.href ?? window.location.pathname;
-	if (!/^\d{2}-/.test(pageId)) {
+	if (!/^\d{2}-/.test(pageId) && pageId !== 'system-design' && !pageId.startsWith('system-design/')) {
 		root.hidden = true;
 		return;
 	}

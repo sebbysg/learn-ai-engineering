@@ -1,0 +1,77 @@
+---
+title: Ride-hailing
+description: Track moving drivers, match a nearby one, and keep the trip state clear.
+sidebar:
+  order: 5
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+
+## The problem
+
+A rider asks for a car. Drivers are moving and sending their location every few seconds. The system must find a nearby driver quickly, assign only one driver, and keep both phones updated.
+
+A geo index groups locations into map cells, so the search looks at nearby cells instead of every driver in the city.
+
+## Requirements
+
+- Accept frequent location updates from drivers.
+- Match a rider with a nearby available driver.
+- Do not assign the same driver to two riders.
+- Raise price when demand is much higher than nearby supply. That is surge pricing.
+
+## Back-of-envelope numbers
+
+If 200,000 drivers send a location every 4 seconds, that is 50,000 updates a second. Ride requests are far fewer. The location firehose is the load that matters.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/ride-hailing.html" title="Ride-hailing architecture" />
+
+## One ride request
+
+<Stepper
+	id="ride-walk"
+	title="Matching a ride"
+	help="Location updates happen all the time. This walkthrough is only the request."
+	steps={[
+		{ title: 'Request', body: 'The rider sends a pickup point.' },
+		{ title: 'Nearby', body: 'The matcher reads the geo index for drivers in nearby cells.' },
+		{ title: 'Assign', body: 'The trip store assigns one driver, and marks that driver busy.' },
+		{ title: 'Notify', body: 'Both phones learn the match. Location updates continue during the trip.' },
+	]}
+/>
+
+## What breaks at 10x
+
+<LoadBreak
+	id="load-ride"
+	baseQps={50000}
+	parts={[
+		{ name: 'the trip API', capacity: 120000, fix: 'add API servers for location pings' },
+		{ name: 'the geo index', capacity: 90000, fix: 'split the map into regions, each with its own index' },
+		{ name: 'the matcher', capacity: 70000, fix: 'match inside one region, and avoid scanning the whole city' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Frequent location pings | Accurate nearby search | A very high write rate |
+| Larger map cells | Cheaper updates | A coarser idea of “nearby” |
+| Surge pricing | More drivers move toward demand | Riders may wait or leave |
+
+## Common mistakes
+
+- Searching every driver for every request.
+- Assigning a driver without marking them busy, so two riders get the same car.
+- Treating a stale location as current.
+
+## Building blocks and AI systems
+
+This design uses an API, a specialised index, and a trip store. An AI dispatcher that suggests a driver still needs the same busy flag, or two suggestions can collide.
+
+Next: [Video streaming](/system-design/video-streaming/).

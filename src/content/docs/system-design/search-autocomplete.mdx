@@ -1,0 +1,77 @@
+---
+title: Search and autocomplete
+description: Suggest completions while someone types, then find and rank matching documents.
+sidebar:
+  order: 7
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+
+## The problem
+
+As a person types, the system suggests completions. When they search, it finds documents that contain the words and puts the most useful ones first.
+
+An inverted index maps a word to the documents that contain it. A trie is a tree of prefixes, so “sys” can quickly find “system” and “systems”. Ranking scores those candidates.
+
+## Requirements
+
+- Suggest completions after a few letters.
+- Return documents for a full query.
+- Rank results, not just list every match.
+- Suggestions must be fast, because they run on many keystrokes.
+
+## Back-of-envelope numbers
+
+If 5 million people type 20 suggestion requests a day, that is 100 million requests, about 1,200 a second on average. Full searches are fewer. Autocomplete is the hotter path, and each request must stay cheap.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/search-autocomplete.html" title="Search and autocomplete architecture" />
+
+## One search
+
+<Stepper
+	id="search-walk"
+	title="From typing to ranked results"
+	help="Suggestions and full search use different indexes."
+	steps={[
+		{ title: 'Type', body: 'Each pause in typing asks for completions of the current prefix.' },
+		{ title: 'Prefix', body: 'The trie returns a short list of popular completions.' },
+		{ title: 'Search', body: 'A full query looks up each word in the inverted index.' },
+		{ title: 'Rank', body: 'The ranker orders the candidates and returns the top page.' },
+	]}
+/>
+
+## What breaks at 10x
+
+<LoadBreak
+	id="load-search"
+	baseQps={1200}
+	parts={[
+		{ name: 'the search API', capacity: 8000, fix: 'add API servers and cache popular prefixes' },
+		{ name: 'the prefix index', capacity: 4000, fix: 'keep the trie in memory and split it by first letter' },
+		{ name: 'the inverted index', capacity: 3000, fix: 'split the index by document range and add replicas' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| In-memory trie | Fast suggestions | Memory, and a rebuild when words change |
+| Rich ranking | Better first results | More work per query |
+| Fresh index updates | New documents appear quickly | More write load on the index |
+
+## Common mistakes
+
+- Running a full search on every keystroke.
+- Ranking only by how often a word appears, and ignoring whether the document is useful.
+- Rebuilding the whole index for one new document, with no incremental update.
+
+## Building blocks and AI systems
+
+This design uses an API, a cache, and specialised indexes. Retrieval for an AI answer is a cousin of this design: find candidates quickly, then rank them before the model sees them.
+
+Next: [Notifications and job queues](/system-design/notifications/).

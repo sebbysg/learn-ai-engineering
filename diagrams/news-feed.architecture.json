@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "News feed: write a post, then build each reader’s feed",
+    "locale": "en",
+    "output": "news-feed.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "author",
+      "type": "frontend",
+      "label": "Author",
+      "sublabel": "Publishes a post",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Feed API",
+      "sublabel": "Write and read",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "posts",
+      "type": "database",
+      "label": "Post store",
+      "sublabel": "The posts",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "graph",
+      "type": "database",
+      "label": "Follow graph",
+      "sublabel": "Who follows whom",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "fanout",
+      "type": "messagebus",
+      "label": "Fan-out workers",
+      "sublabel": "Copy post ids",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "feeds",
+      "type": "backend",
+      "label": "Feed cache",
+      "sublabel": "Per-reader lists",
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "author",
+      "to": "api",
+      "label": "New post"
+    },
+    {
+      "id": "c2",
+      "from": "api",
+      "to": "posts",
+      "label": "Save post"
+    },
+    {
+      "id": "c3",
+      "from": "api",
+      "to": "fanout",
+      "label": "Notify followers"
+    },
+    {
+      "id": "c4",
+      "from": "fanout",
+      "to": "graph",
+      "label": "Read followers"
+    },
+    {
+      "id": "c5",
+      "from": "fanout",
+      "to": "feeds",
+      "label": "Append post id"
+    },
+    {
+      "id": "c6",
+      "from": "api",
+      "to": "feeds",
+      "label": "Read my feed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "Follow one request from the person to the store and back."
+      ]
+    }
+  ]
+}
