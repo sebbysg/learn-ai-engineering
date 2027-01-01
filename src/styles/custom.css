@@ -21,6 +21,10 @@
 	--lae-warm-border: #ebbda2;
 	--lae-blue: #25638b;
 	--lae-blue-soft: #eaf4fa;
+	--ix-ok: #14633a;
+	--ix-bad: #9f2626;
+	--ix-ok-bg: #e7f6ee;
+	--ix-bad-bg: #fcebeb;
 	--lae-surface: var(--sl-color-bg-nav);
 	--lae-surface-raised: var(--sl-color-black);
 	--lae-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
@@ -38,6 +42,10 @@
 	--lae-warm-border: #6b3b24;
 	--lae-blue: #6fb6e3;
 	--lae-blue-soft: #142633;
+	--ix-ok: #8fe3b2;
+	--ix-bad: #f6b0b0;
+	--ix-ok-bg: #133124;
+	--ix-bad-bg: #3b1c1c;
 	--lae-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.16);
 	--lae-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.28), 0 14px 30px rgba(0, 0, 0, 0.22);
 }
@@ -234,6 +242,61 @@ nav.sidebar a {
 	overflow-x: auto;
 	overflow-y: hidden;
 	padding-block: 0.25rem;
+}
+
+/* Shared concept-diagram figure framing used across chapters */
+.lae-concept-card {
+	margin: 1.4rem 0;
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.8rem;
+	overflow: hidden;
+	background: var(--sl-color-bg-nav);
+	box-shadow: var(--lae-shadow-sm);
+}
+
+.lae-concept-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 0.65rem 0.95rem;
+	border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+
+.lae-concept-kicker {
+	display: inline-block;
+	padding: 0.1rem 0.48rem;
+	border-radius: 999px;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-accent-high);
+}
+
+.lae-concept-head strong {
+	font-size: 0.94rem;
+	color: var(--sl-color-white);
+	margin-top: 0;
+}
+
+.lae-concept-stage {
+	padding: 0.85rem;
+	background: var(--sl-color-black);
+}
+
+.lae-concept-stage svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.lae-concept-card figcaption {
+	padding: 0.55rem 0.95rem;
+	font-size: 0.85rem;
+	color: var(--sl-color-gray-2);
+	border-top: 1px solid var(--sl-color-hairline-light);
 }
 
 /* Global Accessibility & Display Settings dialog (mounted on document.body) */

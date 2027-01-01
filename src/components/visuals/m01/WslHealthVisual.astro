@@ -1,0 +1,126 @@
+<figure class="m01-wsl-card" aria-label="Comparison of a broken Docker Desktop WSL state versus a healthy Ubuntu WSL 2 setup">
+	<div class="m01-wsl-grid">
+		<div class="m01-term m01-term-bad">
+			<div class="m01-term-bar">
+				<span class="m01-badge m01-badge-bad">Trap — not a workspace</span>
+				<span class="m01-shell-tag">PowerShell / WSL</span>
+			</div>
+			<pre class="m01-code"><code>  NAME            STATE    VERSION
+<mark class="hl-bad">* docker-desktop</mark>  Running  2
+
+<mark class="hl-bad">root@PC:/root#</mark> pwd
+/root</code></pre>
+			<p class="m01-note">
+				Docker Desktop owns this distro. Files here can disappear when Docker updates, and you run as <code>root</code>.
+			</p>
+		</div>
+
+		<div class="m01-term m01-term-ok">
+			<div class="m01-term-bar">
+				<span class="m01-badge m01-badge-ok">Healthy Ubuntu ✓</span>
+				<span class="m01-shell-tag">PowerShell + Ubuntu</span>
+			</div>
+			<pre class="m01-code"><code>  NAME      STATE    VERSION
+<mark class="hl-ok">* Ubuntu</mark>    Running  <mark class="hl-ok">2</mark>
+
+<mark class="hl-ok">you@YOUR-PC:~$</mark> pwd
+<mark class="hl-ok">/home/you</mark></code></pre>
+			<p class="m01-note">
+				<code>*</code> marks Ubuntu as default, version is <code>2</code>, and <code>pwd</code> prints your Linux home (<code>/home/you</code>), not <code>/mnt/c</code>.
+			</p>
+		</div>
+	</div>
+</figure>
+
+<style>
+	.m01-wsl-card {
+		margin: 1.35rem 0;
+	}
+	.m01-wsl-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.9rem;
+	}
+	.m01-term {
+		display: flex;
+		flex-direction: column;
+		border-radius: 0.75rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		overflow: hidden;
+		box-shadow: var(--lae-shadow-sm);
+		margin-top: 0;
+	}
+	.m01-term-bad {
+		border-top: 4px solid var(--ix-bad, #9f2626);
+	}
+	.m01-term-ok {
+		border-top: 4px solid var(--ix-ok, #14633a);
+	}
+	.m01-term-bar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.55rem 0.8rem;
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+	}
+	.m01-badge {
+		font-size: 0.74rem;
+		font-weight: 700;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		padding: 0.14rem 0.55rem;
+		border-radius: 999px;
+	}
+	.m01-badge-bad {
+		background: var(--ix-bad-bg, #fcebeb);
+		color: var(--ix-bad, #9f2626);
+	}
+	.m01-badge-ok {
+		background: var(--ix-ok-bg, #e7f6ee);
+		color: var(--ix-ok, #14633a);
+	}
+	.m01-shell-tag {
+		font-size: 0.75rem;
+		color: var(--sl-color-gray-2);
+		margin-top: 0;
+	}
+	.m01-code {
+		margin: 0 !important;
+		padding: 0.8rem 0.9rem !important;
+		background: var(--sl-color-black) !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		font-size: 0.82rem;
+		line-height: 1.55;
+		overflow-x: auto;
+	}
+	.m01-code mark {
+		padding: 0.05rem 0.25rem;
+		border-radius: 0.25rem;
+		font-weight: 700;
+	}
+	.m01-code .hl-bad {
+		background: var(--ix-bad-bg, #fcebeb);
+		color: var(--ix-bad, #9f2626);
+	}
+	.m01-code .hl-ok {
+		background: var(--ix-ok-bg, #e7f6ee);
+		color: var(--ix-ok, #14633a);
+	}
+	.m01-note {
+		margin: 0;
+		padding: 0.65rem 0.85rem;
+		font-size: 0.84rem;
+		line-height: 1.45;
+		color: var(--sl-color-gray-2);
+		border-top: 1px solid var(--sl-color-hairline-light);
+	}
+	@media (max-width: 44rem) {
+		.m01-wsl-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

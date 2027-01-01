@@ -1,0 +1,111 @@
+<figure class="m01-shells" aria-label="Annotated comparison of PowerShell, Ubuntu WSL, and Remote workspace prompts">
+	<div class="m01-shells-head">
+		<span class="m01-kicker">Prompt decoder</span>
+		<strong>Read the prompt to know which machine you are on</strong>
+	</div>
+	<div class="m01-shells-grid">
+		<div class="m01-shell-card m01-shell-win">
+			<span class="m01-shell-name">1. PowerShell (Windows)</span>
+			<div class="m01-prompt-line">
+				<span class="tok-a">PS</span>&nbsp;<span class="tok-b">C:\Users\you</span><span class="tok-c">&gt;</span>
+			</div>
+			<p>Starts with <code>PS</code>, uses backslashes <code>\</code>, ends with <code>&gt;</code>. Use for <code>wsl</code> admin commands only.</p>
+		</div>
+
+		<div class="m01-shell-card m01-shell-wsl">
+			<span class="m01-shell-name">2. Ubuntu in WSL (your laptop)</span>
+			<div class="m01-prompt-line">
+				<span class="tok-a">you</span>@<span class="tok-b">YOUR-PC</span>:<span class="tok-c">~</span><span class="tok-d">$</span>
+			</div>
+			<p>Shows <code>user@laptop</code>, tilde <code>~</code> for Linux home, ends with <code>$</code>. Best place for local coding.</p>
+		</div>
+
+		<div class="m01-shell-card m01-shell-rem">
+			<span class="m01-shell-name">3. Remote workspace (another machine)</span>
+			<div class="m01-prompt-line">
+				<span class="tok-a">ubuntu</span>@<span class="tok-b">workspace</span>:<span class="tok-c">~</span><span class="tok-d">$</span>
+			</div>
+			<p>Hostname changes to the remote VM. Local laptop files do not exist here until copied.</p>
+		</div>
+	</div>
+</figure>
+
+<style>
+	.m01-shells {
+		margin: 1.35rem 0;
+		padding: 1rem;
+		border-radius: 0.8rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		box-shadow: var(--lae-shadow-sm);
+	}
+	.m01-shells-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+		margin-bottom: 0.8rem;
+	}
+	.m01-kicker {
+		padding: 0.12rem 0.5rem;
+		border-radius: 999px;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+	.m01-shells-head strong {
+		font-size: 0.96rem;
+		color: var(--sl-color-white);
+		margin-top: 0;
+	}
+	.m01-shells-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.75rem;
+	}
+	.m01-shell-card {
+		display: grid;
+		gap: 0.5rem;
+		padding: 0.8rem;
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		margin-top: 0;
+	}
+	.m01-shell-win { border-top: 3px solid var(--lae-blue); }
+	.m01-shell-wsl { border-top: 3px solid var(--sl-color-accent); }
+	.m01-shell-rem { border-top: 3px solid var(--lae-warm); }
+	.m01-shell-name {
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+	.m01-prompt-line {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		padding: 0.45rem 0.5rem;
+		border-radius: 0.45rem;
+		background: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-hairline-light);
+		overflow-x: auto;
+		white-space: nowrap;
+	}
+	.tok-a { color: var(--sl-color-accent); font-weight: 700; }
+	.tok-b { color: var(--lae-blue); font-weight: 700; }
+	.tok-c { color: var(--lae-warm); font-weight: 700; }
+	.tok-d { color: var(--sl-color-white); font-weight: 700; }
+	.m01-shell-card p {
+		margin: 0;
+		font-size: 0.82rem;
+		line-height: 1.45;
+		color: var(--sl-color-gray-2);
+	}
+	@media (max-width: 48rem) {
+		.m01-shells-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

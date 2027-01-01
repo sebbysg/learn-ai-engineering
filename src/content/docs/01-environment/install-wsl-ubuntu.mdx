@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import TerminalDrill from '../../../components/interactive/TerminalDrill.astro';
+import WslHealthVisual from '../../../components/visuals/m01/WslHealthVisual.astro';
 
 WSL (Windows Subsystem for Linux) lets a Windows laptop run a Linux system beside Windows. For this site, that Linux system should be **Ubuntu**.
 
@@ -39,6 +40,8 @@ Microsoft's install notes live at [learn.microsoft.com/windows/wsl/install](http
 ## Get a real Ubuntu
 
 On some machines the only Linux name in that list is `docker-desktop`. Docker Desktop creates that environment for itself. It is not a workspace. Files there can disappear when Docker Desktop updates, and the prompt often shows you as `root` in `/root`.
+
+<WslHealthVisual />
 
 If Ubuntu is missing:
 

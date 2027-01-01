@@ -1,0 +1,50 @@
+<figure class="lae-concept-card" aria-label="Diagram of SSH public and private key authentication with GitHub or GitLab">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Visual mental model</span>
+		<strong>SSH key pair: private key stays locked, public key goes to Git</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 215" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your machine holds private key id_ed25519 while GitHub or GitLab holds public key id_ed25519.pub">
+			<!-- Left: Your machine -->
+			<rect x="16" y="18" width="234" height="178" rx="12" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-accent)" stroke-width="1.8" />
+			<text x="133" y="40" text-anchor="middle" fill="var(--sl-color-white)" font-size="12" font-weight="700" font-family="system-ui,sans-serif">Your Machine (~/.ssh/)</text>
+			<text x="133" y="56" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Ubuntu WSL — or Remote VM (separate!)</text>
+
+			<!-- Private key vault -->
+			<rect x="30" y="70" width="206" height="54" rx="8" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.6" />
+			<text x="44" y="92" fill="var(--ix-bad)" font-size="11" font-weight="700" font-family="ui-monospace,monospace">id_ed25519</text>
+			<rect x="148" y="78" width="78" height="18" rx="9" fill="var(--ix-bad)" />
+			<text x="187" y="90.5" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700" font-family="system-ui,sans-serif">NEVER SHARE</text>
+			<text x="44" y="112" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Private key · stays on this disk only</text>
+
+			<!-- Public key copy -->
+			<rect x="30" y="134" width="206" height="48" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.5" />
+			<text x="44" y="155" fill="var(--sl-color-accent-high)" font-size="11" font-weight="700" font-family="ui-monospace,monospace">id_ed25519.pub</text>
+			<text x="44" y="172" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Public key · safe to paste into Git host</text>
+
+			<!-- Right: Git host -->
+			<rect x="404" y="18" width="220" height="178" rx="12" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" stroke-width="1.8" />
+			<text x="514" y="42" text-anchor="middle" fill="var(--sl-color-white)" font-size="12" font-weight="700" font-family="system-ui,sans-serif">GitHub / GitLab</text>
+			<text x="514" y="58" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Settings &rarr; SSH keys</text>
+
+			<rect x="420" y="76" width="188" height="58" rx="8" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.6" />
+			<text x="514" y="99" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">Stored Public Key</text>
+			<text x="514" y="117" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-family="ui-monospace,monospace">ssh-ed25519 AAAAC3...</text>
+
+			<rect x="420" y="146" width="188" height="34" rx="7" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" />
+			<text x="514" y="167" text-anchor="middle" fill="var(--ix-ok)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">Math check passes ✓</text>
+
+			<!-- Challenge/verify flows -->
+			<path d="M250 156 C318 156, 336 106, 404 106" fill="none" stroke="var(--sl-color-accent)" stroke-width="2" stroke-dasharray="5 4" />
+			<text x="327" y="175" text-anchor="middle" fill="var(--sl-color-accent)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">1. Copy .pub once</text>
+
+			<path d="M250 96 H404" stroke="var(--lae-warm)" stroke-width="2.2" />
+			<text x="327" y="84" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">2. ssh -T / git push</text>
+			<text x="327" y="114" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9" font-family="system-ui,sans-serif">proves match; key stays local</text>
+			<circle r="4" fill="var(--lae-warm)" class="lae-pulse-dot"><animateMotion dur="2.6s" repeatCount="indefinite" path="M250 96 H404" /></circle>
+		</svg>
+	</div>
+	<figcaption>
+		Keys live per machine: generating a key in Ubuntu WSL does not put it on a remote workspace. And <code>git status</code> never contacts the server — always test access with <code>ssh -T</code> or <code>git pull</code>.
+	</figcaption>
+</figure>

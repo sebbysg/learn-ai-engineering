@@ -232,3 +232,25 @@ test('capstone rubric saves a tick', async ({ page }) => {
 	await page.reload();
 	await expect(page.locator('[data-rubric="capstone-foundations"] input').first()).toBeChecked();
 });
+
+test('module 1 path tree explorer moves across folders and toggles hidden files', async ({ page }) => {
+	await page.goto('/01-environment/terminal-and-paths/');
+	const tree = page.locator('[data-m01-tree]');
+	await expect(tree.locator('[data-tree-pwd]')).toHaveText('/home/you');
+	await tree.locator('[data-tree-cmd="demo"]').click();
+	await expect(tree.locator('[data-tree-pwd]')).toHaveText('/home/you/projects/demo');
+	await tree.locator('[data-tree-cmd="up"]').click();
+	await expect(tree.locator('[data-tree-pwd]')).toHaveText('/home/you/projects');
+	await tree.locator('[data-tree-cmd="home"]').click();
+	await tree.locator('[data-tree-hidden]').click();
+	await expect(tree.locator('[data-tree-ls]')).toContainText('.bashrc');
+});
+
+test('module 1 VS Code remote mockup switches connection target', async ({ page }) => {
+	await page.goto('/01-environment/vscode-remote/');
+	const mockup = page.locator('[data-vsc-mockup]');
+	await expect(mockup.locator('[data-vsc-pill]')).toContainText('WSL: Ubuntu');
+	await mockup.locator('[data-vsc-target="ssh"]').click();
+	await expect(mockup.locator('[data-vsc-pill]')).toContainText('SSH: coder.my-workspace');
+	await expect(mockup.locator('[data-vsc-term]')).toContainText('ubuntu@workspace');
+});

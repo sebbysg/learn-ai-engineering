@@ -1,0 +1,294 @@
+<section class="ix m01-vsc" data-vsc-mockup aria-labelledby="vsc-mockup-title">
+	<p class="ix-kicker">Interactive window anatomy</p>
+	<h3 id="vsc-mockup-title">Where is this VS Code window actually running?</h3>
+	<p class="ix-help">
+		Switch the connection target below. Notice that the editor UI always runs on Windows, while the <strong>bottom-left badge</strong>, files, extensions, and integrated terminal move to the target machine.
+	</p>
+
+	<div class="m01-vsc-tabs" role="group" aria-label="Select VS Code target">
+		<button type="button" data-vsc-target="win" aria-pressed="false">Windows (Local)</button>
+		<button type="button" data-vsc-target="wsl" aria-pressed="true">WSL: Ubuntu</button>
+		<button type="button" data-vsc-target="ssh" aria-pressed="false">SSH: coder.my-workspace</button>
+	</div>
+
+	<div class="m01-vsc-frame" data-vsc-frame data-mode="wsl">
+		<div class="vsc-titlebar">
+			<span class="vsc-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+			<span class="vsc-win-title" data-vsc-title>demo — Visual Studio Code [WSL: Ubuntu]</span>
+			<span class="vsc-ui-tag">UI on Windows</span>
+		</div>
+
+		<div class="vsc-body">
+			<div class="vsc-sidebar">
+				<span class="vsc-pane-label">EXPLORER</span>
+				<code class="vsc-folder" data-vsc-folder>/home/you/projects/demo</code>
+				<ul class="vsc-files">
+					<li>main.py</li>
+					<li>data.csv</li>
+				</ul>
+				<span class="vsc-pane-label">EXTENSIONS HOST</span>
+				<span class="vsc-ext" data-vsc-ext>Installed in WSL: Ubuntu</span>
+			</div>
+
+			<div class="vsc-main">
+				<div class="vsc-editor">
+					<span class="vsc-pane-label">EDITOR · main.py</span>
+					<p class="vsc-explain" data-vsc-explain>
+						Files live inside Ubuntu’s Linux filesystem. Running Python here uses your Ubuntu environment.
+					</p>
+				</div>
+				<div class="vsc-terminal">
+					<span class="vsc-pane-label">INTEGRATED TERMINAL</span>
+					<pre class="vsc-term-pre"><code data-vsc-term>you@YOUR-PC:~/projects/demo$ pwd
+/home/you/projects/demo</code></pre>
+				</div>
+			</div>
+		</div>
+
+		<div class="vsc-statusbar">
+			<span class="vsc-remote-pill" data-vsc-pill>&gt;&lt; WSL: Ubuntu</span>
+			<span class="vsc-status-note" data-vsc-status>Check this bottom-left badge before installing extensions or running commands.</span>
+		</div>
+	</div>
+</section>
+
+<style>
+	.m01-vsc-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 0.7rem 0 0.9rem;
+	}
+	.m01-vsc-tabs button {
+		height: auto;
+		padding: 0.38rem 0.75rem;
+		font-size: 0.84rem;
+		margin-top: 0;
+	}
+	.m01-vsc-tabs button[aria-pressed='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m01-vsc-tabs button[aria-pressed='true'] {
+		color: #072220;
+	}
+	.m01-vsc-frame {
+		border-radius: 0.7rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		overflow: hidden;
+		box-shadow: var(--lae-shadow-sm);
+	}
+	.vsc-titlebar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding: 0.45rem 0.75rem;
+		background: var(--sl-color-bg-nav);
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+		font-size: 0.78rem;
+	}
+	.vsc-dots {
+		display: inline-flex;
+		gap: 0.3rem;
+	}
+	.vsc-dots i {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 999px;
+		background: var(--sl-color-gray-4);
+		display: block;
+		margin-top: 0 !important;
+	}
+	.vsc-win-title {
+		font-weight: 600;
+		color: var(--sl-color-white);
+		margin-top: 0;
+	}
+	.vsc-ui-tag {
+		padding: 0.08rem 0.45rem;
+		border-radius: 999px;
+		font-size: 0.7rem;
+		font-weight: 700;
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-hairline-light);
+		color: var(--sl-color-gray-2);
+		margin-top: 0;
+	}
+	.vsc-body {
+		display: grid;
+		grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr);
+	}
+	.vsc-sidebar {
+		padding: 0.7rem;
+		border-right: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		display: grid;
+		gap: 0.4rem;
+		align-content: start;
+	}
+	.vsc-pane-label {
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		color: var(--sl-color-gray-2);
+	}
+	.vsc-folder {
+		font-size: 0.76rem;
+		word-break: break-all;
+	}
+	.vsc-files {
+		list-style: none;
+		margin: 0 0 0.45rem;
+		padding: 0;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		color: var(--sl-color-gray-2);
+	}
+	.vsc-files li {
+		margin: 0.15rem 0;
+	}
+	.vsc-ext {
+		font-size: 0.78rem;
+		font-weight: 600;
+		padding: 0.25rem 0.45rem;
+		border-radius: 0.4rem;
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-hairline-light);
+	}
+	.vsc-main {
+		display: grid;
+		grid-template-rows: 1fr auto;
+		margin-top: 0;
+	}
+	.vsc-editor {
+		padding: 0.75rem 0.9rem;
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+	}
+	.vsc-explain {
+		margin: 0.35rem 0 0;
+		font-size: 0.88rem;
+		line-height: 1.5;
+		color: var(--sl-color-white);
+	}
+	.vsc-terminal {
+		padding: 0.65rem 0.9rem;
+		margin-top: 0;
+	}
+	.vsc-term-pre {
+		margin: 0.35rem 0 0 !important;
+		padding: 0.5rem 0.65rem !important;
+		border-radius: 0.45rem !important;
+		font-size: 0.8rem;
+		background: var(--sl-color-bg-nav) !important;
+		border: 1px solid var(--sl-color-hairline-light) !important;
+		overflow-x: auto;
+	}
+	.vsc-statusbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.35rem 0.65rem;
+		border-top: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		font-size: 0.78rem;
+	}
+	.vsc-remote-pill {
+		padding: 0.18rem 0.6rem;
+		border-radius: 0.35rem;
+		font-weight: 700;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		background: var(--sl-color-accent);
+		color: #ffffff;
+		transition: background-color 180ms var(--lae-ease);
+	}
+	:root[data-theme='dark'] .vsc-remote-pill {
+		color: #072220;
+	}
+	.m01-vsc-frame[data-mode='win'] .vsc-remote-pill {
+		background: var(--lae-blue);
+		color: #ffffff;
+	}
+	.m01-vsc-frame[data-mode='ssh'] .vsc-remote-pill {
+		background: var(--lae-warm);
+		color: #ffffff;
+	}
+	.vsc-status-note {
+		color: var(--sl-color-gray-2);
+		margin-top: 0;
+	}
+	@media (max-width: 44rem) {
+		.vsc-body {
+			grid-template-columns: 1fr;
+		}
+		.vsc-sidebar {
+			border-right: 0;
+			border-bottom: 1px solid var(--sl-color-hairline-light);
+		}
+	}
+</style>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-vsc-mockup]');
+	if (root && root.dataset.ready !== 'true') {
+		root.dataset.ready = 'true';
+		const frame = root.querySelector<HTMLElement>('[data-vsc-frame]');
+		const title = root.querySelector('[data-vsc-title]');
+		const folder = root.querySelector('[data-vsc-folder]');
+		const ext = root.querySelector('[data-vsc-ext]');
+		const explain = root.querySelector('[data-vsc-explain]');
+		const term = root.querySelector('[data-vsc-term]');
+		const pill = root.querySelector('[data-vsc-pill]');
+		const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-vsc-target]')];
+
+		const modes = {
+			win: {
+				title: 'demo — Visual Studio Code (Local Windows)',
+				folder: 'C:\\Users\\you\\demo',
+				ext: 'Local Windows extensions only',
+				explain: 'Still on Windows! If you meant to work in Linux, run "code ." from Ubuntu instead.',
+				term: 'PS C:\\Users\\you\\demo> pwd\nC:\\Users\\you\\demo',
+				pill: '>< Local (Windows)',
+			},
+			wsl: {
+				title: 'demo — Visual Studio Code [WSL: Ubuntu]',
+				folder: '/home/you/projects/demo',
+				ext: 'Installed in WSL: Ubuntu',
+				explain: 'Connected to Ubuntu on your laptop. Install Python/Jupyter extensions in WSL: Ubuntu so they run here.',
+				term: 'you@YOUR-PC:~/projects/demo$ pwd\n/home/you/projects/demo',
+				pill: '>< WSL: Ubuntu',
+			},
+			ssh: {
+				title: 'demo — Visual Studio Code [SSH: coder.my-workspace]',
+				folder: '/home/ubuntu/demo',
+				ext: 'Installed on SSH: coder.my-workspace',
+				explain: 'Connected to a separate remote Linux machine. Drag-and-drop into Explorer uploads files straight to the workspace.',
+				term: 'ubuntu@workspace:~/demo$ pwd\n/home/ubuntu/demo',
+				pill: '>< SSH: coder.my-workspace',
+			},
+		};
+
+		const apply = (mode: 'win' | 'wsl' | 'ssh') => {
+			const m = modes[mode];
+			if (frame) frame.dataset.mode = mode;
+			if (title) title.textContent = m.title;
+			if (folder) folder.textContent = m.folder;
+			if (ext) ext.textContent = m.ext;
+			if (explain) explain.textContent = m.explain;
+			if (term) term.textContent = m.term;
+			if (pill) pill.textContent = m.pill;
+			tabs.forEach((btn) => btn.setAttribute('aria-pressed', btn.dataset.vscTarget === mode ? 'true' : 'false'));
+		};
+
+		tabs.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const t = btn.dataset.vscTarget;
+				if (t === 'win' || t === 'wsl' || t === 'ssh') apply(t);
+			});
+		});
+		apply('wsl');
+	}
+</script>
