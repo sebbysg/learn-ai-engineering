@@ -1,0 +1,106 @@
+---
+title: Agent platform
+description: Run planned tasks in a sandbox, check permissions, save checkpoints, and keep a trace of long jobs.
+sidebar:
+  order: 18
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+A person asks for a task that takes many steps: change a repository, prepare a report, or run a workflow. The agent plans a step, asks for permission when the step is sensitive, runs the step in a sandbox, and saves progress. A long task may pause and resume. If it fails, a person should be able to see what ran.
+
+A sandbox is an isolated environment with a time limit, a memory limit, and no access to the host’s long-lived credentials. A checkpoint is a saved state that lets the task continue after a pause or a crash. Observability is the trace of plans, tool calls, permissions, and results.
+
+## Requirements
+
+Functional requirements:
+
+- Accept a task and break it into steps.
+- Run code or tools inside a sandbox, not on the host.
+- Ask for permission before a step that writes, deletes, or uses a secret.
+- Save a checkpoint after each successful step.
+- Resume a paused task from the last checkpoint.
+- Show a trace of each step, including failures.
+
+Non-functional requirements:
+
+- A sandbox has a time limit and a resource limit. A stuck step is stopped.
+- The sandbox receives only the short-lived access the current step needs.
+- A retry of a completed step must not apply the same write twice.
+- A task that exceeds its step budget stops and reports why.
+
+## Back-of-envelope numbers
+
+Suppose 5,000 tasks a day, and each task takes 12 steps. That is 60,000 steps. If a step holds a sandbox for 20 seconds, the average concurrent sandbox count is small, but a peak of 10 task starts a second can fill the pool. Model calls are one per step, so 60,000 calls a day. The scarce resource is often the sandbox pool, not the planner.
+
+<CapacityEstimator />
+
+Set daily users to 5,000 and requests per user to 12 if each request is one step. Tokens per request can stand for one planning call.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/agent-platform.html" title="Agent platform architecture" />
+
+## One task step
+
+<Stepper
+	id="agent-walk"
+	title="Running one step of a long task"
+	help="A step runs only after the permission check. Progress is saved before the next plan."
+	steps={[
+		{ title: 'Plan', body: 'The planner reads the task, the last checkpoint, and the trace, then proposes one step.' },
+		{ title: 'Permit', body: 'A read inside the sandbox may proceed. A write, a delete, or a secret use waits for permission.' },
+		{ title: 'Run', body: 'The sandbox runs the step with a time limit and no host credentials.' },
+		{ title: 'Checkpoint', body: 'On success, the platform saves the result and the step id, so a retry can skip a finished write.' },
+		{ title: 'Trace', body: 'The plan, the permission decision, the sandbox result, and the duration are recorded.' },
+		{ title: 'Continue or stop', body: 'The planner takes the next step, or stops because the task is done, blocked, or over budget.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked peak is about 10 task starts a second. The sandbox pool is the first part to struggle, because each running step holds a sandbox.
+
+<LoadBreak
+	id="load-agent"
+	baseQps={10}
+	parts={[
+		{ name: 'the task API', capacity: 300, fix: 'accept the task quickly and queue the steps' },
+		{ name: 'the planner model', capacity: 60, fix: 'raise planner capacity and keep each planning prompt short' },
+		{ name: 'the sandbox pool', capacity: 35, fix: 'add sandbox capacity and stop steps that exceed their time limit' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| A sandbox per step | A failed step cannot touch the host | Startup time and a pool to size |
+| Ask before sensitive steps | Fewer unwanted writes | The task waits for a person |
+| Checkpoints after each step | A crash can resume | More storage, and care with duplicate writes |
+| A full trace | A person can see what happened | Logs that may contain task data and need access control |
+
+## Common mistakes
+
+- Running the agent’s commands on the same machine that holds production credentials.
+- Giving the sandbox a long-lived key “for convenience”.
+- Retrying a write with no step id, so the write happens twice.
+- Letting a loop continue with no step budget.
+- Keeping no trace, so a failed task cannot be explained.
+
+## Building blocks and AI systems
+
+This design uses a queue, a sandbox, a permission check, and a log. A coding agent and a workflow agent share the same needs: limited execution, saved progress, and a record of each action.
+
+## Further reading
+
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Docker Engine security](https://docs.docker.com/engine/security/)
+- [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
+
+Next: [Multi-tenant AI SaaS](/system-design/multi-tenant-saas/).

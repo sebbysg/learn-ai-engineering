@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Multi-tenant AI service: isolate data, keys, quotas, and usage",
+    "locale": "en",
+    "output": "multi-tenant-saas.html",
+    "quality_profile": "standard"
+  },
+  "layout": { "mode": "grid" },
+  "components": [
+    { "id": "tenant", "type": "frontend", "label": "Tenant app", "sublabel": "Signed request", "row": 0, "col": 0 },
+    { "id": "gateway", "type": "backend", "label": "Gateway", "sublabel": "Identify tenant", "row": 0, "col": 1 },
+    { "id": "quota", "type": "security", "label": "Quota", "sublabel": "Per tenant limit", "row": 0, "col": 2 },
+    { "id": "data", "type": "database", "label": "Tenant data", "sublabel": "Separate keys", "row": 1, "col": 0 },
+    { "id": "pool", "type": "backend", "label": "Model pool", "sublabel": "Shared capacity", "row": 1, "col": 1 },
+    { "id": "bill", "type": "database", "label": "Usage ledger", "sublabel": "Eval and billing", "row": 1, "col": 2 }
+  ],
+  "connections": [
+    { "id": "c1", "from": "tenant", "to": "gateway", "label": "Request" },
+    { "id": "c2", "from": "gateway", "to": "quota", "label": "Tenant id" },
+    { "id": "c3", "from": "quota", "to": "data", "label": "Read own data" },
+    { "id": "c4", "from": "data", "to": "pool", "label": "Prompt context" },
+    { "id": "c5", "from": "pool", "to": "bill", "label": "Tokens and result" },
+    { "id": "c6", "from": "pool", "to": "tenant", "label": "Answer" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Read the arrows", "items": ["A tenant id on the request is not enough. Every store read must use that tenant’s boundary."] }
+  ]
+}

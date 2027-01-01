@@ -1,0 +1,107 @@
+---
+title: Enterprise RAG knowledge assistant
+description: Ingest documents, retrieve only what the reader may open, and answer with citations that stay fresh.
+sidebar:
+  order: 13
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+People ask questions about internal documents. The assistant must find the relevant passages, answer from those passages, and show where the answer came from. A document the reader is not allowed to open must not appear in the answer, the citations, or the logs that other people can read.
+
+Ingestion turns files into searchable chunks. Hybrid retrieval searches both the words and the meaning. Reranking puts the best passages first. Freshness means a replaced policy is not still quoted a week later. An eval is a fixed set of questions with expected sources, run before a change ships.
+
+## Requirements
+
+Functional requirements:
+
+- Ingest documents, split them into chunks, and store who may read each document.
+- Answer a question from retrieved passages, and cite those passages.
+- Search by keywords and by meaning, then rerank the combined list.
+- Remove or replace a document’s chunks when the source file changes or is deleted.
+- Refuse to answer from a passage the asker cannot open.
+
+Non-functional requirements:
+
+- The answer should start within a few seconds. Retrieval is a small part of that wait. The model call is the large part.
+- Access checks happen before retrieval results are sent to the model, not after the answer is written.
+- A stale index is a defect. The lag from a published change to a searchable chunk should be stated and measured.
+- Quality is judged by retrieval hits, citation support, and refusal on unanswerable questions, not by fluent wording alone.
+
+## Back-of-envelope numbers
+
+Suppose 50,000 people each ask 4 questions on a working day. That is 200,000 questions, about 7 a second across a 8-hour day, and a peak near 25 a second. If each question sends 6 passages of about 500 tokens to the model, one question uses about 3,000 input tokens plus the answer. At 200,000 questions, that is hundreds of millions of tokens a day. Cost and model capacity dominate storage.
+
+A corpus of 2 million chunks at a few kilobytes each is several gigabytes of text, plus the vector index. The index is not the first thing that runs out. The model quota is.
+
+<CapacityEstimator />
+
+Try 50,000 daily users, 4 requests each, and set tokens per request to about 3,500. The estimator then shows a rough daily token cost. Bytes stored per request can stand for the logged question and citations.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/enterprise-rag.html" title="Enterprise RAG architecture" />
+
+## One question
+
+<Stepper
+	id="rag-walk"
+	title="Answering one question"
+	help="Ingestion happened earlier. This walkthrough is the live question."
+	steps={[
+		{ title: 'Ask', body: 'The assistant receives the question and the reader’s identity.' },
+		{ title: 'Filter', body: 'The access filter limits search to documents this reader may open.' },
+		{ title: 'Retrieve', body: 'Keyword search and vector search each return candidates. The lists are merged.' },
+		{ title: 'Rerank', body: 'A reranker scores the merged passages and keeps a short list.' },
+		{ title: 'Answer', body: 'The model writes an answer from those passages and cites them. If the passages do not support an answer, it says so.' },
+		{ title: 'Log', body: 'The question, the cited chunk ids, and the reader id are logged. The log does not store passages the reader could not open.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked peak is about 25 questions a second. The answer model is the first part to struggle.
+
+<LoadBreak
+	id="load-rag"
+	baseQps={25}
+	parts={[
+		{ name: 'the hybrid index', capacity: 800, fix: 'add index replicas and keep the candidate list short' },
+		{ name: 'the reranker', capacity: 200, fix: 'rerank fewer passages, or add reranker capacity' },
+		{ name: 'the answer model', capacity: 80, fix: 'raise the model quota, shorten the context, or queue non-urgent questions' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Hybrid retrieval | Hits for both exact names and paraphrases | Two indexes to keep fresh |
+| Filter before the model | A reader cannot be shown a forbidden passage | The index must store access data with each chunk |
+| Short reranked context | Lower cost and a faster answer | A useful passage can be dropped |
+| Frequent re-ingestion | Fresher answers | More indexing work, and a brief window of mixed versions |
+
+## Common mistakes
+
+- Retrieving first and hoping the model will hide a forbidden passage.
+- Citing a document without checking that the cited chunk was in the retrieved set.
+- Leaving deleted files in the index.
+- Judging the assistant only by whether the answer sounds confident.
+- Sending the whole document to the model when a few chunks would do.
+
+## Building blocks and AI systems
+
+This design uses an index, an access check, a model, and an eval set. The same access rule applies to any assistant that reads private files: permission is a retrieval constraint, not a sentence in the prompt.
+
+## Further reading
+
+- [Retrieval-augmented generation paper](https://arxiv.org/abs/2005.11401)
+- [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
+- [Lost in the Middle](https://arxiv.org/abs/2307.03172)
+
+Next: [Customer support agent](/system-design/support-agent/).

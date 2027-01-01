@@ -230,4 +230,123 @@ export const quizzesSystemDesign: LessonQuiz[] = [
 			['c', 'Live inputs, or the link between inputs and labels, moving away from the training data', 'The model can still answer while the answers get worse.'],
 		]),
 	]),
+	q('system-design/enterprise-rag', 'Enterprise RAG knowledge assistant', [
+		choice('sd-rag-1', 'When must a document access check happen?', 'a', [
+			['a', 'Before retrieved passages are sent to the model', 'A forbidden passage should never reach the answer step.'],
+			['b', 'Only after the answer is written', 'Hiding a passage after the model saw it is too late.'],
+			['c', 'Only when a person opens the citation', 'The answer itself must not use a forbidden passage.'],
+		]),
+		choice('sd-rag-2', 'Why use hybrid retrieval?', 'b', [
+			['a', 'Vector search cannot find any document', 'Vector search finds related meaning. Keywords catch exact names.'],
+			['b', 'Keyword search and meaning search catch different useful passages', 'The two lists are merged, then reranked.'],
+			['c', 'Hybrid retrieval removes the need for citations', 'Citations are still required.'],
+		]),
+		choice('sd-rag-3', 'What should happen when a source file is deleted?', 'c', [
+			['a', 'Leave the chunks until the next full rebuild next year', 'A deleted file should stop being retrieved.'],
+			['b', 'Keep the chunks if the answer sounds fluent', 'Fluency does not replace freshness.'],
+			['c', 'Remove or replace that document’s chunks in the index', 'Freshness includes deletion.'],
+		]),
+	]),
+	q('system-design/support-agent', 'Customer support agent', [
+		choice('sd-sup-1', 'What must a support tool check before it changes an order?', 'a', [
+			['a', 'That the order belongs to this customer', 'An order id typed by the customer is not enough.'],
+			['b', 'That the model sounded confident', 'Confidence is not an ownership check.'],
+			['c', 'That the human queue is empty', 'Ownership is required even when a person is free.'],
+		]),
+		choice('sd-sup-2', 'Why is a high deflection rate not enough?', 'b', [
+			['a', 'Deflection cannot be counted', 'It can. It is just incomplete.'],
+			['b', 'Customers may return because the answer was wrong', 'Repeat contact and escalation reasons matter too.'],
+			['c', 'Every chat must go to a person', 'Some chats can be resolved by the agent.'],
+		]),
+		choice('sd-sup-3', 'What should the agent do after too many steps?', 'c', [
+			['a', 'Keep looping until the customer leaves', 'A loop is a failure.'],
+			['b', 'Call a write tool with no confirmation', 'A stuck agent should not gain extra power.'],
+			['c', 'Stop and escalate or report that it is stuck', 'A step limit ends the loop.'],
+		]),
+	]),
+	q('system-design/llm-gateway', 'LLM gateway', [
+		choice('sd-gw-1', 'Why should product apps call models through a gateway?', 'a', [
+			['a', 'Keys, limits, cost, and redaction can be enforced in one place', 'Each app calling a provider directly drifts apart.'],
+			['b', 'A gateway removes the need for a provider', 'The gateway still calls a provider.'],
+			['c', 'A gateway makes every answer correct', 'It controls the call. It does not guarantee the answer.'],
+		]),
+		choice('sd-gw-2', 'What must a cached model answer include in its key?', 'b', [
+			['a', 'Only the first word of the prompt', 'That would mix unrelated answers.'],
+			['b', 'The caller’s boundary, such as the app or tenant', 'Otherwise one user can receive another user’s answer.'],
+			['c', 'The provider’s secret key', 'The secret stays in the gateway, not in the cache key.'],
+		]),
+		choice('sd-gw-3', 'What should a fallback record?', 'c', [
+			['a', 'Nothing, if the user received any answer', 'The answering model can change quality and cost.'],
+			['b', 'Only the original provider, even if it failed', 'The provider that actually answered matters.'],
+			['c', 'Which provider or model answered, and the cost', 'A silent fallback hides a quality change.'],
+		]),
+	]),
+	q('system-design/document-processing', 'Document processing pipeline', [
+		choice('sd-doc-1', 'When may extracted fields be stored as accepted?', 'a', [
+			['a', 'After validation passes, or after a person corrects them', 'A failed check must not look confirmed.'],
+			['b', 'As soon as OCR returns any text', 'OCR text can be wrong.'],
+			['c', 'Before the page image is stored', 'Review needs the page.'],
+		]),
+		choice('sd-doc-2', 'What should a review item include?', 'b', [
+			['a', 'Only the file name', 'A reviewer needs to see the page and the proposed fields.'],
+			['b', 'The page image, the proposed fields, and the reason for review', 'The person is correcting a specific failure.'],
+			['c', 'A request to upload the file again', 'The pipeline already has the file.'],
+		]),
+		choice('sd-doc-3', 'What should a retry of the same file do?', 'c', [
+			['a', 'Create a second accepted record', 'The same document should not be stored twice.'],
+			['b', 'Skip validation the second time', 'A retry still needs the check.'],
+			['c', 'Reuse the existing job or record instead of duplicating it', 'Reprocessing must be idempotent.'],
+		]),
+	]),
+	q('system-design/voice-assistant', 'Real-time voice assistant', [
+		choice('sd-voice-1', 'What is the latency budget for a spoken turn?', 'a', [
+			['a', 'The wait from the end of speech to the first reply audio', 'That silence is what the person feels.'],
+			['b', 'The time to train the speech model', 'Training is offline.'],
+			['c', 'The length of the full written answer', 'Playback can start before the full answer exists.'],
+		]),
+		choice('sd-voice-2', 'What is barge-in?', 'b', [
+			['a', 'The assistant speaking louder', 'Volume is not the point.'],
+			['b', 'The person starts talking and the assistant stops playback', 'The unfinished reply is cancelled.'],
+			['c', 'A second model rewriting the transcript', 'That is not barge-in.'],
+		]),
+		choice('sd-voice-3', 'Why not treat a partial transcript as final?', 'c', [
+			['a', 'Partial transcripts are always empty', 'They contain words that may still be revised.'],
+			['b', 'The model cannot read text', 'The model can. The text may still change.'],
+			['c', 'Speech-to-text may revise the words before the turn ends', 'The model should wait for the final transcript.'],
+		]),
+	]),
+	q('system-design/agent-platform', 'Agent platform', [
+		choice('sd-agent-1', 'What should a sandbox not hold?', 'a', [
+			['a', 'The host’s long-lived credentials', 'A step should get only the short-lived access it needs.'],
+			['b', 'A time limit', 'A time limit belongs in the sandbox.'],
+			['c', 'The current step’s input', 'The step needs its input.'],
+		]),
+		choice('sd-agent-2', 'Why save a checkpoint after each successful step?', 'b', [
+			['a', 'Checkpoints replace the need for a trace', 'The trace is still needed to explain the task.'],
+			['b', 'A paused or crashed task can resume without repeating finished writes', 'The step id lets a retry skip completed work.'],
+			['c', 'A checkpoint lets the sandbox skip the permission check', 'Permission still applies to the next step.'],
+		]),
+		choice('sd-agent-3', 'What should happen when a task exceeds its step budget?', 'c', [
+			['a', 'Start the loop again from the first step', 'That can repeat writes.'],
+			['b', 'Drop the trace', 'The failure needs a record.'],
+			['c', 'Stop and report why', 'A budget is a stop condition.'],
+		]),
+	]),
+	q('system-design/multi-tenant-saas', 'Multi-tenant AI SaaS', [
+		choice('sd-ten-1', 'Where should the tenant id come from?', 'a', [
+			['a', 'A credential the caller cannot use to claim another tenant', 'A tenant id in the request body can be forged.'],
+			['b', 'Whatever tenant name the request body contains', 'The body is not proof of identity.'],
+			['c', 'The model’s guess from the prompt', 'Identity is not a model task.'],
+		]),
+		choice('sd-ten-2', 'What is a noisy neighbour?', 'b', [
+			['a', 'A tenant whose eval score is public', 'That is a reporting choice.'],
+			['b', 'One tenant’s burst slowing the shared pool for others', 'Quotas and reserved capacity limit that.'],
+			['c', 'A cache that stores only one tenant', 'A per-tenant cache is isolation, not noise.'],
+		]),
+		choice('sd-ten-3', 'What must a cache key include?', 'c', [
+			['a', 'Only the prompt text', 'Two tenants can send the same prompt.'],
+			['b', 'The shared model name alone', 'The model name does not separate tenants.'],
+			['c', 'The tenant boundary, so one tenant cannot read another’s cached answer', 'Isolation includes the cache.'],
+		]),
+	]),
 ];

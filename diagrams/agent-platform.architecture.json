@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Agent platform: plan, check permission, run in a sandbox, and checkpoint",
+    "locale": "en",
+    "output": "agent-platform.html",
+    "quality_profile": "standard"
+  },
+  "layout": { "mode": "grid" },
+  "components": [
+    { "id": "user", "type": "frontend", "label": "User", "sublabel": "Starts a task", "row": 0, "col": 0 },
+    { "id": "planner", "type": "backend", "label": "Planner", "sublabel": "Next step", "row": 0, "col": 1 },
+    { "id": "permit", "type": "security", "label": "Permissions", "sublabel": "Allow or ask", "row": 0, "col": 2 },
+    { "id": "sandbox", "type": "backend", "label": "Sandbox", "sublabel": "Isolated run", "row": 1, "col": 2 },
+    { "id": "check", "type": "database", "label": "Checkpoints", "sublabel": "Resume later", "row": 1, "col": 1 },
+    { "id": "trace", "type": "database", "label": "Trace log", "sublabel": "What ran", "row": 1, "col": 0 }
+  ],
+  "connections": [
+    { "id": "c1", "from": "user", "to": "planner", "label": "Task" },
+    { "id": "c2", "from": "planner", "to": "permit", "label": "Proposed action" },
+    { "id": "c3", "from": "permit", "to": "sandbox", "label": "Allowed" },
+    { "id": "c4", "from": "sandbox", "to": "check", "label": "Save progress" },
+    { "id": "c5", "from": "sandbox", "to": "trace", "label": "Record step" },
+    { "id": "c6", "from": "check", "to": "planner", "label": "Resume" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Read the arrows", "items": ["The sandbox does not hold the user’s long-lived credentials."] }
+  ]
+}

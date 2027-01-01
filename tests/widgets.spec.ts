@@ -284,6 +284,42 @@ test('system design index groups classic and data and ML case studies', async ({
 	await expect(page.locator('[data-lesson-times]')).toContainText('ML platform');
 });
 
+test('LLM and AI case studies show the estimator, diagram, and 10x widget', async ({ page }) => {
+	const pages = [
+		{ route: '/system-design/enterprise-rag/', diagram: /\/diagrams\/enterprise-rag\.html/, load: 'load-rag', broken: 'the answer model is the first part over capacity' },
+		{ route: '/system-design/support-agent/', diagram: /\/diagrams\/support-agent\.html/, load: 'load-support', broken: 'the agent model is the first part over capacity' },
+		{ route: '/system-design/llm-gateway/', diagram: /\/diagrams\/llm-gateway\.html/, load: 'load-gateway', broken: 'the provider quota is the first part over capacity' },
+		{ route: '/system-design/document-processing/', diagram: /\/diagrams\/document-processing\.html/, load: 'load-docs', broken: 'the field extractor is the first part over capacity' },
+		{ route: '/system-design/voice-assistant/', diagram: /\/diagrams\/voice-assistant\.html/, load: 'load-voice', broken: 'the answer model is the first part over capacity' },
+		{ route: '/system-design/agent-platform/', diagram: /\/diagrams\/agent-platform\.html/, load: 'load-agent', broken: 'the sandbox pool is the first part over capacity' },
+		{ route: '/system-design/multi-tenant-saas/', diagram: /\/diagrams\/multi-tenant-saas\.html/, load: 'load-tenant', broken: 'the shared model pool is the first part over capacity' },
+	];
+	for (const item of pages) {
+		await page.goto(item.route);
+		await expect(page.locator('[data-diagram-frame] iframe')).toHaveAttribute('src', item.diagram);
+		await expect(page.locator('[data-explorable="capacity"]')).toBeVisible();
+		await expect(page.locator('[data-time-estimate]')).toContainText('Read');
+		await expect(page.locator('[data-read-aloud]')).toBeVisible();
+		await expect(page.locator('.time-badge').first()).toBeVisible();
+		await expect(page.locator('[data-quiz]')).toBeVisible();
+		await changed(page, `[data-explorable="${item.load}"]`, async () => {
+			await page.locator(`[data-explorable="${item.load}"] [data-load-slider]`).fill('10');
+			await page.locator(`[data-explorable="${item.load}"] [data-load-slider]`).dispatchEvent('input');
+		});
+		await expect(page.locator(`[data-explorable="${item.load}"] [data-load-result]`)).toContainText(item.broken);
+	}
+});
+
+test('system design index groups LLM and AI case studies', async ({ page }) => {
+	await page.goto('/system-design/');
+	const main = page.locator('main');
+	await expect(main.getByRole('heading', { name: 'LLM and AI systems' })).toBeVisible();
+	await expect(main.getByRole('link', { name: 'Enterprise RAG knowledge assistant' }).first()).toBeVisible();
+	await expect(main.getByRole('link', { name: 'Multi-tenant AI SaaS' }).first()).toBeVisible();
+	await expect(page.locator('[data-lesson-times]')).toContainText('Enterprise RAG knowledge assistant');
+	await expect(page.locator('[data-lesson-times]')).toContainText('Multi-tenant AI SaaS');
+});
+
 test('each case study page has a diagram, walkthrough, and load widget', async ({ page }) => {
 	const pages = [
 		'/system-design/chat/',
@@ -297,6 +333,13 @@ test('each case study page has a diagram, walkthrough, and load widget', async (
 		'/system-design/fraud-detection/',
 		'/system-design/data-pipelines-feature-store/',
 		'/system-design/ml-platform/',
+		'/system-design/enterprise-rag/',
+		'/system-design/support-agent/',
+		'/system-design/llm-gateway/',
+		'/system-design/document-processing/',
+		'/system-design/voice-assistant/',
+		'/system-design/agent-platform/',
+		'/system-design/multi-tenant-saas/',
 	];
 	for (const route of pages) {
 		await page.goto(route);

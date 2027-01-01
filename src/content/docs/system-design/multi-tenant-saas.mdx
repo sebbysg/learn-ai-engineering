@@ -1,0 +1,105 @@
+---
+title: Multi-tenant AI SaaS
+description: Keep each tenant’s data, keys, quotas, evaluations, and bills separate on shared model capacity.
+sidebar:
+  order: 19
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+Many customer organisations use the same AI product. Each tenant must see only its own data, use its own keys where required, and stay inside its quota. Shared model capacity is cheaper than a private cluster for every tenant, but one busy tenant can slow the others. That is a noisy neighbour. Each tenant also needs its own evaluation results and its own bill.
+
+Isolation means a request for tenant A cannot read tenant B’s documents, cache entries, logs, or usage. A quota is a limit on requests, tokens, or concurrent jobs. Billing turns measured usage into a charge.
+
+## Requirements
+
+Functional requirements:
+
+- Identify the tenant on every request, from a credential the tenant cannot forge for another tenant.
+- Read and write only that tenant’s data, indexes, and caches.
+- Store provider keys per tenant when the tenant brings its own key.
+- Enforce a quota per tenant.
+- Record usage, evaluation results, and charges per tenant.
+
+Non-functional requirements:
+
+- A missing or mismatched tenant id fails closed. The request is refused.
+- One tenant’s burst must not exhaust the shared pool for everyone else.
+- Evaluation sets and quality reports are separated by tenant.
+- A bill can be explained from the usage ledger: requests, tokens, and time.
+
+## Back-of-envelope numbers
+
+Suppose 400 tenants, and together they send 3 million requests a day. That is about 35 a second on average, and a peak near 120 a second. If one large tenant can send half the peak, the other tenants feel it unless the quota and the scheduler reserve capacity. At 1,500 tokens a request, the day uses about 4.5 billion tokens. The shared model pool is the expensive part. The tenant directory is small.
+
+<CapacityEstimator />
+
+Set the inputs so daily requests are about 3 million, and set tokens per request to 1,500. The daily cost is the shared bill. The ledger still has to split that cost by tenant.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/multi-tenant-saas.html" title="Multi-tenant AI architecture" />
+
+## One tenant request
+
+<Stepper
+	id="tenant-walk"
+	title="Serving one tenant request"
+	help="The tenant boundary is checked before data is read and again before usage is recorded."
+	steps={[
+		{ title: 'Identify', body: 'The gateway reads the tenant from the credential. A missing tenant is refused.' },
+		{ title: 'Quota', body: 'The tenant’s request and token limits are checked. Over the limit, the call is refused without using the model pool.' },
+		{ title: 'Read', body: 'Retrieval and cache lookups use that tenant’s store and that tenant’s cache key.' },
+		{ title: 'Run', body: 'The shared model pool runs the request, using the tenant’s key when the tenant supplied one.' },
+		{ title: 'Record', body: 'Tokens, latency, and the result status are written to that tenant’s usage ledger.' },
+		{ title: 'Report', body: 'Evaluation jobs and bills read the ledger and the tenant’s own eval set. They do not mix tenants.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked peak is about 120 requests a second. The shared model pool is the first part to struggle.
+
+<LoadBreak
+	id="load-tenant"
+	baseQps={120}
+	parts={[
+		{ name: 'the tenant gateway', capacity: 3000, fix: 'add gateway servers and keep tenant lookup cached' },
+		{ name: 'the quota service', capacity: 2000, fix: 'keep quota counters in a fast store and shard them by tenant' },
+		{ name: 'the shared model pool', capacity: 400, fix: 'add model capacity and reserve a share so one tenant cannot take the whole pool' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Shared model pool | Lower cost per tenant | Noisy neighbours unless quotas and reservations exist |
+| Separate data stores or strict keys | A clearer tenant boundary | More operational work than one shared table |
+| Per-tenant quotas | One burst cannot take every slot | A tenant can be refused while the pool still has spare capacity |
+| Per-tenant evals | Quality problems stay visible for that customer | More eval runs than one global score |
+
+## Common mistakes
+
+- Trusting a tenant id sent in the request body.
+- Caching answers without the tenant id in the cache key.
+- Measuring only global latency, so one tenant’s slowdown is hidden.
+- Billing from estimates instead of the usage ledger.
+- Running one eval set for all tenants and calling that a per-customer result.
+
+## Building blocks and AI systems
+
+This design uses identity, a quota, isolated stores, and a usage ledger. Any hosted AI product with more than one customer needs the same boundary on data, caches, keys, and bills.
+
+## Further reading
+
+- [OWASP Multi Tenant Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html)
+- [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+Back to [How to approach any system design](/system-design/).

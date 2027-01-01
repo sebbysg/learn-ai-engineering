@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Support agent: tools, guardrails, memory, and a path to a person",
+    "locale": "en",
+    "output": "support-agent.html",
+    "quality_profile": "standard"
+  },
+  "layout": { "mode": "grid" },
+  "components": [
+    { "id": "user", "type": "frontend", "label": "Customer", "sublabel": "Asks for help", "row": 0, "col": 0 },
+    { "id": "guard", "type": "security", "label": "Guardrails", "sublabel": "Block unsafe asks", "row": 0, "col": 1 },
+    { "id": "agent", "type": "backend", "label": "Agent", "sublabel": "Plans the next step", "row": 0, "col": 2 },
+    { "id": "memory", "type": "database", "label": "Memory", "sublabel": "This conversation", "row": 1, "col": 0 },
+    { "id": "tools", "type": "backend", "label": "Tools", "sublabel": "Orders and accounts", "row": 1, "col": 1 },
+    { "id": "human", "type": "external", "label": "Human queue", "sublabel": "Escalation", "row": 1, "col": 2 }
+  ],
+  "connections": [
+    { "id": "c1", "from": "user", "to": "guard", "label": "Message" },
+    { "id": "c2", "from": "guard", "to": "agent", "label": "Allowed" },
+    { "id": "c3", "from": "agent", "to": "memory", "label": "Read and write" },
+    { "id": "c4", "from": "agent", "to": "tools", "label": "Look up or change" },
+    { "id": "c5", "from": "agent", "to": "human", "label": "Escalate" },
+    { "id": "c6", "from": "agent", "to": "user", "label": "Reply" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Read the arrows", "items": ["A tool that changes an account needs a tighter check than a lookup."] }
+  ]
+}

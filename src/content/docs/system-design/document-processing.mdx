@@ -1,0 +1,103 @@
+---
+title: Document processing pipeline
+description: Read scans and PDFs, extract fields into a schema, validate them, and send uncertain pages to a person.
+sidebar:
+  order: 16
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+Invoices, forms, and letters arrive as PDFs or photos. The pipeline must read the page, find the fields, and write them into a fixed schema: supplier, date, total, and so on. OCR turns pixels into text. Layout detection finds tables, headings, and boxes. Validation checks types, required fields, and totals. A page with low confidence goes to a human review queue. Batch processing handles a nightly pile. Streaming handles a document as soon as it is uploaded.
+
+## Requirements
+
+Functional requirements:
+
+- Accept a PDF or an image and produce text plus layout regions.
+- Extract fields into a declared schema.
+- Validate types, required fields, and simple arithmetic such as line totals.
+- Send a failed or low-confidence document to a review queue.
+- Store the accepted record with a link to the source page.
+
+Non-functional requirements:
+
+- An uploaded document should enter processing within seconds. A nightly batch may finish within hours.
+- A field that fails validation must not be written as if it were confirmed.
+- The review queue needs the page image, the proposed fields, and the reason for review.
+- Reprocessing the same document must not create a second accepted record.
+
+## Back-of-envelope numbers
+
+Suppose 100,000 documents a day, and each document has 3 pages. That is 300,000 pages. Spread over a day, that is about 3.5 pages a second, with upload peaks near 15 documents a second. OCR is slower than a database write. If one worker reads 2 pages a second, the average load needs only a few workers, but the peak and the review queue set the real size.
+
+<CapacityEstimator />
+
+Treat daily users as documents, and requests per user as pages per document. Bytes stored per request can stand for the extracted record. Tokens matter only if a model reads the page text.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/document-processing.html" title="Document processing architecture" />
+
+## One document
+
+<Stepper
+	id="doc-walk"
+	title="Processing one uploaded invoice"
+	help="A document is accepted only after validation, or after a person corrects it."
+	steps={[
+		{ title: 'Upload', body: 'The file is stored, and a job is queued. The same file hash does not start a second job.' },
+		{ title: 'Read', body: 'OCR and layout detection produce text, tables, and page regions.' },
+		{ title: 'Extract', body: 'The extractor fills the schema: supplier, date, lines, and total.' },
+		{ title: 'Validate', body: 'Required fields, date format, and the sum of the lines are checked. A low confidence score also fails the automatic path.' },
+		{ title: 'Review or store', body: 'A pass writes the record. A failure opens a review item with the page and the proposed fields.' },
+		{ title: 'Correct', body: 'A person fixes the fields. The corrected record is stored, and the change is kept for later evaluation.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked peak is about 15 documents a second. The extractor is the first part to struggle if every page needs a model call.
+
+<LoadBreak
+	id="load-docs"
+	baseQps={15}
+	parts={[
+		{ name: 'the upload API', capacity: 400, fix: 'accept the file quickly and queue the slow work' },
+		{ name: 'the OCR workers', capacity: 80, fix: 'add OCR workers and keep page images bounded in size' },
+		{ name: 'the field extractor', capacity: 50, fix: 'add extractor capacity, or send only uncertain pages to the model' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| OCR plus layout | Tables and boxes stay attached to the text | More processing than plain text extraction |
+| A strict schema | Downstream systems receive predictable fields | A new document type needs a schema change |
+| Human review for low confidence | Fewer wrong records | A queue that must be staffed |
+| Nightly batch | Simple scheduling | Answers that wait until the next run |
+
+## Common mistakes
+
+- Writing extracted fields before validation.
+- Dropping the page image, so a reviewer cannot see what the model saw.
+- Treating OCR text as correct when the scan is skewed or faint.
+- Letting a retry create a second record for the same file.
+- Measuring only throughput, and never the review rate or the correction rate.
+
+## Building blocks and AI systems
+
+This design uses a queue, workers, a schema check, and a human review path. Any pipeline that turns files into records needs the same rule: an uncertain result waits, and a retry does not duplicate the record.
+
+## Further reading
+
+- [Tesseract OCR documentation](https://tesseract-ocr.github.io/)
+- [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+Next: [Real-time voice assistant](/system-design/voice-assistant/).
