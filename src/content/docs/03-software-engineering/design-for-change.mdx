@@ -6,6 +6,8 @@ sidebar:
 ---
 
 import Scenario from '../../../components/interactive/Scenario.astro';
+import EditCountExplorer from '../../../components/visuals/m03/EditCountExplorer.astro';
+import DependencyDirectionDiagram from '../../../components/visuals/m03/DependencyDirectionDiagram.astro';
 
 Software is never finished. It is changed. So the real cost of a design is the cost of the **next likely change**. Every idea on this page is a way of making that change local: one place to edit, one person to review it, and one test to show it worked.
 
@@ -38,6 +40,8 @@ class Loan:
 ```
 
 Three things improve at once. The rule has one home. Callers depend on behaviour, not on the dictionary key `"due"`. And `today` is passed in rather than read from the clock inside, so a test can check the boundary day exactly. That last point is a **seam** for testing.
+
+<EditCountExplorer />
 
 <Scenario
 	id="overdue-rule"
@@ -76,6 +80,8 @@ Three things improve at once. The rule has one home. Callers depend on behaviour
 | Subclass | A child relies on its parent's internal attributes | Composition, small base classes |
 | Temporal | `load()` must run before `summary()`, unenforced | `summary(load_loans(path))` makes the wrong order impossible |
 | Data | Plain values through parameters and returns | Usually the goal |
+
+<DependencyDirectionDiagram />
 
 ## Build it yourself
 

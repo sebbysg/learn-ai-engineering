@@ -1,0 +1,156 @@
+<section class="ix m03-agent" data-m03-agent aria-labelledby="m03-agent-title">
+	<p class="ix-kicker">Interactive prompt anatomy</p>
+	<h3 id="m03-agent-title">Compare a vague prompt against a bounded 5-part agent request</h3>
+	<p class="ix-help">
+		Toggle between the weak request and the bounded 5-part request, then click any part pill to highlight what risk it eliminates.
+	</p>
+
+	<div class="m03-ag-bar" role="group" aria-label="Switch prompt quality or inspect a prompt section">
+		<button type="button" data-ag-mode="weak" aria-pressed="false">Weak vague prompt</button>
+		<button type="button" data-ag-mode="strong" aria-pressed="true">Bounded 5-part request</button>
+	</div>
+
+	<div class="m03-ag-pills" data-ag-pills role="group" aria-label="Highlight one of the five parts">
+		<button type="button" data-ag-part="outcome" aria-pressed="true">1. Outcome</button>
+		<button type="button" data-ag-part="examples" aria-pressed="false">2. Examples</button>
+		<button type="button" data-ag-part="constraints" aria-pressed="false">3. Constraints</button>
+		<button type="button" data-ag-part="evidence" aria-pressed="false">4. Evidence</button>
+		<button type="button" data-ag-part="boundary" aria-pressed="false">5. Boundary</button>
+	</div>
+
+	<div class="m03-ag-box" data-ag-box aria-live="polite"></div>
+	<div class="m03-ag-why" data-ag-why aria-live="polite"></div>
+</section>
+
+<style>
+	.m03-ag-bar,
+	.m03-ag-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0.65rem 0;
+	}
+	.m03-ag-bar button,
+	.m03-ag-pills button {
+		height: auto;
+		padding: 0.34rem 0.65rem;
+		font-size: 0.8rem;
+		margin-top: 0;
+	}
+	.m03-ag-bar button[aria-pressed='true'],
+	.m03-ag-pills button[aria-pressed='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m03-ag-bar button[aria-pressed='true'],
+	:root[data-theme='dark'] .m03-ag-pills button[aria-pressed='true'] {
+		color: #072220;
+	}
+	.m03-ag-box {
+		padding: 0.8rem;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		font-size: 0.85rem;
+		line-height: 1.65;
+	}
+	.m03-ag-box :global(.ag-span) {
+		padding: 0.1rem 0.28rem;
+		border-radius: 0.3rem;
+		transition: background 150ms ease;
+	}
+	.m03-ag-box :global(.ag-span.is-hi) {
+		background: var(--sl-color-accent-low);
+		outline: 1.5px solid var(--sl-color-accent);
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+	.m03-ag-box :global(.ag-weak) {
+		color: var(--ix-bad);
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-weight: 700;
+	}
+	.m03-ag-why {
+		margin-top: 0.6rem;
+		padding: 0.6rem 0.78rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-black);
+		font-size: 0.83rem;
+		line-height: 1.45;
+	}
+	.m03-ag-why[data-tone='bad'] {
+		border-left-color: var(--ix-bad);
+		background: var(--ix-bad-bg);
+	}
+</style>
+
+<script>
+	const PARTS: Record<string, { text: string; why: string }> = {
+		outcome: {
+			text: 'Outcome: invalid commands never crash the program.',
+			why: '<strong>Outcome:</strong> defines the observable rule instead of vague adjectives like "robust".',
+		},
+		examples: {
+			text: 'Examples: <code>mark 99</code>, <code>mark abc</code>, <code>mark</code>, and an empty line each print a one-line message and leave tasks unchanged; <code>mark 2</code> still works.',
+			why: '<strong>Observable examples (including invalid ones):</strong> stops the agent from guessing edge-case behaviour or hard-coding one happy path.',
+		},
+		constraints: {
+			text: 'Constraints: Python 3.13, keep existing output text, no new dependencies.',
+			why: '<strong>Constraints:</strong> prevents surprise package installs, breaking rewrites, or style churn.',
+		},
+		evidence: {
+			text: 'Evidence: add tests for the four invalid inputs, show each failing before your change, then run the full suite and <code>git status</code>.',
+			why: '<strong>Evidence:</strong> forces red-then-green proof and a clean working tree you can independently verify.',
+		},
+		boundary: {
+			text: 'Boundary: only touch <code>parser.py</code> and its tests. First read and restate current behaviour before editing.',
+			why: '<strong>Boundary + separate investigation:</strong> prevents sprawl across unrelated files and confirms understanding before code changes.',
+		},
+	};
+
+	document.querySelectorAll<HTMLElement>('[data-m03-agent]').forEach((root) => {
+		const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ag-mode]'));
+		const pillsWrap = root.querySelector<HTMLElement>('[data-ag-pills]')!;
+		const pillBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ag-part]'));
+		const box = root.querySelector<HTMLElement>('[data-ag-box]')!;
+		const why = root.querySelector<HTMLElement>('[data-ag-why]')!;
+
+		let mode: 'weak' | 'strong' = 'strong';
+		let part = 'outcome';
+
+		const render = () => {
+			modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.agMode === mode)));
+			pillsWrap.style.display = mode === 'strong' ? 'flex' : 'none';
+
+			if (mode === 'weak') {
+				box.innerHTML = `<span class="ag-weak">"Make the task parser more robust. Use best practices."</span>`;
+				why.setAttribute('data-tone', 'bad');
+				why.innerHTML = `<strong>Why this fails:</strong> No observable examples, no file boundary, and no required verification. The agent may refactor four unrelated files, invent new output strings, or claim "all checks passed" without testing invalid inputs.`;
+				return;
+			}
+
+			pillBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.agPart === part)));
+			box.innerHTML = Object.entries(PARTS)
+				.map(([k, v]) => `<span class="ag-span${k === part ? ' is-hi' : ''}">${v.text}</span>`)
+				.join(' ');
+			why.removeAttribute('data-tone');
+			why.innerHTML = PARTS[part]?.why ?? '';
+		};
+
+		modeBtns.forEach((b) =>
+			b.addEventListener('click', () => {
+				mode = b.dataset.agMode === 'weak' ? 'weak' : 'strong';
+				render();
+			})
+		);
+		pillBtns.forEach((b) =>
+			b.addEventListener('click', () => {
+				part = b.dataset.agPart ?? 'outcome';
+				render();
+			})
+		);
+		render();
+	});
+</script>

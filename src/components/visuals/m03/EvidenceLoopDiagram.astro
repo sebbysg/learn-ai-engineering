@@ -1,0 +1,148 @@
+<section class="ix m03-dbg" data-m03-dbg aria-labelledby="m03-dbg-title">
+	<p class="ix-kicker">Interactive debugging loop</p>
+	<h3 id="m03-dbg-title">Walk the 7-step evidence loop on a real CI failure</h3>
+	<p class="ix-help">
+		Click each step to see how evidence narrows down <em>"Passes locally, fails in CI with <code>FileNotFoundError: config.yaml</code>"</em> — without guessing or hiding the error behind <code>except: pass</code>.
+	</p>
+
+	<div class="m03-dbg-steps" role="tablist" aria-label="Seven steps of the debugging evidence loop">
+		<button type="button" role="tab" aria-selected="true" data-dbg-step="0">1. Reproduce</button>
+		<button type="button" role="tab" aria-selected="false" data-dbg-step="1">2. Reduce</button>
+		<button type="button" role="tab" aria-selected="false" data-dbg-step="2">3. Observe</button>
+		<button type="button" role="tab" aria-selected="false" data-dbg-step="3">4. Hypothesise</button>
+		<button type="button" role="tab" aria-selected="false" data-dbg-step="4">5. Test</button>
+		<button type="button" role="tab" aria-selected="false" data-dbg-step="5">6. Fix cause</button>
+		<button type="button" role="tab" aria-selected="false" data-dbg-step="6">7. Regression test</button>
+	</div>
+
+	<div class="m03-dbg-panel" data-dbg-panel aria-live="polite"></div>
+</section>
+
+<style>
+	.m03-dbg-steps {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0.7rem 0;
+	}
+	.m03-dbg-steps button {
+		height: auto;
+		padding: 0.34rem 0.62rem;
+		font-size: 0.8rem;
+		margin-top: 0;
+	}
+	.m03-dbg-steps button[aria-selected='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m03-dbg-steps button[aria-selected='true'] {
+		color: #072220;
+	}
+	.m03-dbg-panel {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		gap: 0.75rem;
+		padding: 0.75rem;
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+	.m03-dbg-panel :global(.dbg-card) {
+		padding: 0.65rem 0.75rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		margin-top: 0;
+		font-size: 0.84rem;
+		line-height: 1.48;
+	}
+	.m03-dbg-panel :global(.dbg-good) {
+		border-left: 3px solid var(--ix-ok);
+	}
+	.m03-dbg-panel :global(.dbg-trap) {
+		border-left: 3px solid var(--ix-bad);
+		background: var(--ix-bad-bg);
+	}
+	.m03-dbg-panel :global(.dbg-k) {
+		display: block;
+		font-size: 0.71rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		margin-bottom: 0.25rem;
+	}
+	.m03-dbg-panel :global(.dbg-good .dbg-k) {
+		color: var(--ix-ok);
+	}
+	.m03-dbg-panel :global(.dbg-trap .dbg-k) {
+		color: var(--ix-bad);
+	}
+	.m03-dbg-panel :global(p) {
+		margin: 0;
+	}
+	@media (max-width: 46rem) {
+		.m03-dbg-panel {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	interface DbgStep {
+		evidence: string;
+		trap: string;
+	}
+	const DBG: DbgStep[] = [
+		{
+			evidence: 'Record the exact failing CI command (<code>uv run pytest</code>), working directory, expected green run, and actual <code>FileNotFoundError: config.yaml</code>.',
+			trap: 'Making hopeful edits without reproducing in a clean environment first.',
+		},
+		{
+			evidence: 'Run only the single failing test (<code>pytest tests/test_load.py::test_defaults</code>) from a fresh clone or <code>/tmp</code>.',
+			trap: 'Running the entire 5-minute suite on every experiment.',
+		},
+		{
+			evidence: 'Read the traceback from bottom up and run <code>git status</code>: <code>config.yaml</code> appears under <em>Untracked files</em> locally.',
+			trap: 'Assuming the file is in Git because it is sitting in your local folder.',
+		},
+		{
+			evidence: 'Hypothesis: CI fails because <code>config.yaml</code> was never committed, AND the loader opens a relative path from <code>cwd</code>.',
+			trap: 'Changing three things at once so you never learn which one mattered.',
+		},
+		{
+			evidence: 'Clone into a clean temp folder without copying untracked files and run the test — it reproduces the exact CI error immediately.',
+			trap: 'Testing only inside your existing dirty working tree.',
+		},
+		{
+			evidence: 'Commit a safe default config (or build it explicitly in fixtures) and resolve paths relative to the package rather than the shell folder.',
+			trap: 'Wrapping <code>open()</code> in <code>try: ... except: pass</code> — hides the defect and silently drops data.',
+		},
+		{
+			evidence: 'Add a test running the loader from a temporary working directory so relative-path bugs fail immediately before merge.',
+			trap: 'Fixing the file once and leaving no check to stop the next relative-path regression.',
+		},
+	];
+
+	document.querySelectorAll<HTMLElement>('[data-m03-dbg]').forEach((root) => {
+		const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dbg-step]'));
+		const panel = root.querySelector<HTMLElement>('[data-dbg-panel]')!;
+
+		const render = (idx: number) => {
+			const s = DBG[idx] ?? DBG[0];
+			btns.forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.dbgStep) === idx)));
+			panel.innerHTML = `
+				<div class="dbg-card dbg-good">
+					<span class="dbg-k">✓ Evidence-driven move (Step ${idx + 1} of 7)</span>
+					<p>${s.evidence}</p>
+				</div>
+				<div class="dbg-card dbg-trap">
+					<span class="dbg-k">✕ Anti-pattern to avoid</span>
+					<p>${s.trap}</p>
+				</div>
+			`;
+		};
+
+		btns.forEach((b) => b.addEventListener('click', () => render(Number(b.dataset.dbgStep))));
+		render(0);
+	});
+</script>

@@ -1,0 +1,75 @@
+<figure class="lae-concept-card" aria-label="Comparison of horizontal layer building versus vertical slicing and the five-step merge request review order">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Delivery &amp; review flow</span>
+		<strong>Slice vertically for day-1 user evidence — review MRs from need down to clarity</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: Horizontal layers delay working software until the end. Right: Vertical slices cut through Input, Rule, Storage, Output so Slice 1 is immediately demoable. Bottom: 5-step review order Need, Correctness, Tests, Design, Clarity.">
+			<!-- Left: Horizontal layers (slow feedback) -->
+			<text x="156" y="20" text-anchor="middle" fill="var(--ix-bad)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✕ HORIZONTAL LAYERS (evidence arrives last)</text>
+			<rect x="20" y="30" width="272" height="32" rx="6" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+			<text x="156" y="50" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Week 1 · Build ALL input parsers</text>
+			<rect x="20" y="68" width="272" height="32" rx="6" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+			<text x="156" y="88" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Week 2 · Build ALL domain models</text>
+			<rect x="20" y="106" width="272" height="32" rx="6" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+			<text x="156" y="126" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Week 3 · Build ALL storage schemas</text>
+			<rect x="20" y="144" width="272" height="32" rx="6" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-dasharray="4 3" />
+			<text x="156" y="164" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Week 4 · First runnable demo (risks hidden!)</text>
+
+			<!-- Right: Vertical slices (fast evidence) -->
+			<text x="484" y="20" text-anchor="middle" fill="var(--ix-ok)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✓ VERTICAL SLICES (demoable every slice)</text>
+
+			<!-- Layer guides behind slices -->
+			<text x="342" y="50" fill="var(--sl-color-gray-3)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">IN</text>
+			<text x="342" y="88" fill="var(--sl-color-gray-3)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">RULE</text>
+			<text x="342" y="126" fill="var(--sl-color-gray-3)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">SAVE</text>
+			<text x="342" y="164" fill="var(--sl-color-gray-3)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">OUT</text>
+
+			<!-- Slice 1 -->
+			<rect x="372" y="30" width="76" height="146" rx="8" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.8" />
+			<text x="410" y="56" text-anchor="middle" fill="var(--ix-ok)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Slice 1 ✓</text>
+			<text x="410" y="76" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="ui-monospace,monospace">add &amp; list</text>
+			<text x="410" y="158" text-anchor="middle" fill="var(--ix-ok)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">Shipped!</text>
+
+			<!-- Slice 2 -->
+			<rect x="458" y="30" width="76" height="146" rx="8" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.5" />
+			<text x="496" y="56" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Slice 2</text>
+			<text x="496" y="76" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="ui-monospace,monospace">totals</text>
+			<text x="496" y="158" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="8.2" font-family="system-ui,sans-serif">Demoable</text>
+
+			<!-- Slice 3 -->
+			<rect x="544" y="30" width="76" height="146" rx="8" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.5" />
+			<text x="582" y="56" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Slice 3</text>
+			<text x="582" y="76" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="ui-monospace,monospace">persist</text>
+			<text x="582" y="158" text-anchor="middle" fill="var(--lae-blue)" font-size="8.2" font-family="system-ui,sans-serif">Demoable</text>
+
+			<!-- Divider -->
+			<line x1="16" y1="196" x2="624" y2="196" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+
+			<!-- Bottom: Review order -->
+			<text x="16" y="216" fill="var(--sl-color-accent)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">MERGE REQUEST REVIEW ORDER (HIGHEST LEVERAGE FIRST)</text>
+			<path d="M126 244 H514" stroke="var(--sl-color-accent)" stroke-width="1.8" />
+			<circle r="3.5" fill="var(--sl-color-accent)" class="lae-pulse-dot">
+				<animateMotion dur="3.4s" repeatCount="indefinite" path="M72 244 H568" />
+			</circle>
+
+			<rect x="16" y="226" width="110" height="34" rx="7" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="71" y="247" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">1. Need</text>
+
+			<rect x="140" y="226" width="110" height="34" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-accent)" />
+			<text x="195" y="247" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">2. Correctness</text>
+
+			<rect x="264" y="226" width="110" height="34" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" />
+			<text x="319" y="247" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">3. Tests</text>
+
+			<rect x="388" y="226" width="110" height="34" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" />
+			<text x="443" y="247" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">4. Design</text>
+
+			<rect x="512" y="226" width="112" height="34" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+			<text x="568" y="247" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">5. Clarity</text>
+		</svg>
+	</div>
+	<figcaption>
+		Don't nitpick variable names on a diff that solves the wrong requirement: verify need, correctness, and tests first before polishing clarity.
+	</figcaption>
+</figure>

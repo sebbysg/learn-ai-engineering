@@ -5,11 +5,15 @@ sidebar:
   order: 4
 ---
 
+import TestRiskScopeVisual from '../../../components/visuals/m03/TestRiskScopeVisual.astro';
+
 A test is an **executable claim**: given this state and input, when this behaviour runs, then this observable result follows. That is Arrange, Act, Assert. The value of a suite is the risk it covers, not the number of tests.
 
 Choose cases for different risks: a normal case; a boundary such as empty, first, last, or an exact limit; invalid input and its recovery; a state change and what must stay unchanged; a previously reported failure.
 
 **Watch it fail.** A test you have never seen go red might never be able to. Break the behaviour on purpose and confirm the test fails for the right reason. That is evidence about the test itself.
+
+<TestRiskScopeVisual />
 
 | Scope | Exercises | Diagnoses |
 | --- | --- | --- |

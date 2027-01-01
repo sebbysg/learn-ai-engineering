@@ -1,0 +1,180 @@
+<section class="ix m03-edit" data-m03-edit aria-labelledby="m03-edit-title">
+	<p class="ix-kicker">Interactive edit-count explorer</p>
+	<h3 id="m03-edit-title">Measure design by edit count: add a 2-day grace period</h3>
+	<p class="ix-help">
+		Compare copying the overdue date check across three files against giving the rule one home behind <code>Loan.is_overdue(today)</code>.
+	</p>
+
+	<div class="m03-ctrl-bar" role="group" aria-label="Choose architecture and apply requirement change">
+		<button type="button" data-ec-mode="copied" aria-pressed="true">Before: rule copied in 3 places</button>
+		<button type="button" data-ec-mode="single" aria-pressed="false">After: one <code>Loan.is_overdue(today)</code></button>
+		<button type="button" data-ec-apply aria-pressed="false">Apply 2-day grace period</button>
+	</div>
+
+	<div class="m03-ec-stage">
+		<svg class="m03-ec-svg" data-ec-svg viewBox="0 0 620 206" role="img" aria-label="Architecture diagram showing edit blast radius when adding a two-day grace period"></svg>
+	</div>
+
+	<div class="m03-ec-summary" data-ec-summary aria-live="polite"></div>
+</section>
+
+<style>
+	.m03-ctrl-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 0.7rem 0;
+	}
+	.m03-ctrl-bar button {
+		height: auto;
+		padding: 0.36rem 0.68rem;
+		font-size: 0.82rem;
+		margin-top: 0;
+	}
+	.m03-ctrl-bar button[aria-pressed='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m03-ctrl-bar button[aria-pressed='true'] {
+		color: #072220;
+	}
+	.m03-ctrl-bar button code {
+		background: transparent;
+		color: inherit;
+		padding: 0;
+	}
+	.m03-ec-stage {
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		padding: 0.45rem;
+	}
+	.m03-ec-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.m03-ec-summary {
+		margin-top: 0.65rem;
+		padding: 0.6rem 0.78rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		font-size: 0.84rem;
+		line-height: 1.45;
+	}
+	.m03-ec-summary :global(.ec-pill) {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		font-weight: 700;
+		padding: 0.2rem 0.55rem;
+		border-radius: 999px;
+		margin-top: 0;
+	}
+	.m03-ec-summary :global(.ec-bad) {
+		background: var(--ix-bad-bg);
+		color: var(--ix-bad);
+		border: 1px solid var(--ix-bad);
+	}
+	.m03-ec-summary :global(.ec-ok) {
+		background: var(--ix-ok-bg);
+		color: var(--ix-ok);
+		border: 1px solid var(--ix-ok);
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-m03-edit]').forEach((root) => {
+		const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ec-mode]'));
+		const applyBtn = root.querySelector<HTMLButtonElement>('[data-ec-apply]')!;
+		const svgEl = root.querySelector<SVGSVGElement>('[data-ec-svg]')!;
+		const sumEl = root.querySelector<HTMLElement>('[data-ec-summary]')!;
+
+		let mode: 'copied' | 'single' = 'copied';
+		let applied = false;
+
+		const render = () => {
+			modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ecMode === mode)));
+			applyBtn.setAttribute('aria-pressed', String(applied));
+
+			if (mode === 'copied') {
+				const st = applied ? 'var(--ix-bad)' : 'var(--sl-color-hairline-light)';
+				const fl = applied ? 'var(--ix-bad-bg)' : 'var(--sl-color-bg-nav)';
+				const tag = applied ? 'EDITED ✕ (3 places!)' : 'reads loan["due"]';
+				const rule = applied ? 'due + 2d < today()' : 'loan["due"] < today()';
+
+				svgEl.innerHTML = `
+					<text x="310" y="22" text-anchor="middle" fill="${applied ? 'var(--ix-bad)' : 'var(--sl-color-gray-2)'}" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">${applied ? 'REQUIREMENT CHANGE TOUCHES 3 FILES — MISS ONE AND REPORT & FINES DISAGREE' : 'RULE COPIED INLINE IN THREE SEPARATE CALLERS'}</text>
+
+					<rect x="20" y="46" width="180" height="114" rx="10" fill="${fl}" stroke="${st}" stroke-width="${applied ? '2' : '1.4'}"/>
+					<text x="110" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">report.py</text>
+					<text x="110" y="96" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="ui-monospace,monospace">${rule}</text>
+					<text x="110" y="138" text-anchor="middle" fill="${applied ? 'var(--ix-bad)' : 'var(--sl-color-gray-2)'}" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">${tag}</text>
+
+					<rect x="220" y="46" width="180" height="114" rx="10" fill="${fl}" stroke="${st}" stroke-width="${applied ? '2' : '1.4'}"/>
+					<text x="310" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">reminder.py</text>
+					<text x="310" y="96" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="ui-monospace,monospace">${rule}</text>
+					<text x="310" y="138" text-anchor="middle" fill="${applied ? 'var(--ix-bad)' : 'var(--sl-color-gray-2)'}" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">${tag}</text>
+
+					<rect x="420" y="46" width="180" height="114" rx="10" fill="${fl}" stroke="${st}" stroke-width="${applied ? '2' : '1.4'}"/>
+					<text x="510" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">fines.py</text>
+					<text x="510" y="96" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="ui-monospace,monospace">${applied ? 'FORGOT TO UPDATE?!' : rule}</text>
+					<text x="510" y="138" text-anchor="middle" fill="${applied ? 'var(--ix-bad)' : 'var(--sl-color-gray-2)'}" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">${applied ? 'SILENT DRIFT RISK!' : tag}</text>
+
+					<text x="310" y="188" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">Also calls date.today() directly inside each file — hard to test exact boundary days</text>
+				`;
+				sumEl.innerHTML = applied
+					? `<span><strong>Blast radius: 3 files.</strong> Every caller knew the dict key <code>"due"</code> and duplicated the date rule.</span><span class="ec-pill ec-bad">Edit count: 3</span>`
+					: `<span>Click <strong>Apply 2-day grace period</strong> to see how many files must change when the rule is copied.</span><span class="ec-pill ec-bad">3 copies of 1 rule</span>`;
+			} else {
+				const st = applied ? 'var(--ix-ok)' : 'var(--sl-color-accent)';
+				const fl = applied ? 'var(--ix-ok-bg)' : 'var(--sl-color-accent-low)';
+				svgEl.innerHTML = `
+					<text x="310" y="22" text-anchor="middle" fill="${applied ? 'var(--ix-ok)' : 'var(--sl-color-accent)'}" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">${applied ? 'ONE SINGLE EDIT IN loan.py — ALL THREE CALLERS STAY IN SYNC AUTOMATICALLY' : 'CALLERS DEPEND ON BEHAVIOUR (is_overdue), NOT REPRESENTATION ("due")'}</text>
+
+					<!-- 3 thin callers -->
+					<rect x="24" y="42" width="164" height="38" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+					<text x="106" y="65" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">report.py (0 edits)</text>
+
+					<rect x="24" y="92" width="164" height="38" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+					<text x="106" y="115" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">reminder.py (0 edits)</text>
+
+					<rect x="24" y="142" width="164" height="38" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+					<text x="106" y="165" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">fines.py (0 edits)</text>
+
+					<!-- Arrows into single home -->
+					<path d="M188 61 C234 61, 240 111, 286 111" fill="none" stroke="${st}" stroke-width="2" />
+					<path d="M188 111 H286" fill="none" stroke="${st}" stroke-width="2" />
+					<path d="M188 161 C234 161, 240 111, 286 111" fill="none" stroke="${st}" stroke-width="2" />
+
+					<!-- Single rule home -->
+					<rect x="288" y="48" width="308" height="126" rx="12" fill="${fl}" stroke="${st}" stroke-width="2.2" />
+					<text x="442" y="72" text-anchor="middle" fill="${st}" font-size="10" font-weight="700" font-family="system-ui,sans-serif">${applied ? 'ONLY FILE EDITED ✓ (1 EDIT)' : 'SINGLE HOME FOR THE RULE'}</text>
+					<text x="442" y="96" text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">loan.py · Loan.is_overdue(today)</text>
+					<text x="442" y="122" text-anchor="middle" fill="var(--sl-color-white)" font-size="10.5" font-family="ui-monospace,monospace">${applied ? 'today > self.due + timedelta(days=2)' : 'today > self.due'}</text>
+					<text x="442" y="152" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.2" font-family="system-ui,sans-serif">Explicit today parameter = clean testing seam ✓</text>
+				`;
+				sumEl.innerHTML = applied
+					? `<span><strong>Localised change:</strong> 1 file edited, 1 review diff, and 1 boundary test using an explicit <code>today</code> date.</span><span class="ec-pill ec-ok">Edit count: 1 ✓</span>`
+					: `<span>All three callers call <code>loan.is_overdue(today)</code>. Click <strong>Apply 2-day grace period</strong> to compare.</span><span class="ec-pill ec-ok">1 home for 1 rule</span>`;
+			}
+		};
+
+		modeBtns.forEach((b) =>
+			b.addEventListener('click', () => {
+				mode = b.dataset.ecMode === 'single' ? 'single' : 'copied';
+				render();
+			})
+		);
+		applyBtn.addEventListener('click', () => {
+			applied = !applied;
+			render();
+		});
+		render();
+	});
+</script>
