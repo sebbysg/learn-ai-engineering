@@ -1,0 +1,59 @@
+---
+import Explorable from './Explorable.astro';
+
+interface Part {
+	name: string;
+	capacity: number;
+	fix: string;
+}
+
+interface Props {
+	id: string;
+	baseQps: number;
+	parts: Part[];
+}
+
+const { id, baseQps, parts } = Astro.props;
+---
+
+<Explorable
+	id={id}
+	title="What breaks at 10x"
+	help="Raise the load. The first part whose capacity is below the new request rate is the one that fails first."
+>
+	<label>
+		Load
+		<input data-load-slider type="range" min="1" max="10" step="1" value="1" />
+		<span data-load-value>1x</span>
+	</label>
+	<p data-load-result aria-live="polite"></p>
+	<script type="application/json" data-load-spec set:html={JSON.stringify({ baseQps, parts })} />
+</Explorable>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('[data-explorable^="load-"]')) {
+		if (root.dataset.ready === 'true') continue;
+		root.dataset.ready = 'true';
+		const spec = JSON.parse(root.querySelector('[data-load-spec]')?.textContent || '{}') as {
+			baseQps: number;
+			parts: { name: string; capacity: number; fix: string }[];
+		};
+		const slider = root.querySelector<HTMLInputElement>('[data-load-slider]');
+		const value = root.querySelector('[data-load-value]');
+		const result = root.querySelector('[data-load-result]');
+		const paint = () => {
+			const factor = Number(slider?.value || 1);
+			const qps = spec.baseQps * factor;
+			if (value) value.textContent = `${factor}x`;
+			const broken = spec.parts
+				.filter((part) => qps > part.capacity)
+				.sort((a, b) => a.capacity - b.capacity)[0];
+			if (!result) return;
+			result.textContent = broken
+				? `At ${qps.toFixed(0)} requests per second, ${broken.name} is the first part over capacity. It can handle about ${broken.capacity} per second. Fix: ${broken.fix}`
+				: `At ${qps.toFixed(0)} requests per second, every listed part still has spare capacity.`;
+		};
+		slider?.addEventListener('input', paint);
+		paint();
+	}
+</script>

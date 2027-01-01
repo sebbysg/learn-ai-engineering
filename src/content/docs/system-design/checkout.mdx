@@ -1,0 +1,79 @@
+---
+title: Checkout and payments
+description: Take payment once, keep stock honest, and finish or undo a checkout that stops halfway.
+sidebar:
+  order: 4
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+
+## The problem
+
+A shopper pays for items that must still be in stock. The payment and the stock change are separate steps. If the phone retries, the shopper must not be charged twice.
+
+An idempotency key is a unique id the client sends with the request. If the same key arrives again, the server returns the first result instead of charging again.
+
+A saga is a sequence of steps with an undo for each step. If payment fails after stock was reserved, the saga releases the stock.
+
+## Requirements
+
+- Place an order and charge once.
+- Do not sell the last item twice.
+- A retry with the same key must not create a second charge.
+- If a later step fails, undo the earlier steps.
+
+## Back-of-envelope numbers
+
+One million orders a day is about 12 orders a second on average. Checkout peaks around sales. The hard part is correctness under retries, not raw throughput.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/checkout.html" title="Checkout architecture" />
+
+## One checkout
+
+<Stepper
+	id="checkout-walk"
+	title="Paying for an order"
+	help="The key makes a retry safe. The saga undoes work if a later step fails."
+	steps={[
+		{ title: 'Submit', body: 'The shopper sends the order with an idempotency key.' },
+		{ title: 'Reserve', body: 'The API reserves stock and creates the order, or returns the existing order for that key.' },
+		{ title: 'Charge', body: 'The payment provider charges the card.' },
+		{ title: 'Confirm', body: 'The order becomes paid. If the charge fails, the reservation is released.' },
+	]}
+/>
+
+## What breaks at 10x
+
+<LoadBreak
+	id="load-checkout"
+	baseQps={12}
+	parts={[
+		{ name: 'the checkout API', capacity: 80, fix: 'add API servers, and keep the idempotency check in a shared store' },
+		{ name: 'inventory', capacity: 40, fix: 'reserve stock with a single atomic update, and split hot items' },
+		{ name: 'the payment provider', capacity: 50, fix: 'queue payment attempts and respect the provider’s rate limit' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Charge after reserving stock | Fewer paid orders that cannot ship | Stock is held during payment |
+| Charge first | Stock stays free longer | A paid order can fail to reserve |
+| Saga with undos | A failed step can be cleaned up | Every step needs a clear undo |
+
+## Common mistakes
+
+- Charging again when the phone retries.
+- Checking stock and then updating it in two separate steps, so two buyers both see the last item.
+- Leaving a reservation forever when payment never finishes.
+
+## Building blocks and AI systems
+
+This design uses an API, a database, and a queue. An AI agent that can place an order needs the same idempotency key, or a retry can buy the item twice.
+
+Next: [Ride-hailing](/system-design/ride-hailing/).

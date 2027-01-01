@@ -225,6 +225,49 @@ test('code cell renders without starting Python', async ({ page }) => {
 	await expect(page.locator('[data-code-cell] textarea[spellcheck="false"]').first()).toBeVisible();
 });
 
+test('capacity estimator responds to users', async ({ page }) => {
+	await page.goto('/system-design/');
+	await changed(page, '[data-explorable="capacity"]', async () => {
+		await page.locator('[data-cap-users]').fill('2000000');
+		await page.locator('[data-cap-users]').dispatchEvent('input');
+	});
+});
+
+test('design stepper advances', async ({ page }) => {
+	await page.goto('/system-design/');
+	await changed(page, '[data-stepper="design-steps"]', async () => {
+		await page.locator('[data-stepper="design-steps"] [data-step-next]').click();
+	});
+});
+
+test('url shortener diagram and 10x load widget respond', async ({ page }) => {
+	await page.goto('/system-design/url-shortener/');
+	await expect(page.locator('[data-diagram-frame] iframe')).toHaveAttribute('src', /\/diagrams\/url-shortener\.html/);
+	await changed(page, '[data-explorable="load-url"]', async () => {
+		await page.locator('[data-load-slider]').fill('10');
+		await page.locator('[data-load-slider]').dispatchEvent('input');
+	});
+	await expect(page.locator('[data-load-result]')).toContainText('the database is the first part over capacity');
+});
+
+test('each case study page has a diagram, walkthrough, and load widget', async ({ page }) => {
+	const pages = [
+		'/system-design/chat/',
+		'/system-design/news-feed/',
+		'/system-design/checkout/',
+		'/system-design/ride-hailing/',
+		'/system-design/video-streaming/',
+		'/system-design/search-autocomplete/',
+		'/system-design/notifications/',
+	];
+	for (const route of pages) {
+		await page.goto(route);
+		await expect(page.locator('[data-diagram-frame] iframe')).toBeVisible();
+		await expect(page.locator('[data-stepper]')).toBeVisible();
+		await expect(page.locator('[data-load-slider]')).toBeVisible();
+	}
+});
+
 test('capstone rubric saves a tick', async ({ page }) => {
 	await page.goto('/capstones/foundations/');
 	const box = page.locator('[data-rubric="capstone-foundations"] input').first();

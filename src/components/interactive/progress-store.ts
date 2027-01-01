@@ -44,7 +44,9 @@ export function saveProgress(store: ProgressStore): void {
 
 export function moduleOf(pageId: string): string {
 	const match = pageId.match(/^(\d{2}-[^/]+)/);
-	return match ? match[1] : 'other';
+	if (match) return match[1];
+	if (pageId === 'system-design' || pageId.startsWith('system-design/')) return 'system-design';
+	return 'other';
 }
 
 export function touchLesson(pageId: string, title: string, href: string): void {

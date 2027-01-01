@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { pageId, title, href } = Astro.props;
-const moduleId = pageId.match(/^(\d{2}-[^/]+)/)?.[1] ?? '';
+const moduleId = pageId.match(/^(\d{2}-[^/]+)/)?.[1] ?? (pageId === 'system-design' || pageId.startsWith('system-design/') ? 'system-design' : '');
 const isOverview = pageId === moduleId;
 ---
 

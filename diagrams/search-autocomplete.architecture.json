@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Search and autocomplete: suggest quickly, then rank results",
+    "locale": "en",
+    "output": "search-autocomplete.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "frontend",
+      "label": "Searcher",
+      "sublabel": "Types a query",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Search API",
+      "sublabel": "Suggest and search",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "trie",
+      "type": "backend",
+      "label": "Prefix index",
+      "sublabel": "Autocomplete",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Inverted index",
+      "sublabel": "Word to documents",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "rank",
+      "type": "backend",
+      "label": "Ranker",
+      "sublabel": "Order the hits",
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "user",
+      "to": "api",
+      "label": "Keystrokes"
+    },
+    {
+      "id": "c2",
+      "from": "api",
+      "to": "trie",
+      "label": "Prefix lookup"
+    },
+    {
+      "id": "c3",
+      "from": "user",
+      "to": "api",
+      "label": "Full query"
+    },
+    {
+      "id": "c4",
+      "from": "api",
+      "to": "index",
+      "label": "Find documents"
+    },
+    {
+      "id": "c5",
+      "from": "index",
+      "to": "rank",
+      "label": "Candidate hits"
+    },
+    {
+      "id": "c6",
+      "from": "rank",
+      "to": "user",
+      "label": "Ordered results"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "Follow one request from the person to the store and back."
+      ]
+    }
+  ]
+}

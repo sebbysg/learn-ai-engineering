@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Chat: keep a connection open and deliver in order",
+    "locale": "en",
+    "output": "chat.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "phone",
+      "type": "frontend",
+      "label": "Phone",
+      "sublabel": "Send and receive",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "gate",
+      "type": "messagebus",
+      "label": "Connection server",
+      "sublabel": "WebSocket stays open",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "chat",
+      "type": "backend",
+      "label": "Chat service",
+      "sublabel": "Order and route",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Message store",
+      "sublabel": "History",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "presence",
+      "type": "backend",
+      "label": "Presence",
+      "sublabel": "Who is online",
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "phone",
+      "to": "gate",
+      "label": "Open connection"
+    },
+    {
+      "id": "c2",
+      "from": "gate",
+      "to": "chat",
+      "label": "New message"
+    },
+    {
+      "id": "c3",
+      "from": "chat",
+      "to": "store",
+      "label": "Save in order"
+    },
+    {
+      "id": "c4",
+      "from": "chat",
+      "to": "presence",
+      "label": "Find recipient"
+    },
+    {
+      "id": "c5",
+      "from": "chat",
+      "to": "gate",
+      "label": "Push to recipient"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "Follow one request from the person to the store and back."
+      ]
+    }
+  ]
+}

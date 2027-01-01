@@ -223,8 +223,16 @@ const { src, title } = Astro.props;
 				iframe.addEventListener('load', () => syncIframeTheme(iframe, currentTheme()));
 			}
 
+			const home = document.createComment('diagram-home');
 			const setExpanded = (expanded: boolean) => {
 				frame.dataset.expanded = expanded ? 'true' : 'false';
+				if (expanded) {
+					frame.parentElement?.insertBefore(home, frame);
+					document.body.append(frame);
+				} else if (home.parentElement) {
+					home.parentElement.insertBefore(frame, home);
+					home.remove();
+				}
 				if (expandBtn) {
 					expandBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
 					expandBtn.textContent = expanded ? 'Close' : 'Expand';

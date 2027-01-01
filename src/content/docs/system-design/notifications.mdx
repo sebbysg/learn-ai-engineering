@@ -1,0 +1,77 @@
+---
+title: Notifications and job queues
+description: Accept a burst of notifications, send them in the background, and stop a message that keeps failing.
+sidebar:
+  order: 8
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+
+## The problem
+
+Something happens, and many people should be told. Sending email or push messages is slower than recording the event. A queue is a waiting line: the app records the job, answers the user, and workers send the messages.
+
+A retry tries a failed send again. A dead-letter queue holds a job that failed too many times, so it stops blocking the line. A rate limit caps how many messages one user or one provider receives.
+
+## Requirements
+
+- Accept a notification request quickly.
+- Deliver email or push in the background.
+- Retry temporary failures.
+- Stop retrying a message that will never succeed, and cap send rates.
+
+## Back-of-envelope numbers
+
+A product event that notifies 2 million people is 2 million jobs. If workers send 2,000 messages a second, the burst takes about 17 minutes. The app should not make the user wait for that.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/notifications.html" title="Notification architecture" />
+
+## One notification
+
+<Stepper
+	id="notify-walk"
+	title="Sending one notification"
+	help="The user-facing request ends when the job is queued."
+	steps={[
+		{ title: 'Accept', body: 'The app checks the rate limit and puts a job on the queue.' },
+		{ title: 'Work', body: 'A worker takes the job and calls the email or push provider.' },
+		{ title: 'Retry', body: 'A temporary failure goes back to the queue, with a delay.' },
+		{ title: 'Dead letter', body: 'After enough failures, the job moves aside so other jobs can proceed.' },
+	]}
+/>
+
+## What breaks at 10x
+
+<LoadBreak
+	id="load-notify"
+	baseQps={2000}
+	parts={[
+		{ name: 'the queue', capacity: 10000, fix: 'add queue capacity and keep messages small' },
+		{ name: 'the workers', capacity: 4000, fix: 'add workers, up to the provider’s limit' },
+		{ name: 'the email or push provider', capacity: 3000, fix: 'respect the provider rate limit and spread the burst' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Queue the send | A fast response to the user | Delivery is delayed |
+| Many retries | Temporary outages recover | A bad message can loop |
+| A dead-letter queue | Poison messages stop blocking others | Someone must inspect them |
+
+## Common mistakes
+
+- Sending every notification inside the user’s request.
+- Retrying forever with no delay.
+- Letting one user trigger unlimited messages.
+
+## Building blocks and AI systems
+
+This design uses a rate limit, a queue, and workers. An AI pipeline uses the same pattern for slow jobs such as embedding a document: accept the upload, queue the work, and retry with a dead-letter path.
+
+Back to [How to approach any system design](/system-design/).

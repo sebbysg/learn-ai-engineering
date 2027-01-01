@@ -1,0 +1,77 @@
+---
+title: Social news feed
+description: Build each reader’s feed, and choose whether to prepare it on write or on read.
+sidebar:
+  order: 3
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+
+## The problem
+
+A reader opens the app and wants recent posts from people they follow. The system can prepare that list when a post is written, or build it when the reader asks.
+
+Fan-out means copying one post to many followers. Fan-out on write prepares feeds early. Fan-out on read builds the feed at read time.
+
+## Requirements
+
+- Publish a post.
+- Show a reader recent posts from accounts they follow.
+- A normal reader should see a new post quickly.
+- A celebrity with millions of followers should not freeze the write path.
+
+## Back-of-envelope numbers
+
+If 10 million people each read a feed 10 times a day, that is 100 million feed reads, about 1,200 a second on average. Writes are fewer, but one write by a popular account can touch millions of feeds.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/news-feed.html" title="News feed architecture" />
+
+## One feed read
+
+<Stepper
+	id="feed-walk"
+	title="Opening a feed"
+	help="This walkthrough assumes most feeds were prepared when posts were written."
+	steps={[
+		{ title: 'Ask', body: 'The reader asks for the next page of their feed.' },
+		{ title: 'Cache', body: 'The API reads the prepared list of post ids for that reader.' },
+		{ title: 'Hydrate', body: 'The API loads the post text for those ids.' },
+		{ title: 'Return', body: 'The reader sees the posts. A missing cache entry can be rebuilt from the follow graph.' },
+	]}
+/>
+
+## What breaks at 10x
+
+<LoadBreak
+	id="load-feed"
+	baseQps={1200}
+	parts={[
+		{ name: 'the feed cache', capacity: 8000, fix: 'add cache capacity and keep only recent post ids' },
+		{ name: 'the post store', capacity: 5000, fix: 'cache popular posts and add read copies' },
+		{ name: 'fan-out workers', capacity: 2000, fix: 'queue the fan-out, and skip precomputing feeds for huge accounts' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Fan-out on write | Fast reads | A popular author creates a huge write burst |
+| Fan-out on read | Cheap writes | A slow read that gathers many authors |
+| A mix | Celebrities are pulled at read time | Two paths to keep correct |
+
+## Common mistakes
+
+- Precomputing feeds for an account with millions of followers.
+- Storing the full post in every follower’s feed, instead of a post id.
+- Showing a feed with no way to rebuild it after a cache loss.
+
+## Building blocks and AI systems
+
+This design uses a cache, a queue, and two stores. An AI product does something similar when it prepares a daily digest ahead of time, instead of gathering every source when the reader opens the page.
+
+Next: [Checkout and payments](/system-design/checkout/).

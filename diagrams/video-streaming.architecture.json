@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Video streaming: upload, prepare versions, and serve from the edge",
+    "locale": "en",
+    "output": "video-streaming.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "creator",
+      "type": "frontend",
+      "label": "Creator",
+      "sublabel": "Uploads a file",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Upload API",
+      "sublabel": "Accept the file",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "objects",
+      "type": "cloud",
+      "label": "Object storage",
+      "sublabel": "Original and versions",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "Transcode queue",
+      "sublabel": "Work that can wait",
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Transcoder",
+      "sublabel": "Make sizes",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "cdn",
+      "type": "cloud",
+      "label": "CDN",
+      "sublabel": "Serve near viewers",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "viewer",
+      "type": "frontend",
+      "label": "Viewer",
+      "sublabel": "Plays the video",
+      "row": 2,
+      "col": 2
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "creator",
+      "to": "api",
+      "label": "Upload"
+    },
+    {
+      "id": "c2",
+      "from": "api",
+      "to": "objects",
+      "label": "Store original"
+    },
+    {
+      "id": "c3",
+      "from": "api",
+      "to": "queue",
+      "label": "Enqueue job"
+    },
+    {
+      "id": "c4",
+      "from": "queue",
+      "to": "worker",
+      "label": "Take job"
+    },
+    {
+      "id": "c5",
+      "from": "worker",
+      "to": "objects",
+      "label": "Write versions"
+    },
+    {
+      "id": "c6",
+      "from": "viewer",
+      "to": "cdn",
+      "label": "Play"
+    },
+    {
+      "id": "c7",
+      "from": "cdn",
+      "to": "objects",
+      "label": "Fetch on miss"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "Follow one request from the person to the store and back."
+      ]
+    }
+  ]
+}

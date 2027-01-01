@@ -12,7 +12,8 @@ Coding agents can write much of the code. The scarce skill is judgement: knowing
 1. [Scoping and discovery](/13-scoping/scoping-and-discovery/)
 2. [Testable requirements and the approach ladder](/13-scoping/requirements-and-approach/)
 3. [System design building blocks](/13-scoping/system-design-blocks/)
-4. [Portfolio project ideas](/13-scoping/portfolio-projects/)
-5. [Self-check](/13-scoping/self-check/)
+4. [System design case studies](/system-design/)
+5. [Portfolio project ideas](/13-scoping/portfolio-projects/)
+6. [Self-check](/13-scoping/self-check/)
 
-6. [Topic map](/13-scoping/topic-map/)
+7. [Topic map](/13-scoping/topic-map/)
