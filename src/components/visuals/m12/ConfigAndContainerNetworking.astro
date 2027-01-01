@@ -1,0 +1,55 @@
+<figure class="lae-concept-card" aria-label="Separating config from secrets and container bind address networking">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Config &amp; container networking</span>
+		<strong>Keep secrets in env vars — bind container servers to <code>0.0.0.0</code> and mount persistent files</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 226" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: Versioned config.yaml and non-committed env vars/secrets inject into one container image. Bottom: Host traffic via -p 8000:8000 reaches 0.0.0.0:8000 inside container but is refused by 127.0.0.1; large models and data sit on a mounted volume.">
+			<!-- Top: Config + Secrets -->
+			<text x="16" y="20" fill="var(--sl-color-accent)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">1. SAME CODE EVERYWHERE — SEPARATE CONFIG AND SECRETS</text>
+
+			<rect x="16" y="30" width="186" height="58" rx="9" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="109" y="52" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">config.yaml (in Git ✓)</text>
+			<text x="109" y="70" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">Defaults · feature lists · paths</text>
+
+			<rect x="227" y="30" width="186" height="58" rx="9" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-dasharray="4 3" />
+			<text x="320" y="52" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">ENV / Secrets (NEVER Git)</text>
+			<text x="320" y="70" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">API keys · DB URL · fail fast if absent</text>
+
+			<rect x="438" y="30" width="186" height="58" rx="9" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" />
+			<text x="531" y="52" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Structured Logs</text>
+			<text x="531" y="70" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">Row counts, drop counts, scores</text>
+
+			<!-- Divider -->
+			<line x1="16" y1="106" x2="624" y2="106" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+
+			<!-- Bottom: Container Networking & Volumes -->
+			<text x="16" y="126" fill="var(--sl-color-accent)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">2. WHY OUTSIDE REQUESTS FAIL: BIND 0.0.0.0 + PUBLISH -p + MOUNT STATE</text>
+
+			<rect x="16" y="138" width="136" height="72" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" />
+			<text x="84" y="162" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Host / Client</text>
+			<text x="84" y="180" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="ui-monospace,monospace">-p 8000:8000</text>
+			<text x="84" y="196" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8" font-family="system-ui,sans-serif">(publishes port)</text>
+
+			<path d="M152 174 H210" stroke="var(--ix-ok)" stroke-width="2" />
+			<circle r="3.4" fill="var(--ix-ok)" class="lae-pulse-dot">
+				<animateMotion dur="2s" repeatCount="indefinite" path="M152 174 H210" />
+			</circle>
+
+			<rect x="210" y="138" width="232" height="72" rx="9" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.6" />
+			<text x="326" y="158" text-anchor="middle" fill="var(--ix-ok)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">Container (non-root user)</text>
+			<text x="326" y="176" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-weight="700" font-family="ui-monospace,monospace">✓ 0.0.0.0:8000 (accepts traffic)</text>
+			<text x="326" y="195" text-anchor="middle" fill="var(--ix-bad)" font-size="8.4" font-weight="700" font-family="ui-monospace,monospace">✕ 127.0.0.1 (refuses host!)</text>
+
+			<path d="M442 174 H478" stroke="var(--lae-warm)" stroke-width="1.8" stroke-dasharray="3 2" />
+
+			<rect x="478" y="138" width="146" height="72" rx="9" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+			<text x="551" y="160" text-anchor="middle" fill="var(--lae-warm)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">Volume Mount</text>
+			<text x="551" y="178" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">Model weights &amp; data</text>
+			<text x="551" y="194" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8" font-family="system-ui,sans-serif">Survives restart ✓</text>
+		</svg>
+	</div>
+	<figcaption>
+		<code>EXPOSE</code> only documents a port; <code>-p</code> actually publishes it. Keep large model files on a volume mount rather than baking gigabytes into the image.
+	</figcaption>
+</figure>

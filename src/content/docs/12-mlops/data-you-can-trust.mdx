@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+import MedallionGatesDiagram from '../../../components/visuals/m12/MedallionGatesDiagram.astro';
+
 A silent upstream change hurts a model as much as a bad architecture, and it is harder to see. Make data movement reliable and visible.
 
 ## Three layers
@@ -14,6 +16,8 @@ A silent upstream change hurts a model as much as a bad architecture, and it is 
 | Bronze | Raw data exactly as it arrived |
 | Silver | Cleaned and consistent data |
 | Gold | Curated, joined, ready for a model or a report |
+
+<MedallionGatesDiagram />
 
 Keep bronze untouched. If cleaning logic is wrong, you reprocess from bronze without calling a source that may have changed. Bronze is also the audit trail.
 

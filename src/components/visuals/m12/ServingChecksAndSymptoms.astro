@@ -1,0 +1,49 @@
+<figure class="lae-concept-card" aria-label="Three pre-quality hosting gates and latency symptom diagnosis for prefill versus decode">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Self-hosting checklist &amp; diagnosis</span>
+		<strong>Check fit, engine, and licence before quality — diagnose slow streams by symptom</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: Three gates before quality (1 Fits in GiB with KV cache, 2 Serving engine supports arch and GPU, 3 Licence permits commercial use). Bottom: Latency symptoms mapping Long wait to Prefill/Queue, Stuttering stream to Decode memory bandwidth, Both + flat TPS to Capacity limit.">
+			<text x="16" y="20" fill="var(--sl-color-accent)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">1. THREE GATES BEFORE QUALITY OR BENCHMARK SCORES</text>
+
+			<rect x="16" y="30" width="194" height="62" rx="9" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="113" y="51" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">1. Does it fit (GiB)?</text>
+			<text x="113" y="68" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">Weights + KV cache × users</text>
+			<text x="113" y="82" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8" font-family="system-ui,sans-serif">+ overhead headroom</text>
+
+			<rect x="223" y="30" width="194" height="62" rx="9" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" />
+			<text x="320" y="51" text-anchor="middle" fill="var(--lae-blue)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">2. Engine support?</text>
+			<text x="320" y="68" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">Model arch, quant format,</text>
+			<text x="320" y="82" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8" font-family="system-ui,sans-serif">GPU gen &amp; chat template</text>
+
+			<rect x="430" y="30" width="194" height="62" rx="9" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+			<text x="527" y="51" text-anchor="middle" fill="var(--lae-warm)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">3. Licence allowed?</text>
+			<text x="527" y="68" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">Commercial &amp; redistribution</text>
+			<text x="527" y="82" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8" font-family="system-ui,sans-serif">Fine-tunes inherit base licence</text>
+
+			<!-- Divider -->
+			<line x1="16" y1="110" x2="624" y2="110" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+
+			<text x="16" y="130" fill="var(--sl-color-accent)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">2. DIAGNOSE SERVING LATENCY BY WHAT THE USER SEES</text>
+
+			<rect x="16" y="140" width="194" height="58" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" />
+			<text x="113" y="160" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">Long pause → normal stream</text>
+			<text x="113" y="177" text-anchor="middle" fill="var(--lae-blue)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">Queueing or Prefill (compute)</text>
+			<text x="113" y="191" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.8" font-family="system-ui,sans-serif">Try prefix caching / shorter prompts</text>
+
+			<rect x="223" y="140" width="194" height="58" rx="8" fill="var(--sl-color-bg-nav)" stroke="var(--lae-warm)" />
+			<text x="320" y="160" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">Stuttering token stream</text>
+			<text x="320" y="177" text-anchor="middle" fill="var(--lae-warm)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">Decode (memory bandwidth)</text>
+			<text x="320" y="191" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.8" font-family="system-ui,sans-serif">Try 8-bit/4-bit quant or batching</text>
+
+			<rect x="430" y="140" width="194" height="58" rx="8" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" />
+			<text x="527" y="160" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">Both slow + flat throughput</text>
+			<text x="527" y="177" text-anchor="middle" fill="var(--ix-bad)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">Server at full capacity</text>
+			<text x="527" y="191" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="7.8" font-family="system-ui,sans-serif">Scale out or cap concurrency</text>
+		</svg>
+	</div>
+	<figcaption>
+		<code>nvidia-smi</code> showing full VRAM is often normal because engines pre-allocate the KV-cache pool — inspect engine running/waiting queues and cache utilisation instead.
+	</figcaption>
+</figure>
