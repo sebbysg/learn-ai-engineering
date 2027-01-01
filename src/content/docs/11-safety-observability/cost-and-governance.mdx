@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import CostPerTask from '../../../components/interactive/CostPerTask.astro';
+import GovernanceIncidentVisual from '../../../components/visuals/m11/GovernanceIncidentVisual.astro';
 
 The measure that matters is cost per successful task, not total spend. A cheaper model that fails more often can cost more per success.
 
@@ -38,6 +39,8 @@ Governance is who decides and who maintains each control. Assurance is the evide
 Define the use first. The same summary is low risk when a colleague reads it and high risk when it automatically triggers a refund.
 
 Grounded is not the same as complete. Grounded means every claim is supported. Complete means nothing needed to act correctly is missing. A fully true summary can still mislead.
+
+<GovernanceIncidentVisual />
 
 A release record lists each claim with its evidence and the versions it covers: application, prompt, model, tool policy, test set, rubric, reviewer, and date. Set pass criteria before testing.
 
