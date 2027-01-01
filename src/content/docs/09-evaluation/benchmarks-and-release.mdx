@@ -5,6 +5,8 @@ sidebar:
   order: 3
 ---
 
+import UnequalErrorsReleaseVisual from '../../../components/visuals/m09/UnequalErrorsReleaseVisual.astro';
+
 ## Benchmarks
 
 Shared tests such as MMLU, GSM8K, and HumanEval make models comparable. They are useful for a shortlist and dangerous as a decision. They may not resemble your task, they may have leaked into training data, and they saturate as models improve. Your own labelled set decides.
@@ -25,6 +27,8 @@ For a summary task, list what each summary must contain, such as the incident, t
 ## Unequal errors
 
 Errors are not equal. For a triage system that either replies automatically or routes to a person, an automatic reply to a sensitive case is the unsafe direction. Routing a routine message to a person is safer and more costly. Count those separately. An overall pass rate mixes them.
+
+<UnequalErrorsReleaseVisual />
 
 Whether a system may act without review is a release decision for a person. Make it on holdout results and the unsafe-error count, not on the overall pass rate. The engineer's job is to present those numbers with counts and baselines.
 

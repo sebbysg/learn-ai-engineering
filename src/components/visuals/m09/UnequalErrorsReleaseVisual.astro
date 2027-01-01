@@ -1,0 +1,32 @@
+<figure class="lae-concept-card" aria-label="Breakdown of unequal errors hidden inside 92 percent accuracy for a release decision">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Release decision discipline</span>
+		<strong>"92% accuracy" never justifies automation until you split what sits inside the other 8%</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 202" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: single 92% bar hiding 8% mixed errors. Bottom: split showing 6% safe escalations to a human versus 2% unsafe auto-replies on sensitive cases, feeding a human release decision.">
+			<!-- Combined misleading bar -->
+			<text x="16" y="22" fill="var(--sl-color-gray-2)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">OVERALL PASS RATE (HIDES DIRECTION OF ERROR):</text>
+			<rect x="16" y="32" width="540" height="28" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="286" y="50" text-anchor="middle" fill="var(--sl-color-white)" font-size="10" font-weight="700" font-family="ui-monospace,monospace">92% correct (92 / 100)</text>
+			<rect x="560" y="32" width="64" height="28" rx="6" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+			<text x="592" y="50" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">8% err</text>
+
+			<!-- Split error boxes -->
+			<text x="16" y="88" fill="var(--sl-color-accent)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">COUNT UNEQUAL ERRORS SEPARATELY ON THE HOLDOUT SET:</text>
+
+			<rect x="16" y="98" width="296" height="86" rx="10" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.5" />
+			<text x="30" y="120" fill="var(--lae-blue)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">SAFE DIRECTION · Over-escalation (6/100)</text>
+			<text x="30" y="140" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">Routine message routed to a human agent</text>
+			<text x="30" y="160" fill="var(--sl-color-gray-2)" font-size="8.6" font-family="system-ui,sans-serif">Costly in staff time, but safe for the customer</text>
+
+			<rect x="328" y="98" width="296" height="86" rx="10" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.8" />
+			<text x="342" y="120" fill="var(--ix-bad)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✕ UNSAFE DIRECTION · Wrong auto-reply (2/100)</text>
+			<text x="342" y="140" fill="var(--sl-color-white)" font-size="9" font-family="system-ui,sans-serif">Bot replies automatically on a sensitive case</text>
+			<text x="342" y="160" fill="var(--ix-bad)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">This count governs whether automation ships!</text>
+		</svg>
+	</div>
+	<figcaption>
+		Public benchmarks (MMLU, GSM8K, HumanEval) only shortlist candidates. A person approves automation using holdout counts, baselines, and the unsafe-error rate.
+	</figcaption>
+</figure>

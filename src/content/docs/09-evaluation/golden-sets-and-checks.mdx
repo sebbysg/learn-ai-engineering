@@ -7,6 +7,7 @@ sidebar:
 
 import EvalExplorer from '../../../components/interactive/EvalExplorer.astro';
 import CodeCell from '../../../components/interactive/CodeCell.astro';
+import BaselinesComparisonChart from '../../../components/visuals/m09/BaselinesComparisonChart.astro';
 
 An evaluation runs fixed inputs through your system and scores the outputs. It has three parts: the inputs, the checks, and the score.
 
@@ -48,6 +49,8 @@ A refusal counter that matches one exact string will mark an honest refusal in o
 | The current system | Whether the change is an improvement |
 
 Here is an example with invented numbers. A policy bot scores 68% (34 of 50). An always-refuse dummy scores 16%, because 8 questions cannot be answered and refusing is correct for them. A human-written reference scores only 24% (12 of 50), for a different reason: it fails the format checks. With retrieval removed, the bot drops to 10% (5 of 50). Retrieval is carrying the system. The checks over-reward format, so they need fixing before the human reference can serve as a ceiling.
+
+<BaselinesComparisonChart />
 
 ## Try the retrieval metrics
 

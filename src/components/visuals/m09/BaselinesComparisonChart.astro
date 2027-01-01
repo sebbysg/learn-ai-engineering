@@ -1,0 +1,34 @@
+<figure class="lae-concept-card" aria-label="Bar chart comparing policy bot score against trivial, ablation, and human reference baselines">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Reading a score with baselines</span>
+		<strong>One score alone hides everything — compare against floor, ablation, and human reference</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 198" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart on 50 cases: Policy bot 68% (34/50), Human reference 24% (12/50 due to overly rigid format checks), Always-refuse dummy 16% (8/50), Without retrieval ablation 10% (5/50)">
+			<!-- Row 1: Policy bot -->
+			<text x="16" y="34" fill="var(--sl-color-white)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">Policy bot</text>
+			<rect x="164" y="18" width="272" height="24" rx="5" fill="var(--sl-color-accent)" />
+			<text x="444" y="34" fill="var(--sl-color-accent)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">68% (34/50)</text>
+
+			<!-- Row 2: Human reference -->
+			<text x="16" y="76" fill="var(--sl-color-white)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">Human reference</text>
+			<rect x="164" y="60" width="96" height="24" rx="5" fill="var(--ix-bad)" />
+			<text x="268" y="76" fill="var(--ix-bad)" font-size="9.2" font-weight="700" font-family="ui-monospace,monospace">24% (12/50) ← format checks broken!</text>
+
+			<!-- Row 3: Always-refuse dummy -->
+			<text x="16" y="118" fill="var(--sl-color-white)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">Always-refuse floor</text>
+			<rect x="164" y="102" width="64" height="24" rx="5" fill="var(--lae-blue)" />
+			<text x="236" y="118" fill="var(--lae-blue)" font-size="9.2" font-weight="700" font-family="ui-monospace,monospace">16% (8/50 unanswerable cases)</text>
+
+			<!-- Row 4: Ablation w/o retrieval -->
+			<text x="16" y="160" fill="var(--sl-color-white)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">No retrieval (ablation)</text>
+			<rect x="164" y="144" width="40" height="24" rx="5" fill="var(--lae-warm)" />
+			<text x="212" y="160" fill="var(--lae-warm)" font-size="9.2" font-weight="700" font-family="ui-monospace,monospace">10% (5/50) ← proves retrieval carries it</text>
+
+			<text x="320" y="188" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.8" font-family="system-ui,sans-serif">Always quote counts with rates: on 50 cases, every single answer moves the score by 2 percentage points.</text>
+		</svg>
+	</div>
+	<figcaption>
+		When a human reference scores only 24%, the grader is rewarding rigid formatting over truth — fix the checks before trusting higher bot scores.
+	</figcaption>
+</figure>
