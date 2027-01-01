@@ -1,0 +1,35 @@
+<figure class="lae-concept-card" aria-label="Prompt caching prefix match comparison showing why dynamic timestamps break caching">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Prompt caching mechanics</span>
+		<strong>Cache matches from token 1 — put stable instructions first and changing text last</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 182" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: putting a changing timestamp first causes a 0% cache miss on the whole prompt. Bottom: putting stable instructions and handbook first gives a cache hit and leaves only the user question uncached.">
+			<!-- Top: Cache busting -->
+			<text x="16" y="22" fill="var(--ix-bad)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✕ CACHE MISS (changing timestamp at token 1 invalidates everything after it)</text>
+			<rect x="16" y="32" width="110" height="42" rx="7" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.6" />
+			<text x="71" y="50" text-anchor="middle" fill="var(--ix-bad)" font-size="9" font-weight="700" font-family="ui-monospace,monospace">14:02:11</text>
+			<text x="71" y="65" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8" font-family="system-ui,sans-serif">Changes!</text>
+
+			<rect x="132" y="32" width="320" height="42" rx="7" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-dasharray="4 3" />
+			<text x="292" y="50" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">System instructions + Handbook (10,000 tokens)</text>
+			<text x="292" y="65" text-anchor="middle" fill="var(--ix-bad)" font-size="8.4" font-weight="700" font-family="system-ui,sans-serif">Re-processed at full price every call ✕</text>
+
+			<rect x="458" y="32" width="166" height="42" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+			<text x="541" y="57" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-family="system-ui,sans-serif">User question</text>
+
+			<!-- Bottom: Cache hit -->
+			<text x="16" y="106" fill="var(--ix-ok)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✓ CACHE HIT (identical stable prefix reused across turns &amp; users)</text>
+			<rect x="16" y="116" width="436" height="46" rx="7" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.8" />
+			<text x="234" y="136" text-anchor="middle" fill="var(--sl-color-white)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">Stable system instructions + Reference handbook (10,000 tokens)</text>
+			<text x="234" y="153" text-anchor="middle" fill="var(--ix-ok)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">✓ CACHED PREFIX — discounted price &amp; faster prefill</text>
+
+			<rect x="458" y="116" width="166" height="46" rx="7" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.5" />
+			<text x="541" y="136" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">User question + time</text>
+			<text x="541" y="153" text-anchor="middle" fill="var(--lae-blue)" font-size="8.2" font-family="system-ui,sans-serif">Only tail paid fresh</text>
+		</svg>
+	</div>
+	<figcaption>
+		Always verify reported <code>cached_tokens</code> in the provider response rather than assuming caching kicked in — a single dynamic character at token 1 breaks the entire prefix.
+	</figcaption>
+</figure>
