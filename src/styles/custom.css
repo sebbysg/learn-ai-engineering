@@ -7,6 +7,101 @@
 @import '@fontsource/atkinson-hyperlegible/400-italic.css';
 @import './interactive.css';
 
+.time-estimate,
+.lesson-times,
+.read-aloud {
+	margin: 0 0 1rem;
+	padding: 0.75rem 0.9rem;
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.7rem;
+	background: var(--sl-color-bg-nav);
+	color: var(--sl-color-white);
+}
+
+.time-estimate {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 0.9rem;
+	font-size: 0.92rem;
+}
+
+.time-badge {
+	display: inline-block;
+	margin: -0.4rem 0 0.6rem;
+	padding: 0.05rem 0.4rem;
+	border-radius: 999px;
+	border: 1px solid var(--sl-color-hairline-light);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--sl-color-gray-2);
+	white-space: nowrap;
+}
+
+.lesson-times ul {
+	list-style: none;
+	padding: 0;
+}
+
+.lesson-times li {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: 0.25rem 0;
+}
+
+.read-aloud-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	align-items: center;
+}
+
+.read-aloud-controls button,
+.read-from-here {
+	min-height: 2.4rem;
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.85rem;
+	font-weight: 600;
+	padding: 0.28rem 0.7rem;
+	border-radius: 0.45rem;
+	border: 1px solid var(--sl-color-accent);
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-accent-high);
+}
+
+.read-aloud-controls select {
+	min-height: 2.4rem;
+	font: inherit;
+	color: var(--sl-color-white);
+	background: var(--sl-color-black);
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.45rem;
+}
+
+.read-from-here {
+	margin-left: 0.4rem;
+	font-size: 0.75rem;
+}
+
+.read-aloud-active {
+	outline: 2px solid var(--sl-color-accent);
+	outline-offset: 2px;
+	background: var(--sl-color-accent-low);
+}
+
+.read-aloud-status {
+	margin: 0.45rem 0 0;
+	color: var(--sl-color-gray-2);
+}
+
+@media (max-width: 40rem) {
+	.read-aloud-controls label,
+	.read-aloud-controls select {
+		width: 100%;
+	}
+}
+
 /* Warm, friendly neutral palette (deep teal + warm terracotta highlight).
    Leaves Starlight's core gray/white/black contrast tokens readable in both themes. */
 :root {
