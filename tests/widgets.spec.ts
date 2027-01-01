@@ -454,4 +454,15 @@ test('module 3 agent request inspector switches weak vs bounded prompt and highl
 	await expect(ag.locator('[data-ag-box]')).toContainText('more robust');
 });
 
+test('module 4 encoding explorer switches between one-hot, ordinal, and target encoding', async ({ page }) => {
+	await page.goto('/04-data-ml/cleaning-and-features/');
+	const enc = page.locator('[data-m04-enc]');
+	await expect(enc.locator('[data-enc-panel]')).toContainText('is_tea');
+	await enc.locator('[data-enc-kind="ordinal"]').click();
+	await expect(enc.locator('[data-enc-panel]')).toContainText('size_ord');
+	await enc.locator('[data-enc-kind="target"]').click();
+	await expect(enc.locator('[data-enc-panel]')).toContainText('train_mean_y');
+});
+
+
 

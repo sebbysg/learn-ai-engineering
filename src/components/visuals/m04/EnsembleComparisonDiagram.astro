@@ -1,0 +1,72 @@
+<figure class="lae-concept-card" aria-label="Comparison of Random Forest parallel averaging versus Gradient Boosting sequential error correction">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Ensembles mental model</span>
+		<strong>Random Forest averages parallel trees — Gradient Boosting corrects mistakes sequentially</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 248" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: Random Forest trains independent deep trees in parallel and averages predictions. Right: Gradient Boosting trains shallow trees sequentially, each fixing previous residuals. Bottom: practical baseline ladder.">
+			<!-- Left: Random Forest -->
+			<rect x="14" y="14" width="298" height="162" rx="11" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" stroke-width="1.6" />
+			<text x="163" y="36" text-anchor="middle" fill="var(--lae-blue)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">RANDOM FOREST (Parallel · Bagging)</text>
+
+			<rect x="30" y="50" width="78" height="50" rx="7" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" />
+			<text x="69" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Tree 1</text>
+			<text x="69" y="88" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">deep · subset</text>
+
+			<rect x="124" y="50" width="78" height="50" rx="7" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" />
+			<text x="163" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Tree 2</text>
+			<text x="163" y="88" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">deep · subset</text>
+
+			<rect x="218" y="50" width="78" height="50" rx="7" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" />
+			<text x="257" y="72" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Tree N</text>
+			<text x="257" y="88" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">deep · subset</text>
+
+			<path d="M69 100 L163 124 M163 100 L163 124 M257 100 L163 124" stroke="var(--lae-blue)" stroke-width="1.6" />
+			<rect x="86" y="124" width="154" height="36" rx="7" fill="var(--sl-color-black)" stroke="var(--lae-blue)" />
+			<text x="163" y="146" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.8" font-weight="700" font-family="system-ui,sans-serif">Average / Majority Vote</text>
+
+			<!-- Right: Gradient Boosting -->
+			<rect x="328" y="14" width="298" height="162" rx="11" fill="var(--sl-color-bg-nav)" stroke="var(--lae-warm)" stroke-width="1.6" />
+			<text x="477" y="36" text-anchor="middle" fill="var(--lae-warm)" font-size="11" font-weight="700" font-family="system-ui,sans-serif">GRADIENT BOOSTING (Sequential)</text>
+
+			<rect x="342" y="58" width="74" height="54" rx="7" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+			<text x="379" y="80" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Tree 1</text>
+			<text x="379" y="96" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">shallow</text>
+
+			<path d="M416 85 H442" stroke="var(--lae-warm)" stroke-width="2" />
+			<text x="429" y="75" text-anchor="middle" fill="var(--lae-warm)" font-size="8" font-weight="700" font-family="system-ui,sans-serif">err</text>
+
+			<rect x="442" y="58" width="74" height="54" rx="7" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+			<text x="479" y="80" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Tree 2</text>
+			<text x="479" y="96" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">fixes err 1</text>
+
+			<path d="M516 85 H540" stroke="var(--lae-warm)" stroke-width="2" />
+			<text x="528" y="75" text-anchor="middle" fill="var(--lae-warm)" font-size="8" font-weight="700" font-family="system-ui,sans-serif">err</text>
+
+			<rect x="540" y="58" width="74" height="54" rx="7" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+			<text x="577" y="80" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Tree 3</text>
+			<text x="577" y="96" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">fixes err 2</text>
+
+			<circle r="3.6" fill="var(--lae-warm)" class="lae-pulse-dot">
+				<animateMotion dur="2.8s" repeatCount="indefinite" path="M379 85 H577" />
+			</circle>
+
+			<rect x="358" y="124" width="238" height="36" rx="7" fill="var(--sl-color-black)" stroke="var(--lae-warm)" />
+			<text x="477" y="146" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Sum scaled by learning rate (watch overfit)</text>
+
+			<!-- Bottom practical ladder -->
+			<text x="320" y="202" text-anchor="middle" fill="var(--sl-color-accent)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">PRACTICAL TABULAR DEFAULT LADDER</text>
+			<rect x="54" y="210" width="146" height="28" rx="6" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+			<text x="127" y="228" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">1. Naive baseline</text>
+			<path d="M200 224 H244" stroke="var(--sl-color-accent)" stroke-width="1.8" />
+			<rect x="244" y="210" width="152" height="28" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="320" y="228" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">2. Linear / Logistic</text>
+			<path d="M396 224 H440" stroke="var(--sl-color-accent)" stroke-width="1.8" />
+			<rect x="440" y="210" width="146" height="28" rx="6" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" />
+			<text x="513" y="228" text-anchor="middle" fill="var(--ix-ok)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">3. Gradient boosting</text>
+		</svg>
+	</div>
+	<figcaption>
+		Adding trees to a Random Forest lowers variance safely; adding too many trees or too high a learning rate in Gradient Boosting can start fitting noise.
+	</figcaption>
+</figure>
