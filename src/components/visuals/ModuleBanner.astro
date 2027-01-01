@@ -231,6 +231,26 @@ const MODULES: Record<string, ModuleMeta> = {
 			<rect x="234" y="58" width="34" height="22" rx="5" fill="var(--sl-color-black)" stroke="var(--lae-warm)"/>
 		`,
 	},
+	'system-design': {
+		num: '19 Case Studies',
+		track: 'System Design',
+		tone: 'blue',
+		tagline: 'Worked architectures across classic web systems, data & ML platforms, and production LLM apps.',
+		art: `
+			<rect x="14" y="16" width="84" height="24" rx="6" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.5"/>
+			<text x="56" y="32" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">Classic (8)</text>
+			<rect x="14" y="46" width="84" height="24" rx="6" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.5"/>
+			<text x="56" y="62" text-anchor="middle" fill="var(--lae-blue)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">Data &amp; ML (4)</text>
+			<rect x="14" y="76" width="84" height="24" rx="6" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.5"/>
+			<text x="56" y="92" text-anchor="middle" fill="var(--lae-warm)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">LLM &amp; AI (7)</text>
+			<path d="M98 28 H134 V58 M98 58 H164 M98 88 H134 V58" stroke="var(--lae-blue)" stroke-width="1.7" fill="none"/>
+			<circle r="3.2" fill="var(--lae-blue)" class="lae-pulse-dot"><animateMotion dur="2.6s" repeatCount="indefinite" path="M98 58 H164"/></circle>
+			<rect x="164" y="22" width="122" height="72" rx="10" fill="var(--sl-color-black)" stroke="var(--lae-blue)" stroke-width="1.8"/>
+			<text x="225" y="44" text-anchor="middle" fill="var(--sl-color-white)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">7-Step Method</text>
+			<text x="225" y="62" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.6" font-family="system-ui,sans-serif">QPS · Diagram · 10x</text>
+			<text x="225" y="78" text-anchor="middle" fill="var(--lae-blue)" font-size="8.6" font-weight="700" font-family="system-ui,sans-serif">Trade-offs &amp; Quiz</text>
+		`,
+	},
 };
 
 const meta = MODULES[moduleId];

@@ -207,10 +207,11 @@ const checks = [
 			if (firstMissing === -1) {
 				box.dataset.allDone = 'true';
 				badge.textContent = 'Strong foundation';
-				title.textContent = 'Jump into Agents, Safety, MLOps, or Capstones';
-				reason.textContent = 'You already have the core habits. Start at Module 10 or test yourself with a capstone or timed mock exam.';
-				link.href = '/10-agents/';
-				link.textContent = 'Open Module 10 →';
+				title.textContent = 'Jump into Agents, System Design Case Studies, or Capstones';
+				reason.textContent =
+					'You already have the core habits. Continue at Module 10, practise with the 19 System Design case studies, or try a capstone.';
+				link.href = '/system-design/';
+				link.textContent = 'Open System Design →';
 			} else {
 				const rec = checks[firstMissing];
 				box.dataset.allDone = 'false';
