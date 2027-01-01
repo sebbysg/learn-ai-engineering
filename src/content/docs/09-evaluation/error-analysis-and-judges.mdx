@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import Scenario from '../../../components/interactive/Scenario.astro';
+import JudgeAgreementVisual from '../../../components/visuals/m09/JudgeAgreementVisual.astro';
 
 Categories chosen in advance find only what they name. Start from the failures themselves.
 
@@ -37,6 +38,8 @@ If verdicts differ by one answer between runs, that is variance. Re-running unti
 ## A worked agreement check
 
 50 answers labelled by people: 40 pass and 10 fail. Judge A agrees on 44, all 40 passes but only 4 of the 10 fails. Judge B agrees on 43: 34 of 40 passes and 9 of 10 fails. Judge A looks better overall and would let 6 bad answers through. When a missed failure is the costly error, Judge B is the safer choice.
+
+<JudgeAgreementVisual />
 
 <Scenario
 	id="judge-choice"
