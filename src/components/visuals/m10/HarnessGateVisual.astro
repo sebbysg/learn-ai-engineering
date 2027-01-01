@@ -1,0 +1,46 @@
+<figure class="lae-concept-card" aria-label="Agent harness boundary showing validation, session authorisation, capped execution, and stall detection">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">The code harness boundary</span>
+		<strong>The model only proposes a tool call — your code harness validates, authorises, caps, and runs it</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 198" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LLM sends proposed tool request into the Code Harness containing Schema check, Session auth check, Capped execution, and Budget/Stall monitor before returning a bounded result to history.">
+			<!-- Model box -->
+			<rect x="16" y="42" width="132" height="106" rx="10" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.6" />
+			<text x="82" y="72" text-anchor="middle" fill="var(--lae-blue)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Model</text>
+			<text x="82" y="94" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">Never executes</text>
+			<text x="82" y="108" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">anything directly</text>
+			<text x="82" y="132" text-anchor="middle" fill="var(--lae-blue)" font-size="8.4" font-family="ui-monospace,monospace">proposes tool(args)</text>
+
+			<!-- Arrow into harness -->
+			<path d="M148 84 H196" stroke="var(--sl-color-accent)" stroke-width="2.2" />
+			<circle r="3.6" fill="var(--sl-color-accent)" class="lae-pulse-dot">
+				<animateMotion dur="2s" repeatCount="indefinite" path="M148 84 H196" />
+			</circle>
+			<path d="M196 118 H148" stroke="var(--ix-ok)" stroke-width="1.8" stroke-dasharray="4 3" />
+
+			<!-- Harness container -->
+			<rect x="196" y="14" width="428" height="168" rx="12" fill="var(--sl-color-bg-nav)" stroke="var(--ix-ok)" stroke-width="1.8" />
+			<text x="410" y="34" text-anchor="middle" fill="var(--ix-ok)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">CODE HARNESS (TRUSTED APPLICATION BOUNDARY)</text>
+
+			<rect x="212" y="46" width="190" height="54" rx="8" fill="var(--sl-color-black)" stroke="var(--sl-color-accent)" />
+			<text x="307" y="67" text-anchor="middle" fill="var(--sl-color-accent)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">1. Schema &amp; allow-list</text>
+			<text x="307" y="84" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.4" font-family="system-ui,sans-serif">Validate args · never eval()</text>
+
+			<rect x="418" y="46" width="190" height="54" rx="8" fill="var(--sl-color-black)" stroke="var(--ix-bad)" />
+			<text x="513" y="67" text-anchor="middle" fill="var(--ix-bad)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">2. Session auth in code</text>
+			<text x="513" y="84" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.4" font-family="system-ui,sans-serif">Match user_id from session</text>
+
+			<rect x="212" y="112" width="190" height="56" rx="8" fill="var(--sl-color-black)" stroke="var(--ix-ok)" />
+			<text x="307" y="133" text-anchor="middle" fill="var(--ix-ok)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">3. Run &amp; cap output</text>
+			<text x="307" y="150" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.4" font-family="system-ui,sans-serif">Catch errors · return 1 result/call</text>
+
+			<rect x="418" y="112" width="190" height="56" rx="8" fill="var(--sl-color-black)" stroke="var(--lae-warm)" />
+			<text x="513" y="133" text-anchor="middle" fill="var(--lae-warm)" font-size="9.2" font-weight="700" font-family="system-ui,sans-serif">4. Caps &amp; stall monitor</text>
+			<text x="513" y="150" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.4" font-family="system-ui,sans-serif">Steps/time/cost · nudge → stop</text>
+		</svg>
+	</div>
+	<figcaption>
+		A prompt rule like "staff may only see their own record" can be talked around — check the requested ID against the signed-in session in code, and keep stopped runs marked <code>stalled</code> or <code>budget_exhausted</code>.
+	</figcaption>
+</figure>

@@ -1,0 +1,51 @@
+<figure class="lae-concept-card" aria-label="Context management policies and multi-step agent architecture patterns">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Context &amp; multi-step architectures</span>
+		<strong>Guard early user constraints against windowing — pick routers when code must audit decisions</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 226" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: Windowing drops early constraint 'do not touch payments', while Compaction keeps constraints intact. Bottom: Router, Lead with sub-agents, and Plan-then-Execute architectures with human approval gate.">
+			<!-- Top: Context windowing trap -->
+			<text x="16" y="20" fill="var(--sl-color-accent)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">1. CONTEXT POLICY TEST: DOES AN EARLY CONSTRAINT SURVIVE TURN 10?</text>
+
+			<rect x="16" y="30" width="174" height="50" rx="7" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-dasharray="4 3" />
+			<text x="103" y="50" text-anchor="middle" fill="var(--ix-bad)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">Turn 1 (DROPPED!)</text>
+			<text x="103" y="66" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.2" font-family="ui-monospace,monospace">"Do not touch payments"</text>
+
+			<rect x="198" y="30" width="214" height="50" rx="7" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-hairline-light)" />
+			<text x="305" y="50" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">Turns 2–7 · Tool outputs</text>
+			<text x="305" y="66" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.2" font-family="system-ui,sans-serif">Middle facts used worst · trim carefully</text>
+
+			<rect x="420" y="30" width="204" height="50" rx="7" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" />
+			<text x="522" y="50" text-anchor="middle" fill="var(--ix-ok)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">Turns 8–10 (Kept by window)</text>
+			<text x="522" y="66" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.2" font-family="system-ui,sans-serif">Pin constraints + verify cache prefix ✓</text>
+
+			<!-- Divider -->
+			<line x1="16" y1="98" x2="624" y2="98" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+
+			<!-- Bottom: 3 architectures + approval gate -->
+			<text x="16" y="118" fill="var(--sl-color-accent)" font-size="9.6" font-weight="700" font-family="system-ui,sans-serif">2. MULTI-STEP PATTERNS (ALWAYS REQUIRE HUMAN APPROVAL FOR IRREVERSIBLE ACTIONS)</text>
+
+			<rect x="16" y="128" width="194" height="82" rx="9" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.5" />
+			<text x="113" y="149" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Router (auditable ✓)</text>
+			<text x="113" y="168" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="system-ui,sans-serif">Returns decision + reason</text>
+			<text x="113" y="183" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="system-ui,sans-serif">Code routes to human or refusal</text>
+			<text x="113" y="199" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="8.2" font-family="system-ui,sans-serif">Beats silent handoffs</text>
+
+			<rect x="223" y="128" width="194" height="82" rx="9" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.5" />
+			<text x="320" y="149" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Lead + Sub-agents</text>
+			<text x="320" y="168" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="system-ui,sans-serif">Parallel independent lookups</text>
+			<text x="320" y="183" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="system-ui,sans-serif">Isolated contexts · higher cost</text>
+			<text x="320" y="199" text-anchor="middle" fill="var(--lae-blue)" font-size="8.2" font-family="system-ui,sans-serif">Pass exact task facts in</text>
+
+			<rect x="430" y="128" width="194" height="82" rx="9" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.5" />
+			<text x="527" y="149" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Irreversible Action Gate</text>
+			<text x="527" y="168" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="system-ui,sans-serif">Send · Pay · Delete · Failover</text>
+			<text x="527" y="183" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.5" font-family="system-ui,sans-serif">Show exact action to person,</text>
+			<text x="527" y="199" text-anchor="middle" fill="var(--lae-warm)" font-size="8.2" font-weight="700" font-family="system-ui,sans-serif">not model's summary!</text>
+		</svg>
+	</div>
+	<figcaption>
+		When long-term memory disagrees with a live tool result, the tool wins — label provenance on every context item so stale or poisoned data can be traced backwards.
+	</figcaption>
+</figure>
