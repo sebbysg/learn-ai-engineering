@@ -127,7 +127,7 @@ test('diagram frame expands, closes on Escape, and syncs theme', async ({ page }
 	await expect(frame).toHaveAttribute('data-expanded', 'false');
 });
 
-test('accessibility settings switch theme, OpenDyslexic font, and text size and persist across pages', async ({ page }) => {
+test('accessibility settings switch theme, OpenDyslexic font, text size, contrast, motion, spacing, and width and persist across pages', async ({ page }) => {
 	await page.goto('/');
 	await page.locator('[data-a11y-open]').first().click();
 	const dialog = page.locator('#lae-a11y-dialog');
@@ -136,6 +136,12 @@ test('accessibility settings switch theme, OpenDyslexic font, and text size and 
 	await dialog.locator('[data-a11y-theme="dark"]').click();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
+	await dialog.locator('[data-a11y-contrast]').click();
+	await expect(page.locator('html')).toHaveAttribute('data-contrast', 'high');
+
+	await dialog.locator('[data-a11y-motion]').click();
+	await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
+
 	await dialog.locator('[data-a11y-font="opendyslexic"]').click();
 	await expect(page.locator('html')).toHaveAttribute('data-font', 'opendyslexic');
 	const fontFamily = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
@@ -143,20 +149,32 @@ test('accessibility settings switch theme, OpenDyslexic font, and text size and 
 
 	await dialog.locator('[data-a11y-larger]').click();
 	await expect(dialog.locator('[data-a11y-size-label]')).toHaveText('115%');
+
+	await dialog.locator('[data-a11y-spacing="wide"]').click();
+	await expect(page.locator('html')).toHaveAttribute('data-spacing', 'wide');
+
+	await dialog.locator('[data-a11y-width="narrow"]').click();
+	await expect(page.locator('html')).toHaveAttribute('data-width', 'narrow');
+
 	await dialog.locator('[data-a11y-done]').click();
 	await expect(dialog).not.toBeVisible();
 
 	// Persist across navigation to another lesson page
 	await page.goto('/01-environment/');
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	await expect(page.locator('html')).toHaveAttribute('data-contrast', 'high');
+	await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
 	await expect(page.locator('html')).toHaveAttribute('data-font', 'opendyslexic');
+	await expect(page.locator('html')).toHaveAttribute('data-spacing', 'wide');
+	await expect(page.locator('html')).toHaveAttribute('data-width', 'narrow');
 	const scale = await page.evaluate(() => document.documentElement.style.getPropertyValue('--lae-font-scale'));
 	expect(scale).toBe('1.15');
 
-	// Reset restores defaults
+	// Reset restores all defaults
 	await page.locator('[data-a11y-open]').first().click();
 	await dialog.locator('[data-a11y-reset]').click();
 	await expect(dialog.locator('[data-a11y-size-label]')).toHaveText('100%');
-	const fontAttr = await page.locator('html').getAttribute('data-font');
-	expect(fontAttr).toBeNull();
+	for (const attr of ['data-font', 'data-contrast', 'data-motion', 'data-spacing', 'data-width']) {
+		expect(await page.locator('html').getAttribute(attr)).toBeNull();
+	}
 });

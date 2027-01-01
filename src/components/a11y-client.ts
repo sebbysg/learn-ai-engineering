@@ -1,9 +1,17 @@
 export type ThemePref = 'auto' | 'light' | 'dark';
 export type FontPref = 'default' | 'atkinson' | 'opendyslexic' | 'serif';
+export type ContrastPref = 'default' | 'high';
+export type MotionPref = 'default' | 'reduced';
+export type SpacingPref = 'default' | 'relaxed' | 'wide';
+export type WidthPref = 'narrow' | 'default' | 'wide';
 
 export interface A11yPrefs {
 	font: FontPref;
 	scale: number;
+	contrast: ContrastPref;
+	motion: MotionPref;
+	spacing: SpacingPref;
+	width: WidthPref;
 }
 
 const THEME_KEY = 'starlight-theme';
@@ -11,6 +19,17 @@ const A11Y_KEY = 'learn-ai-engineering:a11y:v1';
 export const SCALES = [0.9, 1, 1.15, 1.3, 1.45] as const;
 
 const VALID_FONTS: FontPref[] = ['default', 'atkinson', 'opendyslexic', 'serif'];
+const VALID_SPACINGS: SpacingPref[] = ['default', 'relaxed', 'wide'];
+const VALID_WIDTHS: WidthPref[] = ['narrow', 'default', 'wide'];
+
+const DEFAULT_PREFS: A11yPrefs = {
+	font: 'default',
+	scale: 1,
+	contrast: 'default',
+	motion: 'default',
+	spacing: 'default',
+	width: 'default',
+};
 
 function getSystemTheme(): 'light' | 'dark' {
 	return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -41,25 +60,37 @@ export function loadA11yPrefs(): A11yPrefs {
 		const raw = localStorage.getItem(A11Y_KEY);
 		if (raw) {
 			const parsed = JSON.parse(raw) as Partial<A11yPrefs>;
-			const font = VALID_FONTS.includes(parsed.font as FontPref) ? (parsed.font as FontPref) : 'default';
-			const scale =
-				typeof parsed.scale === 'number' && parsed.scale >= 0.85 && parsed.scale <= 1.5
-					? parsed.scale
-					: 1;
-			return { font, scale };
+			return {
+				font: VALID_FONTS.includes(parsed.font as FontPref) ? (parsed.font as FontPref) : 'default',
+				scale:
+					typeof parsed.scale === 'number' && parsed.scale >= 0.85 && parsed.scale <= 1.5
+						? parsed.scale
+						: 1,
+				contrast: parsed.contrast === 'high' ? 'high' : 'default',
+				motion: parsed.motion === 'reduced' ? 'reduced' : 'default',
+				spacing: VALID_SPACINGS.includes(parsed.spacing as SpacingPref)
+					? (parsed.spacing as SpacingPref)
+					: 'default',
+				width: VALID_WIDTHS.includes(parsed.width as WidthPref) ? (parsed.width as WidthPref) : 'default',
+			};
 		}
 	} catch {
 		// ignore
 	}
-	return { font: 'default', scale: 1 };
+	return { ...DEFAULT_PREFS };
+}
+
+function setDataAttr(name: string, value: string, defaultVal = 'default'): void {
+	if (value === defaultVal) delete document.documentElement.dataset[name];
+	else document.documentElement.dataset[name] = value;
 }
 
 export function applyA11yPrefs(prefs: A11yPrefs): void {
-	if (prefs.font === 'default') {
-		delete document.documentElement.dataset.font;
-	} else {
-		document.documentElement.dataset.font = prefs.font;
-	}
+	setDataAttr('font', prefs.font);
+	setDataAttr('contrast', prefs.contrast);
+	setDataAttr('motion', prefs.motion);
+	setDataAttr('spacing', prefs.spacing);
+	setDataAttr('width', prefs.width);
 	document.documentElement.style.setProperty('--lae-font-scale', String(prefs.scale));
 	try {
 		localStorage.setItem(A11Y_KEY, JSON.stringify(prefs));
@@ -88,6 +119,20 @@ function buildDialog(): HTMLDialogElement {
 					<button type="button" class="lae-a11y-opt" data-a11y-theme="light" aria-pressed="false">Light</button>
 					<button type="button" class="lae-a11y-opt" data-a11y-theme="dark" aria-pressed="false">Dark</button>
 					<button type="button" class="lae-a11y-opt" data-a11y-theme="auto" aria-pressed="false">Auto</button>
+				</div>
+			</fieldset>
+
+			<fieldset class="lae-a11y-group">
+				<legend>Contrast &amp; motion</legend>
+				<div class="lae-a11y-toggles">
+					<button type="button" class="lae-a11y-toggle" data-a11y-contrast aria-pressed="false">
+						<span>High contrast</span>
+						<span class="lae-switch-pill" aria-hidden="true"></span>
+					</button>
+					<button type="button" class="lae-a11y-toggle" data-a11y-motion aria-pressed="false">
+						<span>Reduce motion</span>
+						<span class="lae-switch-pill" aria-hidden="true"></span>
+					</button>
 				</div>
 			</fieldset>
 
@@ -129,9 +174,27 @@ function buildDialog(): HTMLDialogElement {
 				</div>
 			</fieldset>
 
+			<fieldset class="lae-a11y-group">
+				<legend>Line spacing</legend>
+				<div class="lae-a11y-seg">
+					<button type="button" class="lae-a11y-opt" data-a11y-spacing="default" aria-pressed="false">Standard</button>
+					<button type="button" class="lae-a11y-opt" data-a11y-spacing="relaxed" aria-pressed="false">Relaxed</button>
+					<button type="button" class="lae-a11y-opt" data-a11y-spacing="wide" aria-pressed="false">Wide</button>
+				</div>
+			</fieldset>
+
+			<fieldset class="lae-a11y-group">
+				<legend>Reading width</legend>
+				<div class="lae-a11y-seg">
+					<button type="button" class="lae-a11y-opt" data-a11y-width="narrow" aria-pressed="false">Focused</button>
+					<button type="button" class="lae-a11y-opt" data-a11y-width="default" aria-pressed="false">Standard</button>
+					<button type="button" class="lae-a11y-opt" data-a11y-width="wide" aria-pressed="false">Wide</button>
+				</div>
+			</fieldset>
+
 			<div class="lae-a11y-preview">
 				<span class="lae-a11y-preview-label">Live preview</span>
-				The quick brown fox jumps over 10 lazy dogs. Clear text makes studying easier.
+				The quick brown fox jumps over 10 lazy dogs. Clear spacing and contrast make studying easier.
 			</div>
 		</div>
 		<div class="lae-a11y-foot">
@@ -170,6 +233,14 @@ export function mountA11yControls(): void {
 			btn.setAttribute('aria-pressed', btn.dataset.a11yTheme === themePref ? 'true' : 'false');
 		});
 
+		dialog
+			.querySelector<HTMLButtonElement>('[data-a11y-contrast]')
+			?.setAttribute('aria-pressed', prefs.contrast === 'high' ? 'true' : 'false');
+
+		dialog
+			.querySelector<HTMLButtonElement>('[data-a11y-motion]')
+			?.setAttribute('aria-pressed', prefs.motion === 'reduced' ? 'true' : 'false');
+
 		dialog.querySelectorAll<HTMLButtonElement>('[data-a11y-font]').forEach((btn) => {
 			btn.setAttribute('aria-pressed', btn.dataset.a11yFont === prefs.font ? 'true' : 'false');
 		});
@@ -177,16 +248,22 @@ export function mountA11yControls(): void {
 		const label = dialog.querySelector('[data-a11y-size-label]');
 		if (label) label.textContent = `${Math.round(prefs.scale * 100)}%`;
 
-		const idx = SCALES.findIndex((s) => Math.abs(s - prefs.scale) < 0.01);
 		const smaller = dialog.querySelector<HTMLButtonElement>('[data-a11y-smaller]');
 		const larger = dialog.querySelector<HTMLButtonElement>('[data-a11y-larger]');
 		if (smaller) smaller.disabled = prefs.scale <= SCALES[0] + 0.001;
 		if (larger) larger.disabled = prefs.scale >= SCALES[SCALES.length - 1] - 0.001;
-		void idx;
 
 		dialog.querySelectorAll<HTMLButtonElement>('[data-a11y-scale]').forEach((btn) => {
 			const val = Number(btn.dataset.a11yScale);
 			btn.setAttribute('aria-pressed', Math.abs(val - prefs.scale) < 0.01 ? 'true' : 'false');
+		});
+
+		dialog.querySelectorAll<HTMLButtonElement>('[data-a11y-spacing]').forEach((btn) => {
+			btn.setAttribute('aria-pressed', btn.dataset.a11ySpacing === prefs.spacing ? 'true' : 'false');
+		});
+
+		dialog.querySelectorAll<HTMLButtonElement>('[data-a11y-width]').forEach((btn) => {
+			btn.setAttribute('aria-pressed', btn.dataset.a11yWidth === prefs.width ? 'true' : 'false');
 		});
 	};
 
@@ -229,6 +306,18 @@ export function mountA11yControls(): void {
 		});
 	});
 
+	dialog.querySelector('[data-a11y-contrast]')?.addEventListener('click', () => {
+		prefs = { ...prefs, contrast: prefs.contrast === 'high' ? 'default' : 'high' };
+		applyA11yPrefs(prefs);
+		syncUI();
+	});
+
+	dialog.querySelector('[data-a11y-motion]')?.addEventListener('click', () => {
+		prefs = { ...prefs, motion: prefs.motion === 'reduced' ? 'default' : 'reduced' };
+		applyA11yPrefs(prefs);
+		syncUI();
+	});
+
 	dialog.querySelectorAll<HTMLButtonElement>('[data-a11y-font]').forEach((btn) => {
 		btn.addEventListener('click', () => {
 			const next = btn.dataset.a11yFont as FontPref;
@@ -267,9 +356,29 @@ export function mountA11yControls(): void {
 		});
 	});
 
+	dialog.querySelectorAll<HTMLButtonElement>('[data-a11y-spacing]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const next = btn.dataset.a11ySpacing as SpacingPref;
+			if (!VALID_SPACINGS.includes(next)) return;
+			prefs = { ...prefs, spacing: next };
+			applyA11yPrefs(prefs);
+			syncUI();
+		});
+	});
+
+	dialog.querySelectorAll<HTMLButtonElement>('[data-a11y-width]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const next = btn.dataset.a11yWidth as WidthPref;
+			if (!VALID_WIDTHS.includes(next)) return;
+			prefs = { ...prefs, width: next };
+			applyA11yPrefs(prefs);
+			syncUI();
+		});
+	});
+
 	dialog.querySelector('[data-a11y-reset]')?.addEventListener('click', () => {
 		themePref = 'auto';
-		prefs = { font: 'default', scale: 1 };
+		prefs = { ...DEFAULT_PREFS };
 		saveThemePref(themePref);
 		applyA11yPrefs(prefs);
 		syncUI();

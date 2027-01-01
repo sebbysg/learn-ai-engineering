@@ -1,4 +1,4 @@
-{/* Inlined in <head> to restore theme, font family, and font size before first paint (no FOUC). */}
+{/* Inlined in <head> to restore theme and accessibility preferences before first paint (no FOUC). */}
 <script is:inline>
 	(() => {
 		try {
@@ -10,12 +10,24 @@
 			const raw = typeof localStorage !== 'undefined' && localStorage.getItem('learn-ai-engineering:a11y:v1');
 			if (raw) {
 				const prefs = JSON.parse(raw);
-				const validFonts = ['default', 'atkinson', 'opendyslexic', 'serif'];
-				if (prefs && validFonts.includes(prefs.font)) {
-					document.documentElement.dataset.font = prefs.font;
+				const root = document.documentElement;
+				if (prefs && ['atkinson', 'opendyslexic', 'serif'].includes(prefs.font)) {
+					root.dataset.font = prefs.font;
 				}
 				if (prefs && typeof prefs.scale === 'number' && prefs.scale >= 0.85 && prefs.scale <= 1.5) {
-					document.documentElement.style.setProperty('--lae-font-scale', String(prefs.scale));
+					root.style.setProperty('--lae-font-scale', String(prefs.scale));
+				}
+				if (prefs && prefs.contrast === 'high') {
+					root.dataset.contrast = 'high';
+				}
+				if (prefs && prefs.motion === 'reduced') {
+					root.dataset.motion = 'reduced';
+				}
+				if (prefs && ['relaxed', 'wide'].includes(prefs.spacing)) {
+					root.dataset.spacing = prefs.spacing;
+				}
+				if (prefs && ['narrow', 'wide'].includes(prefs.width)) {
+					root.dataset.width = prefs.width;
 				}
 			}
 		} catch {
