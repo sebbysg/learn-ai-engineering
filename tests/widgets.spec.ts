@@ -254,3 +254,45 @@ test('module 1 VS Code remote mockup switches connection target', async ({ page 
 	await expect(mockup.locator('[data-vsc-pill]')).toContainText('SSH: coder.my-workspace');
 	await expect(mockup.locator('[data-vsc-term]')).toContainText('ubuntu@workspace');
 });
+
+test('module 2 traceback decoder switches between error cases', async ({ page }) => {
+	await page.goto('/02-python-git/python-essentials/');
+	const tb = page.locator('[data-m02-tb]');
+	await expect(tb.locator('[data-tb-lines]')).toContainText("KeyError: 'amount'");
+	await tb.locator('[data-tb-case="file"]').click();
+	await expect(tb.locator('[data-tb-lines]')).toContainText('FileNotFoundError');
+	await tb.locator('[data-tb-case="mod"]').click();
+	await expect(tb.locator('[data-tb-lines]')).toContainText('ModuleNotFoundError');
+});
+
+test('module 2 name binding visualizer switches modes and simulates mutable defaults', async ({ page }) => {
+	await page.goto('/02-python-git/python-behaviours/');
+	const mem = page.locator('[data-m02-mem]');
+	await mem.locator('[data-alias-append]').click();
+	await expect(mem.locator('[data-mem-out]')).toContainText('[1, 2, 3, 4]');
+	await mem.locator('[data-mem-mode="default"]').click();
+	await mem.locator('[data-def-call="2"]').click();
+	await expect(mem.locator('[data-mem-out]')).toContainText("['a', 'b'] ['a', 'b']");
+	await mem.locator('[data-def-var="safe"]').click();
+	await expect(mem.locator('[data-mem-out]')).toContainText('r1 is r2 → False');
+});
+
+test('module 2 kernel routing explorer switches from system python to project venv', async ({ page }) => {
+	await page.goto('/02-python-git/jupyter-kernels/');
+	const kern = page.locator('[data-m02-kern]');
+	await expect(kern.locator('[data-kern-out]')).toContainText('ModuleNotFoundError');
+	await kern.locator('[data-kern-choice="venv"]').click();
+	await expect(kern.locator('[data-kern-out]')).toContainText('.venv/bin/python');
+	await expect(kern.locator('[data-kern-out]')).toContainText('pandas: 2.2.3');
+});
+
+test('module 2 git four places simulator shows staging trap and push outcome', async ({ page }) => {
+	await page.goto('/02-python-git/git-history/');
+	const g4 = page.locator('[data-m02-git4]');
+	await g4.locator('[data-g4-step="3"]').click();
+	await expect(g4.locator('[data-g4-zones]')).toContainText('a.py · v2');
+	await expect(g4.locator('[data-g4-zones]')).toContainText('Still holds v1 snapshot!');
+	await g4.locator('[data-g4-step="5"]').click();
+	await expect(g4.locator('[data-g4-inspect]')).toContainText('The remote has v1');
+});
+

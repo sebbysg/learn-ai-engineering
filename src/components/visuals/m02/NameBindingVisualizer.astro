@@ -1,0 +1,301 @@
+<section class="ix m02-mem" data-m02-mem aria-labelledby="m02-mem-title">
+	<p class="ix-kicker">Interactive memory model</p>
+	<h3 id="m02-mem-title">See how Python names point to objects</h3>
+	<p class="ix-help">
+		Switch between aliasing (<code>b = a</code>) and the mutable default trap (<code>todo=[]</code>) to watch which objects share the same memory box.
+	</p>
+
+	<div class="m02-mode-bar" role="tablist" aria-label="Choose Python memory scenario">
+		<button type="button" role="tab" aria-selected="true" data-mem-mode="alias">1. Aliasing vs <code>.copy()</code></button>
+		<button type="button" role="tab" aria-selected="false" data-mem-mode="default">2. Mutable default (<code>todo=[]</code>)</button>
+	</div>
+
+	<div class="m02-ctrl-row" data-mem-controls></div>
+
+	<div class="m02-mem-stage">
+		<svg class="m02-mem-svg" data-mem-svg viewBox="0 0 600 205" role="img" aria-label="Memory diagram showing Python variable names pointing to list objects"></svg>
+	</div>
+
+	<div class="m02-mem-out" aria-live="polite" data-mem-out></div>
+</section>
+
+<style>
+	.m02-mode-bar,
+	.m02-ctrl-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 0.65rem 0;
+		align-items: center;
+	}
+	.m02-mode-bar button,
+	.m02-ctrl-row :global(button) {
+		height: auto;
+		padding: 0.35rem 0.68rem;
+		font-size: 0.82rem;
+		margin-top: 0;
+	}
+	.m02-mode-bar button[aria-selected='true'],
+	.m02-ctrl-row :global(button[aria-pressed='true']) {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m02-mode-bar button[aria-selected='true'],
+	:root[data-theme='dark'] .m02-ctrl-row :global(button[aria-pressed='true']) {
+		color: #072220;
+	}
+	.m02-mode-bar button code,
+	.m02-ctrl-row :global(button code) {
+		background: transparent;
+		color: inherit;
+		padding: 0;
+	}
+	.m02-ctrl-row :global(.ctrl-sep) {
+		width: 1px;
+		height: 1.35rem;
+		background: var(--sl-color-hairline-light);
+		margin: 0 0.2rem;
+	}
+	.m02-mem-stage {
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		padding: 0.5rem;
+		overflow: hidden;
+	}
+	.m02-mem-svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.m02-mem-out {
+		margin-top: 0.65rem;
+		padding: 0.65rem 0.8rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		font-size: 0.85rem;
+		line-height: 1.45;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.2rem;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.m02-mem-out :global(.out-note) {
+		margin-top: 0;
+		color: var(--sl-color-gray-2);
+	}
+	.m02-mem-out :global(.out-pill) {
+		margin-top: 0;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.8rem;
+		font-weight: 700;
+		padding: 0.22rem 0.55rem;
+		border-radius: 0.4rem;
+		border: 1px solid var(--sl-color-hairline-light);
+	}
+	.m02-mem-out :global(.out-warn) {
+		background: var(--ix-bad-bg);
+		border-color: var(--ix-bad);
+		color: var(--ix-bad);
+	}
+	.m02-mem-out :global(.out-ok) {
+		background: var(--ix-ok-bg);
+		border-color: var(--ix-ok);
+		color: var(--ix-ok);
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-m02-mem]').forEach((root) => {
+		const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mem-mode]'));
+		const controlsEl = root.querySelector<HTMLElement>('[data-mem-controls]')!;
+		const svgEl = root.querySelector<SVGSVGElement>('[data-mem-svg]')!;
+		const outEl = root.querySelector<HTMLElement>('[data-mem-out]')!;
+
+		let mode: 'alias' | 'default' = 'alias';
+		let aliasVariant: 'shared' | 'copy' = 'shared';
+		let aliasAppended = false;
+		let defVariant: 'buggy' | 'safe' = 'buggy';
+		let defCalls = 0;
+
+		const renderAlias = () => {
+			const listA = aliasAppended && aliasVariant === 'shared' ? '[1, 2, 3, 4]' : '[1, 2, 3]';
+			const listB = aliasAppended ? '[1, 2, 3, 4]' : '[1, 2, 3]';
+			const sharedStroke = aliasAppended ? 'var(--ix-bad)' : 'var(--lae-warm)';
+			const sharedFill = aliasAppended ? 'var(--ix-bad-bg)' : 'var(--lae-warm-soft)';
+
+			controlsEl.innerHTML = `
+				<button type="button" data-alias-var="shared" aria-pressed="${aliasVariant === 'shared'}"><code>b = a</code> (shared)</button>
+				<button type="button" data-alias-var="copy" aria-pressed="${aliasVariant === 'copy'}"><code>b = a.copy()</code> (independent)</button>
+				<span class="ctrl-sep" aria-hidden="true"></span>
+				<button type="button" data-alias-append aria-pressed="${aliasAppended}">Run <code>b.append(4)</code></button>
+			`;
+
+			if (aliasVariant === 'shared') {
+				svgEl.innerHTML = `
+					<text x="112" y="24" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">NAMES (LABELS)</text>
+					<text x="420" y="24" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">OBJECTS IN MEMORY</text>
+
+					<rect x="44" y="48" width="136" height="44" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-accent)" stroke-width="1.8"/>
+					<text x="112" y="75" text-anchor="middle" fill="var(--sl-color-white)" font-size="13" font-weight="700" font-family="ui-monospace,monospace">a</text>
+
+					<rect x="44" y="122" width="136" height="44" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" stroke-width="1.8"/>
+					<text x="112" y="149" text-anchor="middle" fill="var(--sl-color-white)" font-size="13" font-weight="700" font-family="ui-monospace,monospace">b</text>
+
+					<path d="M180 70 C248 70, 250 106, 304 106" fill="none" stroke="var(--sl-color-accent)" stroke-width="2.4"/>
+					<path d="M180 144 C248 144, 250 106, 304 106" fill="none" stroke="var(--lae-blue)" stroke-width="2.4"/>
+					<circle cx="304" cy="106" r="4.5" fill="${sharedStroke}"/>
+
+					<rect x="308" y="64" width="240" height="84" rx="12" fill="${sharedFill}" stroke="${sharedStroke}" stroke-width="2.2"/>
+					<text x="428" y="90" text-anchor="middle" fill="${sharedStroke}" font-size="10" font-weight="700" font-family="system-ui,sans-serif">ONE SHARED LIST OBJECT (id #101)</text>
+					<text x="428" y="122" text-anchor="middle" fill="var(--sl-color-white)" font-size="17" font-weight="700" font-family="ui-monospace,monospace">${listA}</text>
+				`;
+				outEl.innerHTML = aliasAppended
+					? `<span class="out-note"><strong>Both</strong> <code>a</code> and <code>b</code> point at the exact same list — appending via <code>b</code> mutated <code>a</code> too.</span><span class="out-pill out-warn">a == ${listA} · b == ${listB}</span>`
+					: `<span class="out-note"><code>b = a</code> binds a second label to the same list without copying. Click <code>b.append(4)</code> to see the effect.</span><span class="out-pill">a is b → True</span>`;
+			} else {
+				svgEl.innerHTML = `
+					<text x="112" y="24" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">NAMES (LABELS)</text>
+					<text x="420" y="24" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">OBJECTS IN MEMORY</text>
+
+					<rect x="44" y="48" width="136" height="44" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--sl-color-accent)" stroke-width="1.8"/>
+					<text x="112" y="75" text-anchor="middle" fill="var(--sl-color-white)" font-size="13" font-weight="700" font-family="ui-monospace,monospace">a</text>
+
+					<rect x="44" y="122" width="136" height="44" rx="9" fill="var(--sl-color-bg-nav)" stroke="var(--lae-blue)" stroke-width="1.8"/>
+					<text x="112" y="149" text-anchor="middle" fill="var(--sl-color-white)" font-size="13" font-weight="700" font-family="ui-monospace,monospace">b</text>
+
+					<path d="M180 70 H304" fill="none" stroke="var(--sl-color-accent)" stroke-width="2.4"/>
+					<path d="M180 144 H304" fill="none" stroke="var(--lae-blue)" stroke-width="2.4"/>
+
+					<rect x="308" y="42" width="240" height="58" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.8"/>
+					<text x="428" y="61" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">ORIGINAL LIST (id #101)</text>
+					<text x="428" y="84" text-anchor="middle" fill="var(--sl-color-white)" font-size="15" font-weight="700" font-family="ui-monospace,monospace">[1, 2, 3]</text>
+
+					<rect x="308" y="114" width="240" height="58" rx="10" fill="${aliasAppended ? 'var(--ix-ok-bg)' : 'var(--lae-blue-soft)'}" stroke="${aliasAppended ? 'var(--ix-ok)' : 'var(--lae-blue)'}" stroke-width="1.8"/>
+					<text x="428" y="133" text-anchor="middle" fill="${aliasAppended ? 'var(--ix-ok)' : 'var(--lae-blue)'}" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">SEPARATE COPY (id #202)</text>
+					<text x="428" y="156" text-anchor="middle" fill="var(--sl-color-white)" font-size="15" font-weight="700" font-family="ui-monospace,monospace">${listB}</text>
+				`;
+				outEl.innerHTML = aliasAppended
+					? `<span class="out-note"><code>a.copy()</code> created a second list object, so changing <code>b</code> leaves <code>a</code> untouched.</span><span class="out-pill out-ok">a == [1, 2, 3] · b == [1, 2, 3, 4]</span>`
+					: `<span class="out-note">Two independent list boxes exist in memory. Click <code>b.append(4)</code> to confirm <code>a</code> stays safe.</span><span class="out-pill out-ok">a is b → False</span>`;
+			}
+
+			controlsEl.querySelectorAll<HTMLButtonElement>('[data-alias-var]').forEach((b) =>
+				b.addEventListener('click', () => {
+					aliasVariant = b.dataset.aliasVar === 'copy' ? 'copy' : 'shared';
+					render();
+				})
+			);
+			controlsEl.querySelector<HTMLButtonElement>('[data-alias-append]')?.addEventListener('click', () => {
+				aliasAppended = !aliasAppended;
+				render();
+			});
+		};
+
+		const renderDefault = () => {
+			controlsEl.innerHTML = `
+				<button type="button" data-def-var="buggy" aria-pressed="${defVariant === 'buggy'}"><code>todo=[]</code> (buggy)</button>
+				<button type="button" data-def-var="safe" aria-pressed="${defVariant === 'safe'}"><code>todo=None</code> (safe fix)</button>
+				<span class="ctrl-sep" aria-hidden="true"></span>
+				<button type="button" data-def-call="1" aria-pressed="${defCalls >= 1}">Call 1: <code>add("a")</code></button>
+				<button type="button" data-def-call="2" aria-pressed="${defCalls >= 2}">Call 2: <code>add("b")</code></button>
+				<button type="button" data-def-reset>Reset</button>
+			`;
+
+			if (defVariant === 'buggy') {
+				const items = defCalls === 0 ? '[]' : defCalls === 1 ? "['a']" : "['a', 'b']";
+				const warn = defCalls >= 2;
+				svgEl.innerHTML = `
+					<rect x="24" y="28" width="212" height="62" rx="10" fill="var(--sl-color-bg-nav)" stroke="var(--lae-warm)" stroke-width="1.8"/>
+					<text x="130" y="51" text-anchor="middle" fill="var(--lae-warm)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">CREATED ONCE AT def TIME</text>
+					<text x="130" y="73" text-anchor="middle" fill="var(--sl-color-white)" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">def add(task, todo=[]):</text>
+
+					<path d="M236 59 C280 59, 286 98, 330 98" fill="none" stroke="var(--lae-warm)" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+					<rect x="24" y="106" width="212" height="36" rx="8" fill="${defCalls >= 1 ? 'var(--sl-color-accent-low)' : 'var(--sl-color-bg-nav)'}" stroke="${defCalls >= 1 ? 'var(--sl-color-accent)' : 'var(--sl-color-hairline-light)'}"/>
+					<text x="130" y="128" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-family="ui-monospace,monospace">r1 = add("a")${defCalls >= 1 ? '  ✓' : ''}</text>
+					${defCalls >= 1 ? '<path d="M236 124 C280 124, 286 106, 330 106" fill="none" stroke="var(--sl-color-accent)" stroke-width="2.2"/>' : ''}
+
+					<rect x="24" y="152" width="212" height="36" rx="8" fill="${defCalls >= 2 ? 'var(--ix-bad-bg)' : 'var(--sl-color-bg-nav)'}" stroke="${defCalls >= 2 ? 'var(--ix-bad)' : 'var(--sl-color-hairline-light)'}"/>
+					<text x="130" y="174" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-family="ui-monospace,monospace">r2 = add("b")${defCalls >= 2 ? '  !' : ''}</text>
+					${defCalls >= 2 ? '<path d="M236 170 C282 170, 290 116, 330 116" fill="none" stroke="var(--ix-bad)" stroke-width="2.4"/>' : ''}
+
+					<rect x="334" y="56" width="242" height="96" rx="12" fill="${warn ? 'var(--ix-bad-bg)' : 'var(--lae-warm-soft)'}" stroke="${warn ? 'var(--ix-bad)' : 'var(--lae-warm)'}" stroke-width="2.2"/>
+					<text x="455" y="84" text-anchor="middle" fill="${warn ? 'var(--ix-bad)' : 'var(--lae-warm)'}" font-size="10" font-weight="700" font-family="system-ui,sans-serif">ONE SHARED DEFAULT LIST</text>
+					<text x="455" y="116" text-anchor="middle" fill="var(--sl-color-white)" font-size="17" font-weight="700" font-family="ui-monospace,monospace">${items}</text>
+					<text x="455" y="138" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="9.5" font-family="system-ui,sans-serif">${defCalls === 0 ? 'Waiting for first call' : defCalls === 1 ? 'Looks fine after 1 call...' : 'Both r1 and r2 point here!'}</text>
+				`;
+				outEl.innerHTML =
+					defCalls === 0
+						? `<span class="out-note">Python created <code>[]</code> once when <code>def add</code> ran. Click <strong>Call 1</strong> and <strong>Call 2</strong>.</span><span class="out-pill">0 calls yet</span>`
+						: defCalls === 1
+							? `<span class="out-note">After one call it looks harmless: <code>r1</code> is <code>['a']</code>. Now click <strong>Call 2</strong>!</span><span class="out-pill">r1 == ['a']</span>`
+							: `<span class="out-note"><code>r1</code> and <code>r2</code> both refer to that same list, so <code>print(r1, r2)</code> prints <code>['a', 'b'] ['a', 'b']</code>!</span><span class="out-pill out-warn">r1 is r2 → True</span>`;
+			} else {
+				svgEl.innerHTML = `
+					<rect x="24" y="24" width="222" height="52" rx="10" fill="var(--sl-color-bg-nav)" stroke="var(--ix-ok)" stroke-width="1.8"/>
+					<text x="135" y="45" text-anchor="middle" fill="var(--ix-ok)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">FRESH LIST INSIDE EACH CALL</text>
+					<text x="135" y="64" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-weight="700" font-family="ui-monospace,monospace">def add(task, todo=None):</text>
+
+					<rect x="24" y="92" width="222" height="40" rx="8" fill="${defCalls >= 1 ? 'var(--sl-color-accent-low)' : 'var(--sl-color-bg-nav)'}" stroke="${defCalls >= 1 ? 'var(--sl-color-accent)' : 'var(--sl-color-hairline-light)'}"/>
+					<text x="135" y="116" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-family="ui-monospace,monospace">r1 = add("a")${defCalls >= 1 ? '  ✓' : ''}</text>
+
+					<rect x="24" y="144" width="222" height="40" rx="8" fill="${defCalls >= 2 ? 'var(--ix-ok-bg)' : 'var(--sl-color-bg-nav)'}" stroke="${defCalls >= 2 ? 'var(--ix-ok)' : 'var(--sl-color-hairline-light)'}"/>
+					<text x="135" y="168" text-anchor="middle" fill="var(--sl-color-white)" font-size="11" font-family="ui-monospace,monospace">r2 = add("b")${defCalls >= 2 ? '  ✓' : ''}</text>
+
+					${defCalls >= 1 ? `
+						<path d="M246 112 H334" fill="none" stroke="var(--sl-color-accent)" stroke-width="2.2"/>
+						<rect x="338" y="88" width="234" height="46" rx="9" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.8"/>
+						<text x="455" y="106" text-anchor="middle" fill="var(--sl-color-accent-high)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">NEW LIST #1</text>
+						<text x="455" y="124" text-anchor="middle" fill="var(--sl-color-white)" font-size="14" font-weight="700" font-family="ui-monospace,monospace">['a']</text>
+					` : `<rect x="338" y="88" width="234" height="46" rx="9" fill="none" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4"/><text x="455" y="115" text-anchor="middle" fill="var(--sl-color-gray-3)" font-size="10.5" font-family="system-ui,sans-serif">Call 1 allocates a fresh list</text>`}
+
+					${defCalls >= 2 ? `
+						<path d="M246 164 H334" fill="none" stroke="var(--ix-ok)" stroke-width="2.2"/>
+						<rect x="338" y="142" width="234" height="46" rx="9" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.8"/>
+						<text x="455" y="160" text-anchor="middle" fill="var(--ix-ok)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">NEW LIST #2</text>
+						<text x="455" y="178" text-anchor="middle" fill="var(--sl-color-white)" font-size="14" font-weight="700" font-family="ui-monospace,monospace">['b']</text>
+					` : `<rect x="338" y="142" width="234" height="46" rx="9" fill="none" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4"/><text x="455" y="169" text-anchor="middle" fill="var(--sl-color-gray-3)" font-size="10.5" font-family="system-ui,sans-serif">Call 2 allocates its own list</text>`}
+				`;
+				outEl.innerHTML =
+					defCalls < 2
+						? `<span class="out-note">Using <code>todo = [] if todo is None else todo</code> allocates a brand-new list inside each call.</span><span class="out-pill out-ok">Safe pattern ✓</span>`
+						: `<span class="out-note">Each call gets its own independent list: <code>print(r1, r2)</code> prints <code>['a'] ['b']</code>.</span><span class="out-pill out-ok">r1 is r2 → False ✓</span>`;
+			}
+
+			controlsEl.querySelectorAll<HTMLButtonElement>('[data-def-var]').forEach((b) =>
+				b.addEventListener('click', () => {
+					defVariant = b.dataset.defVar === 'safe' ? 'safe' : 'buggy';
+					render();
+				})
+			);
+			controlsEl.querySelectorAll<HTMLButtonElement>('[data-def-call]').forEach((b) =>
+				b.addEventListener('click', () => {
+					defCalls = Number(b.dataset.defCall);
+					render();
+				})
+			);
+			controlsEl.querySelector<HTMLButtonElement>('[data-def-reset]')?.addEventListener('click', () => {
+				defCalls = 0;
+				render();
+			});
+		};
+
+		const render = () => {
+			modeBtns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.memMode === mode)));
+			if (mode === 'alias') renderAlias();
+			else renderDefault();
+		};
+
+		modeBtns.forEach((b) =>
+			b.addEventListener('click', () => {
+				mode = b.dataset.memMode === 'default' ? 'default' : 'alias';
+				render();
+			})
+		);
+
+		render();
+	});
+</script>

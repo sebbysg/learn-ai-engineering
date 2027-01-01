@@ -5,9 +5,14 @@ sidebar:
   order: 5
 ---
 
+import GitFourPlacesSimulator from '../../../components/visuals/m02/GitFourPlacesSimulator.astro';
+import ConflictAnatomyDiagram from '../../../components/visuals/m02/ConflictAnatomyDiagram.astro';
+
 Git is easier once you stop treating it as "save" and start treating it as a **graph of snapshots**. Each commit is a full snapshot plus a link to its parent or parents. A branch is not a copy of the files. It is a movable label that points at one commit. `HEAD` is the label for whatever you have checked out.
 
 Most Git confusion is not knowing which of four places a change is sitting in.
+
+<GitFourPlacesSimulator />
 
 | Place | What it holds | How a change gets there | How you check |
 | --- | --- | --- | --- |
@@ -23,6 +28,8 @@ Most Git confusion is not knowing which of four places a change is sitting in.
 Suppose two people edit the same line of `parser.py`. One adds a `delete` command. The other renames `mark` to `done`. Git cannot invent a combination, so it writes both versions with markers.
 
 The markers show **where** the two intentions meet. They do not say which one is right. A good merge keeps both intentions: the parser now understands `delete` and `done`. Then you rerun the tests. A merge can break an assumption that neither branch broke alone. The other person's tests may still call `mark`.
+
+<ConflictAnatomyDiagram />
 
 ## Try it
 

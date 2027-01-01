@@ -1,0 +1,300 @@
+<section class="ix m02-tb" data-m02-tb aria-labelledby="m02-tb-title">
+	<p class="ix-kicker">Interactive traceback reader</p>
+	<h3 id="m02-tb-title">Read a Python traceback from the bottom up</h3>
+	<p class="ix-help">
+		Pick an error below. Start at badge <strong>1</strong> (the last line), then jump up to badge <strong>2</strong> (the lowest frame inside your own file).
+	</p>
+
+	<div class="m02-tabs" role="tablist" aria-label="Choose a traceback example">
+		<button type="button" role="tab" aria-selected="true" data-tb-case="key"><code>KeyError</code></button>
+		<button type="button" role="tab" aria-selected="false" data-tb-case="file"><code>FileNotFoundError</code></button>
+		<button type="button" role="tab" aria-selected="false" data-tb-case="mod"><code>ModuleNotFoundError</code></button>
+	</div>
+
+	<div class="m02-tb-grid">
+		<div class="m02-tb-term" aria-live="polite">
+			<div class="m02-tb-bar">
+				<span class="m02-tb-dot"></span>
+				<span class="m02-tb-dot"></span>
+				<span class="m02-tb-dot"></span>
+				<span class="m02-tb-cmd" data-tb-cmd>uv run python src/report.py</span>
+			</div>
+			<div class="m02-tb-lines" data-tb-lines></div>
+		</div>
+
+		<ol class="m02-tb-steps" aria-live="polite" data-tb-steps></ol>
+	</div>
+</section>
+
+<style>
+	.m02-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 0.75rem 0;
+	}
+	.m02-tabs button {
+		height: auto;
+		padding: 0.35rem 0.7rem;
+		font-size: 0.82rem;
+		margin-top: 0;
+	}
+	.m02-tabs button[aria-selected='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m02-tabs button[aria-selected='true'] {
+		color: #072220;
+	}
+	.m02-tabs button code {
+		background: transparent;
+		color: inherit;
+		padding: 0;
+	}
+	.m02-tb-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+		gap: 0.85rem;
+		align-items: start;
+	}
+	.m02-tb-term {
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		overflow: hidden;
+		margin-top: 0;
+	}
+	.m02-tb-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.38rem;
+		padding: 0.45rem 0.75rem;
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-bg-nav);
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.76rem;
+		color: var(--ix-muted);
+	}
+	.m02-tb-dot {
+		width: 0.52rem;
+		height: 0.52rem;
+		border-radius: 50%;
+		background: var(--sl-color-gray-4);
+		margin-top: 0;
+		flex: 0 0 auto;
+	}
+	.m02-tb-cmd {
+		margin-left: 0.3rem;
+		margin-top: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.m02-tb-lines {
+		padding: 0.65rem 0.7rem;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.78rem;
+		line-height: 1.5;
+		display: grid;
+		gap: 0.25rem;
+	}
+	.m02-tb-lines :global(.tb-line) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding: 0.28rem 0.45rem;
+		border-radius: 0.4rem;
+		border-left: 3px solid transparent;
+		margin-top: 0;
+		word-break: break-word;
+	}
+	.m02-tb-lines :global(.tb-dim) {
+		color: var(--sl-color-gray-3);
+		opacity: 0.78;
+	}
+	.m02-tb-lines :global(.tb-yours) {
+		background: var(--sl-color-accent-low);
+		border-left-color: var(--sl-color-accent);
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+	.m02-tb-lines :global(.tb-err) {
+		background: var(--ix-bad-bg);
+		border-left-color: var(--ix-bad);
+		color: var(--ix-bad);
+		font-weight: 700;
+	}
+	.m02-tb-lines :global(.tb-badge) {
+		flex: 0 0 auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 1.35rem;
+		height: 1.35rem;
+		padding: 0 0.35rem;
+		border-radius: 999px;
+		font-family: system-ui, sans-serif;
+		font-size: 0.7rem;
+		font-weight: 700;
+		margin-top: 0;
+	}
+	.m02-tb-lines :global(.tb-badge-1) {
+		background: var(--ix-bad);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m02-tb-lines :global(.tb-badge-1) {
+		color: #2b0908;
+	}
+	.m02-tb-lines :global(.tb-badge-2) {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m02-tb-lines :global(.tb-badge-2) {
+		color: #072220;
+	}
+	.m02-tb-lines :global(.tb-badge-3) {
+		background: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-hairline-light);
+		color: var(--sl-color-gray-2);
+	}
+	.m02-tb-steps {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.55rem;
+	}
+	.m02-tb-steps :global(li) {
+		padding: 0.65rem 0.75rem;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		margin-top: 0;
+		font-size: 0.84rem;
+		line-height: 1.45;
+	}
+	.m02-tb-steps :global(.step-tag) {
+		display: inline-block;
+		font-size: 0.7rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		margin-bottom: 0.2rem;
+	}
+	.m02-tb-steps :global(.step-1) {
+		border-left: 3px solid var(--ix-bad);
+	}
+	.m02-tb-steps :global(.step-1 .step-tag) {
+		color: var(--ix-bad);
+	}
+	.m02-tb-steps :global(.step-2) {
+		border-left: 3px solid var(--sl-color-accent);
+	}
+	.m02-tb-steps :global(.step-2 .step-tag) {
+		color: var(--sl-color-accent);
+	}
+	.m02-tb-steps :global(.step-fix) {
+		border-left: 3px solid var(--ix-ok);
+		background: var(--ix-ok-bg);
+	}
+	.m02-tb-steps :global(.step-fix .step-tag) {
+		color: var(--ix-ok);
+	}
+	.m02-tb-steps :global(p) {
+		margin: 0;
+	}
+	@media (max-width: 50rem) {
+		.m02-tb-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	interface TbLine {
+		text: string;
+		kind: 'dim' | 'yours' | 'err';
+		badge?: string;
+		badgeClass?: string;
+	}
+	interface TbCase {
+		cmd: string;
+		lines: TbLine[];
+		step1: string;
+		step2: string;
+		fix: string;
+	}
+
+	const CASES: Record<string, TbCase> = {
+		key: {
+			cmd: 'uv run python src/report.py',
+			lines: [
+				{ text: 'Traceback (most recent call last):', kind: 'dim' },
+				{ text: '  File "src/report.py", line 28, in <module>\n    total = summarize(rows)', kind: 'dim' },
+				{ text: '  File "src/report.py", line 14, in summarize\n    return sum(r["amount"] for r in rows)', kind: 'yours', badge: '2 · Your code', badgeClass: 'tb-badge-2' },
+				{ text: "KeyError: 'amount'", kind: 'err', badge: '1 · Read first', badgeClass: 'tb-badge-1' },
+			],
+			step1: 'Bottom line says <code>KeyError: \'amount\'</code> — a dictionary did not contain the key <code>"amount"</code>.',
+			step2: 'Move up to the lowest line in your file: <code>src/report.py</code> line 14, where <code>r["amount"]</code> ran.',
+			fix: 'Print <code>row.keys()</code> (or check CSV headers for spaces/casing like <code>"Amount"</code>).',
+		},
+		file: {
+			cmd: 'uv run python src/load.py',
+			lines: [
+				{ text: 'Traceback (most recent call last):', kind: 'dim' },
+				{ text: '  File "src/load.py", line 6, in <module>\n    text = Path("data/sales.csv").read_text(encoding="utf-8")', kind: 'yours', badge: '2 · Your code', badgeClass: 'tb-badge-2' },
+				{ text: '  File "/usr/lib/python3.12/pathlib.py", line 1027, in read_text\n    with self.open(mode=\'r\', encoding=encoding) as f:', kind: 'dim', badge: 'Skim library', badgeClass: 'tb-badge-3' },
+				{ text: "FileNotFoundError: [Errno 2] No such file or directory: 'data/sales.csv'", kind: 'err', badge: '1 · Read first', badgeClass: 'tb-badge-1' },
+			],
+			step1: 'Bottom line says <code>FileNotFoundError</code> for relative path <code>data/sales.csv</code>.',
+			step2: 'Skip <code>pathlib.py</code> (standard library). Your own frame is <code>src/load.py</code> line 6.',
+			fix: 'Print <code>Path.cwd()</code> before debugging the filename — you are likely running from the wrong folder.',
+		},
+		mod: {
+			cmd: 'python3 src/load.py',
+			lines: [
+				{ text: 'Traceback (most recent call last):', kind: 'dim' },
+				{ text: '  File "src/load.py", line 1, in <module>\n    import pandas as pd', kind: 'yours', badge: '2 · Your code', badgeClass: 'tb-badge-2' },
+				{ text: "ModuleNotFoundError: No module named 'pandas'", kind: 'err', badge: '1 · Read first', badgeClass: 'tb-badge-1' },
+			],
+			step1: 'Bottom line says Python cannot find <code>pandas</code> in the environment that ran this command.',
+			step2: 'Your file failed on line 1 (<code>import pandas</code>) because <code>python3</code> used the system interpreter instead of <code>.venv</code>.',
+			fix: 'Run <code>uv run python src/load.py</code> (or check <code>sys.executable</code> inside your notebook kernel).',
+		},
+	};
+
+	document.querySelectorAll<HTMLElement>('[data-m02-tb]').forEach((root) => {
+		const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-tb-case]'));
+		const cmdEl = root.querySelector<HTMLElement>('[data-tb-cmd]')!;
+		const linesEl = root.querySelector<HTMLElement>('[data-tb-lines]')!;
+		const stepsEl = root.querySelector<HTMLElement>('[data-tb-steps]')!;
+
+		const render = (key: string) => {
+			const c = CASES[key] ?? CASES.key;
+			tabs.forEach((btn) => btn.setAttribute('aria-selected', String(btn.dataset.tbCase === key)));
+			cmdEl.textContent = c.cmd;
+			linesEl.innerHTML = c.lines
+				.map((l) => {
+					const escaped = l.text
+						.replace(/&/g, '&amp;')
+						.replace(/</g, '&lt;')
+						.replace(/>/g, '&gt;')
+						.replace(/\n/g, '<br>');
+					const badge = l.badge
+						? `<span class="tb-badge ${l.badgeClass ?? ''}">${l.badge}</span>`
+						: '';
+					return `<div class="tb-line tb-${l.kind}"><span>${escaped}</span>${badge}</div>`;
+				})
+				.join('');
+			stepsEl.innerHTML = `
+				<li class="step-1"><span class="step-tag">1 · Read last line first</span><p>${c.step1}</p></li>
+				<li class="step-2"><span class="step-tag">2 · Find your lowest frame</span><p>${c.step2}</p></li>
+				<li class="step-fix"><span class="step-tag">First check to run</span><p>${c.fix}</p></li>
+			`;
+		};
+
+		tabs.forEach((btn) => btn.addEventListener('click', () => render(btn.dataset.tbCase ?? 'key')));
+		render('key');
+	});
+</script>
