@@ -5,6 +5,8 @@ sidebar:
   order: 6
 ---
 
+import AgentRequestInspector from '../../../components/visuals/m03/AgentRequestInspector.astro';
+
 An agent changes who performs some actions. It does not transfer responsibility for the requirement, the trade-offs, or the evidence. **Authorship** means owning the decisions and being able to maintain the result, not typing every character.
 
 A good request has five parts:
@@ -14,6 +16,8 @@ A good request has five parts:
 3. **Constraints:** versions, style, what must not change.
 4. **Evidence:** which checks to run and show.
 5. **Boundary:** what not to touch.
+
+<AgentRequestInspector />
 
 Durable context, such as commands and vocabulary, belongs in a project instruction file like `AGENTS.md`. The request carries the specific job.
 

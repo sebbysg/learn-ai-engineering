@@ -1,0 +1,68 @@
+<figure class="lae-concept-card" aria-label="Inward dependency direction for tasks.py refactor and the coupling spectrum">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Architecture &amp; coupling</span>
+		<strong>Point imports inward toward core rules — move down the coupling ladder</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 244" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: ui imports parser, storage, and tasklist; storage imports tasklist; tasklist has zero imports. Bottom: tightest-to-loosest coupling spectrum from Content to Data.">
+			<!-- Top: Inward dependency diagram -->
+			<text x="16" y="20" fill="var(--sl-color-accent)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">1. DEPENDENCIES POINT INWARD (tasks.py REFACTOR)</text>
+
+			<!-- UI outer box -->
+			<rect x="20" y="58" width="122" height="58" rx="9" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-width="1.6" />
+			<text x="81" y="82" text-anchor="middle" fill="var(--lae-warm)" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace">ui.py</text>
+			<text x="81" y="100" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.8" font-family="system-ui,sans-serif">Terminal I/O</text>
+
+			<!-- Middle modules -->
+			<rect x="220" y="32" width="136" height="46" rx="9" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.5" />
+			<text x="288" y="53" text-anchor="middle" fill="var(--lae-blue)" font-size="11" font-weight="700" font-family="ui-monospace,monospace">parser.py</text>
+			<text x="288" y="68" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="system-ui,sans-serif">Text → command</text>
+
+			<rect x="220" y="96" width="136" height="46" rx="9" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-width="1.5" />
+			<text x="288" y="117" text-anchor="middle" fill="var(--lae-blue)" font-size="11" font-weight="700" font-family="ui-monospace,monospace">storage.py</text>
+			<text x="288" y="132" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.5" font-family="system-ui,sans-serif">Owns JSON layout</text>
+
+			<!-- Pure core -->
+			<rect x="444" y="46" width="176" height="84" rx="12" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="2" />
+			<text x="532" y="70" text-anchor="middle" fill="var(--ix-ok)" font-size="12" font-weight="700" font-family="ui-monospace,monospace">tasklist.py</text>
+			<text x="532" y="90" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.2" font-family="system-ui,sans-serif">Core rules (add, mark, list)</text>
+			<text x="532" y="112" text-anchor="middle" fill="var(--ix-ok)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">Imports NONE of the others ✓</text>
+
+			<!-- Arrows -->
+			<path d="M142 78 C176 78, 182 55, 220 55" stroke="var(--sl-color-gray-2)" stroke-width="1.8" />
+			<path d="M142 96 C176 96, 182 119, 220 119" stroke="var(--sl-color-gray-2)" stroke-width="1.8" />
+			<path d="M142 87 C260 87, 368 87, 444 87" stroke="var(--sl-color-accent)" stroke-width="1.8" stroke-dasharray="4 3" />
+			<path d="M356 119 C394 119, 404 102, 444 102" stroke="var(--lae-blue)" stroke-width="1.8" />
+
+			<!-- Divider -->
+			<line x1="16" y1="162" x2="624" y2="162" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+
+			<!-- Bottom: Coupling Spectrum -->
+			<text x="16" y="182" fill="var(--sl-color-accent)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">2. COUPLING SPECTRUM (TIGHTEST → LOOSEST)</text>
+
+			<rect x="16" y="194" width="84" height="36" rx="6" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" />
+			<text x="58" y="216" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Content</text>
+
+			<rect x="104" y="194" width="84" height="36" rx="6" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-opacity="0.7" />
+			<text x="146" y="216" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Global</text>
+
+			<rect x="192" y="194" width="84" height="36" rx="6" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" />
+			<text x="234" y="216" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Control</text>
+
+			<rect x="280" y="194" width="84" height="36" rx="6" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-opacity="0.7" />
+			<text x="322" y="216" text-anchor="middle" fill="var(--lae-warm)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">External</text>
+
+			<rect x="368" y="194" width="84" height="36" rx="6" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" />
+			<text x="410" y="216" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Subclass</text>
+
+			<rect x="456" y="194" width="80" height="36" rx="6" fill="var(--lae-blue-soft)" stroke="var(--lae-blue)" stroke-opacity="0.7" />
+			<text x="496" y="216" text-anchor="middle" fill="var(--lae-blue)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Temporal</text>
+
+			<rect x="540" y="194" width="84" height="36" rx="6" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.8" />
+			<text x="582" y="216" text-anchor="middle" fill="var(--ix-ok)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Data ✓</text>
+		</svg>
+	</div>
+	<figcaption>
+		Split by <em>reason to change</em> so core business rules stay pure and import-free, and prefer plain data passed through parameters and return values.
+	</figcaption>
+</figure>

@@ -420,3 +420,38 @@ test('module 2 git four places simulator shows staging trap and push outcome', a
 	await expect(g4.locator('[data-g4-inspect]')).toContainText('The remote has v1');
 });
 
+test('module 3 edit count explorer toggles blast radius from 3 files to 1', async ({ page }) => {
+	await page.goto('/03-software-engineering/design-for-change/');
+	const ec = page.locator('[data-m03-edit]');
+	await ec.locator('[data-ec-apply]').click();
+	await expect(ec.locator('[data-ec-summary]')).toContainText('Edit count: 3');
+	await ec.locator('[data-ec-mode="single"]').click();
+	await expect(ec.locator('[data-ec-summary]')).toContainText('Edit count: 1');
+});
+
+test('module 3 debugging loop steps through evidence and anti-patterns', async ({ page }) => {
+	await page.goto('/03-software-engineering/debugging/');
+	const dbg = page.locator('[data-m03-dbg]');
+	await dbg.locator('[data-dbg-step="5"]').click();
+	await expect(dbg.locator('[data-dbg-panel]')).toContainText('Step 6 of 7');
+	await expect(dbg.locator('[data-dbg-panel]')).toContainText('except: pass');
+});
+
+test('module 3 testing proof widget catches injected bug with risk tests', async ({ page }) => {
+	await page.goto('/03-software-engineering/testing/');
+	const t = page.locator('[data-m03-test]');
+	await t.locator('[data-bug-state="bug"]').click();
+	await expect(t.locator('[data-test-grid]')).toContainText('FALSE GREEN');
+	await expect(t.locator('[data-test-grid]')).toContainText('CAUGHT BUG');
+});
+
+test('module 3 agent request inspector switches weak vs bounded prompt and highlights parts', async ({ page }) => {
+	await page.goto('/03-software-engineering/coding-agents/');
+	const ag = page.locator('[data-m03-agent]');
+	await ag.locator('[data-ag-part="boundary"]').click();
+	await expect(ag.locator('[data-ag-why]')).toContainText('Boundary');
+	await ag.locator('[data-ag-mode="weak"]').click();
+	await expect(ag.locator('[data-ag-box]')).toContainText('more robust');
+});
+
+

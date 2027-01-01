@@ -1,0 +1,176 @@
+<section class="ix m03-test" data-m03-test aria-labelledby="m03-test-title">
+	<p class="ix-kicker">Interactive test proof</p>
+	<h3 id="m03-test-title">Watch it fail: tautology test vs requirement-based risk tests</h3>
+	<p class="ix-help">
+		Toggle a realistic bug (forgetting negative refunds in <code>total()</code>) to see why a test that restates the implementation stays deceptively green while requirement tests catch it immediately.
+	</p>
+
+	<div class="m03-test-bar" role="group" aria-label="Toggle implementation bug">
+		<button type="button" data-bug-state="clean" aria-pressed="true">Current implementation</button>
+		<button type="button" data-bug-state="bug" aria-pressed="false">Inject bug: ignore refunds (&lt; 0)</button>
+	</div>
+
+	<div class="m03-test-grid" data-test-grid aria-live="polite"></div>
+
+	<div class="m03-scope-strip" aria-label="Test scopes from fast unit checks to clean-environment smoke checks">
+		<div class="sc-item sc-u"><strong>Unit</strong><span>Local rules &amp; edge cases</span></div>
+		<div class="sc-item sc-i"><strong>Integration</strong><span>Real parts &amp; file contracts</span></div>
+		<div class="sc-item sc-e"><strong>End-to-end</strong><span>Full user boundary</span></div>
+		<div class="sc-item sc-s"><strong>Smoke (CI)</strong><span>Critical path in clean env</span></div>
+	</div>
+</section>
+
+<style>
+	.m03-test-bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin: 0.7rem 0;
+	}
+	.m03-test-bar button {
+		height: auto;
+		padding: 0.35rem 0.68rem;
+		font-size: 0.82rem;
+		margin-top: 0;
+	}
+	.m03-test-bar button[aria-pressed='true'] {
+		background: var(--sl-color-accent);
+		color: #ffffff;
+	}
+	:root[data-theme='dark'] .m03-test-bar button[aria-pressed='true'] {
+		color: #072220;
+	}
+	.m03-test-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.7rem;
+	}
+	.m03-test-grid :global(.t-card) {
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		padding: 0.7rem;
+		display: grid;
+		gap: 0.45rem;
+		margin-top: 0;
+	}
+	.m03-test-grid :global(.t-head) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.4rem;
+		font-size: 0.82rem;
+		font-weight: 700;
+		margin-top: 0;
+	}
+	.m03-test-grid :global(.t-badge) {
+		font-size: 0.7rem;
+		font-weight: 700;
+		padding: 0.14rem 0.48rem;
+		border-radius: 999px;
+		white-space: nowrap;
+		flex: 0 0 auto;
+		margin-top: 0;
+	}
+	.m03-test-grid :global(.b-green) {
+		background: var(--ix-ok-bg);
+		color: var(--ix-ok);
+		border: 1px solid var(--ix-ok);
+	}
+	.m03-test-grid :global(.b-red) {
+		background: var(--ix-bad-bg);
+		color: var(--ix-bad);
+		border: 1px solid var(--ix-bad);
+	}
+	.m03-test-grid :global(.b-warn) {
+		background: var(--lae-warm-soft);
+		color: var(--lae-warm);
+		border: 1px solid var(--lae-warm);
+	}
+	.m03-test-grid :global(pre) {
+		margin: 0;
+		padding: 0.5rem 0.55rem;
+		border-radius: 0.45rem;
+		background: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-hairline-light);
+		font-size: 0.73rem;
+		line-height: 1.45;
+		overflow-x: auto;
+	}
+	.m03-test-grid :global(.t-note) {
+		margin: 0;
+		font-size: 0.8rem;
+		line-height: 1.42;
+		color: var(--sl-color-gray-2);
+	}
+	.m03-scope-strip {
+		margin-top: 0.75rem;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.45rem;
+	}
+	.sc-item {
+		padding: 0.48rem 0.55rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+		display: grid;
+		gap: 0.14rem;
+		margin-top: 0;
+	}
+	.sc-item strong {
+		font-size: 0.8rem;
+		margin-top: 0;
+	}
+	.sc-item span {
+		font-size: 0.73rem;
+		color: var(--sl-color-gray-2);
+		margin-top: 0;
+	}
+	.sc-u { border-top: 3px solid var(--sl-color-accent); }
+	.sc-i { border-top: 3px solid var(--lae-blue); }
+	.sc-e { border-top: 3px solid var(--lae-warm); }
+	.sc-s { border-top: 3px solid var(--ix-ok); }
+	@media (max-width: 46rem) {
+		.m03-test-grid,
+		.m03-scope-strip {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-m03-test]').forEach((root) => {
+		const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-bug-state]'));
+		const grid = root.querySelector<HTMLElement>('[data-test-grid]')!;
+
+		const render = (buggy: boolean) => {
+			btns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.bugState === 'bug') === buggy)));
+			grid.innerHTML = `
+				<div class="t-card">
+					<div class="t-head">
+						<span>Tautology test</span>
+						<span class="t-badge ${buggy ? 'b-warn' : 'b-green'}">${buggy ? 'FALSE GREEN !' : 'PASSED'}</span>
+					</div>
+					<pre><code>def test_total():
+    xs = [3, 4]
+    assert total(xs) == sum(xs)</code></pre>
+					<p class="t-note">${buggy ? '<strong>Bug slipped through!</strong> Only checked positive items and restated the implementation. 100% line coverage — zero protection.' : 'Looks green, but has never been seen failing and never checks empty or negative inputs.'}</p>
+				</div>
+				<div class="t-card">
+					<div class="t-head">
+						<span>Risk-based tests</span>
+						<span class="t-badge ${buggy ? 'b-red' : 'b-green'}">${buggy ? 'CAUGHT BUG ✓' : 'PASSED ✓'}</span>
+					</div>
+					<pre><code>assert total([3, 4]) == 7   # ok
+assert total([]) == 0       # empty
+assert total([5, -2]) == 3  # refund</code></pre>
+					<p class="t-note">${buggy ? '<strong>Red for the right reason!</strong> <code>total([5, -2])</code> returned <code>5</code> instead of <code>3</code> — proving the test actually guards the refund requirement.' : 'Each assertion targets a distinct risk using requirement-derived expected numbers.'}</p>
+				</div>
+			`;
+		};
+
+		btns.forEach((b) => b.addEventListener('click', () => render(b.dataset.bugState === 'bug')));
+		render(false);
+	});
+</script>

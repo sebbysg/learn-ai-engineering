@@ -5,6 +5,8 @@ sidebar:
   order: 5
 ---
 
+import VerticalSliceDiagram from '../../../components/visuals/m03/VerticalSliceDiagram.astro';
+
 Behaviour comes before structure. A requirement states an outcome a person can observe: "a person can mark task 2 done and see it when listing". "Create a `MarkCommand` class" is design arriving too early.
 
 | Artefact | Question it answers | Shape |
@@ -17,6 +19,8 @@ Behaviour comes before structure. A requirement states an outcome a person can o
 **Slice vertically.** One small improvement through every layer (input, rule, storage, output) can be shown to a user. Building "all the models first" delays the first evidence until the end.
 
 **A merge request is a review packet:** why (the issue), what (behaviour and boundaries), evidence (commands, output, pipeline), and where to look hardest (risks and questions). Review in the order need, correctness, tests, design, clarity. A useful comment gives an observation, its consequence, and a question or requested outcome.
+
+<VerticalSliceDiagram />
 
 ## Build it yourself
 

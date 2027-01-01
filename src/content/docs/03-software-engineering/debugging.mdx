@@ -5,6 +5,8 @@ sidebar:
   order: 3
 ---
 
+import EvidenceLoopDiagram from '../../../components/visuals/m03/EvidenceLoopDiagram.astro';
+
 A bug is a gap between what you believe the program does and what it does. Debugging closes the gap with evidence, not with hopeful edits. Changing code until the symptom disappears can hide the cause and leave a second, quieter bug.
 
 The evidence loop:
@@ -16,6 +18,8 @@ The evidence loop:
 5. **Test the hypothesis.** Change one condition.
 6. **Fix the cause** with the smallest change that restores the rule.
 7. **Prevent regression** with a test that fails before the fix and passes after.
+
+<EvidenceLoopDiagram />
 
 **Where the error is raised is not always where the defect began.** A `KeyError` in the report may come from the loader writing the wrong key. Trace the bad value backwards to the first broken assumption.
 
