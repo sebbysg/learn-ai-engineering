@@ -1,0 +1,53 @@
+<figure class="lae-concept-card" aria-label="Walk-forward validation with forecast horizon gap and safe lag alignment">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Forecasting without leakage</span>
+		<strong>Walk-forward splits with a horizon gap — never let future rows touch training features</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 226" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three expanding walk-forward folds separated from test blocks by a horizon gap H, followed by safe forward-fill and trailing lags versus leaky backfill and centred windows">
+			<text x="16" y="20" fill="var(--sl-color-accent)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">1. EXPANDING WALK-FORWARD FOLDS (WITH HORIZON GAP H)</text>
+
+			<!-- Fold 1 -->
+			<text x="16" y="48" fill="var(--sl-color-gray-2)" font-size="9" font-weight="700" font-family="ui-monospace,monospace">Fold 1</text>
+			<rect x="68" y="34" width="180" height="22" rx="5" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="158" y="49" text-anchor="middle" fill="var(--sl-color-white)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Train</text>
+			<rect x="252" y="34" width="38" height="22" rx="5" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-dasharray="3 2" />
+			<text x="271" y="49" text-anchor="middle" fill="var(--lae-warm)" font-size="8.2" font-weight="700" font-family="ui-monospace,monospace">Gap H</text>
+			<rect x="294" y="34" width="84" height="22" rx="5" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" />
+			<text x="336" y="49" text-anchor="middle" fill="var(--ix-ok)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Validate</text>
+
+			<!-- Fold 2 -->
+			<text x="16" y="80" fill="var(--sl-color-gray-2)" font-size="9" font-weight="700" font-family="ui-monospace,monospace">Fold 2</text>
+			<rect x="68" y="66" width="290" height="22" rx="5" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="213" y="81" text-anchor="middle" fill="var(--sl-color-white)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Train (expanded)</text>
+			<rect x="362" y="66" width="38" height="22" rx="5" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-dasharray="3 2" />
+			<text x="381" y="81" text-anchor="middle" fill="var(--lae-warm)" font-size="8.2" font-weight="700" font-family="ui-monospace,monospace">Gap H</text>
+			<rect x="404" y="66" width="84" height="22" rx="5" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" />
+			<text x="446" y="81" text-anchor="middle" fill="var(--ix-ok)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Validate</text>
+
+			<!-- Fold 3 -->
+			<text x="16" y="112" fill="var(--sl-color-gray-2)" font-size="9" font-weight="700" font-family="ui-monospace,monospace">Fold 3</text>
+			<rect x="68" y="98" width="400" height="22" rx="5" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" />
+			<text x="268" y="113" text-anchor="middle" fill="var(--sl-color-white)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Train (expanded)</text>
+			<rect x="472" y="98" width="38" height="22" rx="5" fill="var(--lae-warm-soft)" stroke="var(--lae-warm)" stroke-dasharray="3 2" />
+			<text x="491" y="113" text-anchor="middle" fill="var(--lae-warm)" font-size="8.2" font-weight="700" font-family="ui-monospace,monospace">Gap H</text>
+			<rect x="514" y="98" width="110" height="22" rx="5" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" />
+			<text x="569" y="113" text-anchor="middle" fill="var(--ix-ok)" font-size="9" font-weight="700" font-family="system-ui,sans-serif">Final Test ✓</text>
+
+			<!-- Bottom safe vs leaky features -->
+			<line x1="16" y1="138" x2="624" y2="138" stroke="var(--sl-color-hairline-light)" stroke-dasharray="4 4" />
+			<rect x="16" y="150" width="296" height="62" rx="9" fill="var(--ix-ok-bg)" stroke="var(--ix-ok)" stroke-width="1.4" />
+			<text x="30" y="170" fill="var(--ix-ok)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">✓ SAFE AT PREDICTION TIME (day t → t+7)</text>
+			<text x="30" y="188" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">• Forward-fill gaps · lag ≥ 7, lag 14</text>
+			<text x="30" y="203" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">• Trailing 7d mean ending at t · target calendar date</text>
+
+			<rect x="328" y="150" width="296" height="62" rx="9" fill="var(--ix-bad-bg)" stroke="var(--ix-bad)" stroke-width="1.4" />
+			<text x="342" y="170" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">✕ FUTURE LEAKAGE (NEVER IN FEATURES)</text>
+			<text x="342" y="188" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">• Back-fill or interpolation across missing gaps</text>
+			<text x="342" y="203" fill="var(--sl-color-white)" font-size="8.8" font-family="system-ui,sans-serif">• Centred rolling windows · lag 1 from target (t+6)</text>
+		</svg>
+	</div>
+	<figcaption>
+		Leaving a gap of one forecast horizon <code>H</code> ensures the last training targets do not spill into the validation or test window.
+	</figcaption>
+</figure>

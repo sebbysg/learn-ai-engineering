@@ -5,6 +5,8 @@ sidebar:
   order: 2
 ---
 
+import ConvPipelineVisual from '../../../components/visuals/m05/ConvPipelineVisual.astro';
+
 Frame the problem first: one image in, one of K labels out, and a metric that matches the cost of a mistake.
 
 ## Images as tensors
@@ -42,6 +44,8 @@ Input `(1, 28, 28)`.
 - `MaxPool(2)`: `(16, 14, 14)`, no parameters.
 - Flatten: `16 × 14 × 14 = 3,136` features.
 - `Linear(3136 → 10)`: `3,137 × 10 = 31,370` parameters.
+
+<ConvPipelineVisual />
 
 The convolution does the visual work with 160 weights. The linear layer holds almost all of the rest. That pattern is common in small classifiers.
 

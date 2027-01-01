@@ -1,0 +1,49 @@
+<figure class="lae-concept-card" aria-label="Cyclic sin/cos encoding of 24-hour clock versus linear integer hours">
+	<div class="lae-concept-head">
+		<span class="lae-concept-kicker">Cyclic time features</span>
+		<strong>Encode hour of day with <code>(sin, cos)</code> so 23:00 sits right next to 00:00</strong>
+	</div>
+	<div class="lae-concept-stage">
+		<svg viewBox="0 0 640 194" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: integer hour line puts 23 and 0 far apart. Right: unit circle with sin and cos puts 23:00 next to 00:00 and distinguishes 03:00 from 09:00 via cosine.">
+			<!-- Left: Linear integer trap -->
+			<rect x="16" y="18" width="276" height="158" rx="11" fill="var(--sl-color-bg-nav)" stroke="var(--ix-bad)" stroke-width="1.5" />
+			<text x="154" y="40" text-anchor="middle" fill="var(--ix-bad)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✕ RAW INTEGER HOUR (0 … 23)</text>
+			<line x1="42" y1="98" x2="266" y2="98" stroke="var(--sl-color-gray-3)" stroke-width="2" />
+			<circle cx="48" cy="98" r="6" fill="var(--sl-color-accent)" />
+			<text x="48" y="84" text-anchor="middle" fill="var(--sl-color-white)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">00:00</text>
+			<circle cx="260" cy="98" r="6" fill="var(--ix-bad)" />
+			<text x="260" y="84" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">23:00</text>
+			<path d="M56 116 H252" stroke="var(--ix-bad)" stroke-dasharray="4 3" stroke-width="1.6" />
+			<text x="154" y="136" text-anchor="middle" fill="var(--ix-bad)" font-size="9.5" font-weight="700" font-family="system-ui,sans-serif">Gap looks like 23 units apart!</text>
+			<text x="154" y="156" text-anchor="middle" fill="var(--sl-color-gray-2)" font-size="8.6" font-family="system-ui,sans-serif">Even though midnight is only 1 hour away</text>
+
+			<!-- Right: Unit circle (sin, cos) -->
+			<rect x="312" y="18" width="312" height="158" rx="11" fill="var(--sl-color-bg-nav)" stroke="var(--ix-ok)" stroke-width="1.6" />
+			<text x="468" y="40" text-anchor="middle" fill="var(--ix-ok)" font-size="10" font-weight="700" font-family="system-ui,sans-serif">✓ (hour_sin, hour_cos) ON A CIRCLE</text>
+
+			<!-- Clock circle -->
+			<circle cx="410" cy="108" r="46" stroke="var(--sl-color-accent)" stroke-width="1.8" fill="var(--sl-color-black)" />
+			<!-- 00:00 top -->
+			<circle cx="410" cy="62" r="4.5" fill="var(--ix-ok)" />
+			<text x="410" y="54" text-anchor="middle" fill="var(--ix-ok)" font-size="8.5" font-weight="700" font-family="ui-monospace,monospace">00:00</text>
+			<!-- 23:00 just left of top -->
+			<circle cx="398" cy="64" r="4.5" fill="var(--sl-color-accent)" />
+			<text x="372" y="64" text-anchor="middle" fill="var(--sl-color-accent)" font-size="8.5" font-weight="700" font-family="ui-monospace,monospace">23:00</text>
+			<!-- 03:00 & 09:00 -->
+			<circle cx="443" cy="76" r="4" fill="var(--lae-blue)" />
+			<text x="464" y="79" fill="var(--lae-blue)" font-size="8.2" font-weight="700" font-family="ui-monospace,monospace">03:00</text>
+			<circle cx="443" cy="140" r="4" fill="var(--lae-warm)" />
+			<text x="464" y="143" fill="var(--lae-warm)" font-size="8.2" font-weight="700" font-family="ui-monospace,monospace">09:00</text>
+			<line x1="443" y1="80" x2="443" y2="136" stroke="var(--sl-color-hairline-light)" stroke-dasharray="3 2" />
+
+			<!-- Right notes inside box -->
+			<text x="556" y="92" text-anchor="middle" fill="var(--ix-ok)" font-size="8.8" font-weight="700" font-family="system-ui,sans-serif">23:00 ≈ 00:00 ✓</text>
+			<text x="556" y="114" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">03:00 &amp; 09:00 share</text>
+			<text x="556" y="128" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">sin, so cos splits</text>
+			<text x="556" y="142" text-anchor="middle" fill="var(--sl-color-white)" font-size="8.4" font-family="system-ui,sans-serif">them cleanly!</text>
+		</svg>
+	</div>
+	<figcaption>
+		Use both <code>sin(2π·h/24)</code> and <code>cos(2π·h/24)</code> together: sine alone maps pairs like 03:00 and 09:00 to the same number.
+	</figcaption>
+</figure>

@@ -10,6 +10,7 @@ import OverfitExplorer from '../../../components/interactive/OverfitExplorer.ast
 import Stepper from '../../../components/interactive/Stepper.astro';
 import CodeCell from '../../../components/interactive/CodeCell.astro';
 import ConceptDiagram from '../../../components/visuals/ConceptDiagram.astro';
+import ActivationCurvesVisual from '../../../components/visuals/m05/ActivationCurvesVisual.astro';
 
 Training repeats four ideas:
 
@@ -85,6 +86,8 @@ A stack of linear layers with nothing between them collapses into one linear fun
 - **ReLU** keeps positive values and zeros the rest. It is the usual hidden-layer choice.
 - **Sigmoid** squashes one number into a probability between 0 and 1.
 - **Softmax** turns a vector of scores into probabilities that sum to 1.
+
+<ActivationCurvesVisual />
 
 PyTorch's `CrossEntropyLoss` applies softmax internally. The model should output raw scores, called logits. Applying softmax twice squashes the gradients.
 
