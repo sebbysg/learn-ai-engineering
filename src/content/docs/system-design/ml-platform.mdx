@@ -1,0 +1,108 @@
+---
+title: ML platform
+description: Track training runs, register a model version, deploy it carefully, watch for drift, and roll back.
+sidebar:
+  order: 12
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+A model that lives only on one laptop cannot be trained again, compared, or replaced safely. An ML platform is the shared path from a training run to a live prediction. Experiment tracking records the code, the data version, the settings, and the metrics of each run. A model registry stores the artifact that passed review, with a version and a pointer to the run that made it. Training orchestration runs the job on a schedule or on demand, and retries a failed step. Deployment puts a version in front of traffic. Monitoring watches inputs, predictions, errors, and drift. Rollback sends traffic back to the previous version.
+
+Drift means the live inputs, or the relation between inputs and labels, have moved away from the data the model was trained on. A model can keep returning answers while those answers get worse.
+
+## Requirements
+
+Functional requirements:
+
+- Start a training run from a recorded code version and data version.
+- Log parameters, metrics, and the output artifact for every run.
+- Register a model version only with a link to the run and the evaluation that approved it.
+- Deploy a version to a shadow, a small share of traffic, or all traffic.
+- Roll back to the previous registered version without rebuilding it.
+- Alert when error rate, latency, or input drift crosses a set limit.
+
+Non-functional requirements:
+
+- A training failure must not replace the live model.
+- The live server should keep the previous version loadable, so rollback is a traffic change.
+- Monitoring must use the same feature definitions as training. A renamed field is a silent break.
+- A person should be able to say which model version answered a given request.
+
+## Back-of-envelope numbers
+
+Training and serving have different scales. A nightly training job might read 100 GB and run for an hour. That job does not sit on the request path. Serving might answer 500 predictions a second, each with a small feature vector. The platform cost that hurts first is often a forgotten GPU left running, or a canary that doubles serving load, not the registry database.
+
+Keep the registry small: metadata and a pointer to the artifact store. Do not copy the training set into the registry.
+
+<CapacityEstimator />
+
+Set daily users and requests to the live prediction traffic. The training job is a separate batch cost: bytes read times how often the job runs. Tokens stay at zero unless the served model generates text.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/ml-platform.html" title="ML platform architecture" />
+
+## One model, from run to rollback
+
+<Stepper
+	id="mlplat-walk"
+	title="Promoting one model version"
+	help="The live model changes only after a registered version is deployed. Rollback uses the version that is already stored."
+	steps={[
+		{ title: 'Train', body: 'The orchestrator starts a run from a code version and a data version. A failed run stops here.' },
+		{ title: 'Track', body: 'The run logs settings, metrics, and the artifact. A later reader can repeat the run from that record.' },
+		{ title: 'Register', body: 'If the evaluation passes, the artifact is registered as a new version, linked to the run.' },
+		{ title: 'Deploy', body: 'The deployer sends a slice of traffic to the new version, or mirrors requests without using the new answers.' },
+		{ title: 'Watch', body: 'The monitor compares latency, errors, prediction mix, and input drift with the previous version.' },
+		{ title: 'Roll back', body: 'If a limit is crossed, traffic returns to the previous version. The bad version stays in the registry for inspection.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked serving example is about 500 predictions a second. The model server is the first part to struggle. The registry is not on the request path.
+
+<LoadBreak
+	id="load-mlplat"
+	baseQps={500}
+	parts={[
+		{ name: 'the model registry', capacity: 8000, fix: 'keep the registry off the request path and cache version metadata' },
+		{ name: 'the prediction gateway', capacity: 4000, fix: 'add gateway servers and shed load that exceeds the time budget' },
+		{ name: 'the model server', capacity: 1200, fix: 'add model server capacity, or shrink the model and the batch size' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Register only evaluated versions | A live model with a known run behind it | A slower path from a good experiment to production |
+| Shadow traffic | A comparison with no user-facing change | Extra serving cost, and answers that are computed but unused |
+| Automatic rollback | A fast recovery when a limit is crossed | A noisy monitor can roll back a healthy version |
+| Retrain on a schedule | The model sees newer data | A bad data day can ship a worse model unless evaluation gates it |
+
+## Common mistakes
+
+- Replacing the live model from a notebook, with no registered version.
+- Deploying to all traffic before a shadow or a small canary.
+- Watching only server errors, and missing input drift.
+- Deleting the previous artifact, so rollback means a rebuild.
+- Logging metrics without the data version, so two runs cannot be compared.
+
+## Building blocks and AI systems
+
+This design uses a job runner, an artifact store, a registry, a deploy step, and a monitor. Serving a language model uses the same path: a versioned artifact, a canary, a latency budget, and a rollback when the new version fails the live check.
+
+## Further reading
+
+- [MLflow documentation](https://mlflow.org/docs/latest/index.html)
+- [MLOps: continuous delivery and automation pipelines](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning)
+- [Google: rules of machine learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
+
+Back to [How to approach any system design](/system-design/).

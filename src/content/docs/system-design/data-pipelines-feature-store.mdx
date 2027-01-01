@@ -1,0 +1,107 @@
+---
+title: Data pipelines and feature store
+description: Compute features in batch and in streams, keep training and serving in step, and refuse a join that sees the future.
+sidebar:
+  order: 11
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+A model is only as current as the features it reads. Those features are produced by pipelines: batch jobs that recompute history, and stream jobs that update recent counts. A feature store keeps two views of the same facts. The offline store holds history for training. The online store holds the latest value for a live request.
+
+Point-in-time correctness means a training row may use only facts that existed at the event time. A backfill recomputes old features after a bug or a new definition. A data quality check stops a pipeline that writes nulls, duplicates, or a sudden jump in volume.
+
+## Requirements
+
+Functional requirements:
+
+- Compute agreed feature definitions on a schedule and from the live event stream.
+- Serve the latest feature values to a model within a short read.
+- Build a training table by joining labels to features as of each label’s time.
+- Backfill a feature without mixing the old definition and the new one in silence.
+- Reject or quarantine a batch that fails a quality check.
+
+Non-functional requirements:
+
+- Online reads should finish in a few milliseconds. Training scans can take minutes.
+- The online value and the offline value for the same key and time should match, within a stated delay.
+- A late event must not rewrite a training row that was already correct for its timestamp.
+- A failed backfill must be visible. A half-written feature is worse than a stale one.
+
+## Back-of-envelope numbers
+
+Suppose 20 million events a day. That is about 230 events a second on average. If each event updates three features, the stream writes about 700 feature updates a second. Keep each online value small, about 100 bytes, and a year of raw events is a storage problem for the log, not for the online store. The online store holds the latest value per key, not every event.
+
+Training is the heavy read. A training job that joins 20 million labels to 50 features reads a large history table. That job belongs on the offline store.
+
+<CapacityEstimator />
+
+Use daily users as daily events if you want a rough event rate. Set bytes stored per request to the size of one logged event. The online store is smaller than that total, because it keeps the latest value, not the history.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/feature-store-pipeline.html" title="Feature store architecture" />
+
+## One feature, from event to model
+
+<Stepper
+	id="feature-walk"
+	title="Following one purchase event"
+	help="The same event updates the live value and, later, the history used for training."
+	steps={[
+		{ title: 'Event', body: 'A purchase is written to the event log with its own timestamp.' },
+		{ title: 'Stream', body: 'A stream job updates the online count for that account within minutes.' },
+		{ title: 'Serve', body: 'A live model reads the online count. It does not scan the history table.' },
+		{ title: 'Batch', body: 'A batch job writes the same definition into the offline history, with the event time kept.' },
+		{ title: 'Train', body: 'The training join takes, for each label, the latest feature value whose time is at or before the label time.' },
+		{ title: 'Check', body: 'A quality check compares row counts, null rates, and a sample of online versus offline values. A failed check stops the publish.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked example is about 230 events a second, and more feature writes than that. The online store is the first part to struggle if every live model reads it on each request.
+
+<LoadBreak
+	id="load-features"
+	baseQps={230}
+	parts={[
+		{ name: 'the batch warehouse', capacity: 4000, fix: 'partition the history tables and run the heavy scans off the serving path' },
+		{ name: 'the stream jobs', capacity: 1500, fix: 'add stream workers and keep each update small' },
+		{ name: 'the online feature store', capacity: 900, fix: 'add online store capacity and cache the hottest keys' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Batch only | Simple jobs and easy backfills | Features that can be a day old |
+| Stream plus batch | Fresh online values and a history for training | Two paths that must use the same definition |
+| One shared definition | Training and serving compute the same fact | A change needs a backfill, not a quiet edit |
+| Strict quality checks | Bad data stops before it trains a model | A late pipeline when the check is noisy |
+
+## Common mistakes
+
+- Joining today’s feature value onto last month’s label.
+- Letting the online job and the training job compute “the same” feature in two different ways.
+- Backfilling into the live table with no version, so serving and training disagree.
+- Skipping a quality check because the job finished without an error.
+- Using the online store as the history for training.
+
+## Building blocks and AI systems
+
+This design uses a log, workers, two stores, and a check before publish. An embedding pipeline for document search has the same split: a batch rebuild of the index, a fast path for new documents, and a rule that a query must not retrieve a document that did not exist yet.
+
+## Further reading
+
+- [Feast documentation](https://docs.feast.dev/)
+- [Apache Iceberg documentation](https://iceberg.apache.org/docs/latest/)
+- [Apache Kafka documentation](https://kafka.apache.org/documentation/)
+
+Next: [ML platform](/system-design/ml-platform/).

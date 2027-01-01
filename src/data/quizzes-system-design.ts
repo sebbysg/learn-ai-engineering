@@ -162,4 +162,72 @@ export const quizzesSystemDesign: LessonQuiz[] = [
 			['c', 'Retry later, and stop after a limit', 'Delay and a limit keep the queue healthy.'],
 		]),
 	]),
+	q('system-design/recommendation-engine', 'Recommendation engine', [
+		choice('sd-rec-1', 'Why does a recommender score a short candidate list?', 'a', [
+			['a', 'Scoring the whole catalogue on every request is too slow', 'The ranker needs a short list to finish in time.'],
+			['b', 'The catalogue cannot be stored', 'The catalogue is stored. The limit is scoring time.'],
+			['c', 'Candidates replace the need for a ranker', 'Candidates are the first cut. The ranker still scores them.'],
+		]),
+		choice('sd-rec-2', 'What is a cold start?', 'b', [
+			['a', 'A ranker that ran out of memory', 'That is a capacity failure.'],
+			['b', 'A new user or item with little history', 'The system needs a fallback when history is missing.'],
+			['c', 'A feature that is a few minutes old', 'That is feature freshness.'],
+		]),
+		choice('sd-rec-3', 'Why is an offline score not enough?', 'c', [
+			['a', 'Offline scores cannot be computed', 'They can. They are just not the live page.'],
+			['b', 'Live tests replace the need for any offline check', 'Both are useful. They answer different questions.'],
+			['c', 'A model can win offline and still lose on the live page', 'Clicks, skips, and the page layout show up online.'],
+		]),
+	]),
+	q('system-design/fraud-detection', 'Real-time fraud detection', [
+		choice('sd-fraud-1', 'Why run rules before the model?', 'a', [
+			['a', 'A hard limit can stop a payment without waiting for a score', 'Rules are readable and can change quickly.'],
+			['b', 'A model cannot return a score', 'The model scores the cases the rules do not already decide.'],
+			['c', 'Rules remove the need to log the decision', 'The decision still needs a log and a later label.'],
+		]),
+		choice('sd-fraud-2', 'What should happen if the live feature lookup times out?', 'b', [
+			['a', 'Allow the payment and skip the log', 'A silent allow hides the failure.'],
+			['b', 'Fail in a known way, such as sending the payment to review', 'The payment path needs a safe default.'],
+			['c', 'Wait with no timeout', 'The customer will not wait without a limit.'],
+		]),
+		choice('sd-fraud-3', 'Why does a false positive matter?', 'c', [
+			['a', 'It means the model found a fraud', 'A false positive blocks a good customer.'],
+			['b', 'False positives only affect the training job', 'They affect the customer on the payment path.'],
+			['c', 'Blocking a good customer has a real cost, even if fraud loss falls', 'The threshold needs a budget for false alarms.'],
+		]),
+	]),
+	q('system-design/data-pipelines-feature-store', 'Data pipelines and feature store', [
+		choice('sd-feat-1', 'What does point-in-time correctness forbid?', 'a', [
+			['a', 'Using a feature value that did not exist yet at the label time', 'Training must not see the future.'],
+			['b', 'Storing history in the offline store', 'History is what the offline store is for.'],
+			['c', 'Reading the latest value when serving', 'Serving wants the latest value. Training wants the value as of the label time.'],
+		]),
+		choice('sd-feat-2', 'Why keep an online store and an offline store?', 'b', [
+			['a', 'The online store is the only place history can live', 'History belongs in the offline store.'],
+			['b', 'Serving needs a fast latest value, and training needs history', 'The two reads have different shapes.'],
+			['c', 'Two stores remove the need for one feature definition', 'Both stores should follow the same definition.'],
+		]),
+		choice('sd-feat-3', 'What should a failed data quality check do?', 'c', [
+			['a', 'Publish the batch anyway, because the job finished', 'A finished job can still have written bad data.'],
+			['b', 'Delete the online store', 'The check should stop the bad publish, not wipe serving.'],
+			['c', 'Stop the publish and make the failure visible', 'A half-written or unchecked feature should not train or serve.'],
+		]),
+	]),
+	q('system-design/ml-platform', 'ML platform', [
+		choice('sd-ml-1', 'What should a model registry store with each version?', 'a', [
+			['a', 'A link to the run and the evaluation that approved it', 'A version without lineage cannot be explained or repeated.'],
+			['b', 'A copy of the full training set', 'The training set stays in the data store. The registry keeps metadata and a pointer.'],
+			['c', 'Only the live prediction count', 'Prediction counts belong to monitoring.'],
+		]),
+		choice('sd-ml-2', 'Why keep the previous model version loadable?', 'b', [
+			['a', 'The registry cannot store more than one version', 'A registry is meant to keep versions.'],
+			['b', 'Rollback can be a traffic change, not a rebuild', 'The previous artifact should already be there.'],
+			['c', 'Monitoring only works on the previous version', 'Monitoring should watch the version that is live.'],
+		]),
+		choice('sd-ml-3', 'What is drift?', 'c', [
+			['a', 'A training job that ran out of disk', 'That is a job failure.'],
+			['b', 'A registry that lost its metadata', 'That is a platform failure.'],
+			['c', 'Live inputs, or the link between inputs and labels, moving away from the training data', 'The model can still answer while the answers get worse.'],
+		]),
+	]),
 ];

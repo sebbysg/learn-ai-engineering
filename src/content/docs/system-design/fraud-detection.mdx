@@ -1,0 +1,106 @@
+---
+title: Real-time fraud detection
+description: Score a payment while it waits, using live features, rules, and a model, and count the cost of a false alarm.
+sidebar:
+  order: 10
+---
+
+import DiagramFrame from '../../../components/interactive/DiagramFrame.astro';
+import Stepper from '../../../components/interactive/Stepper.astro';
+import LoadBreak from '../../../components/interactive/LoadBreak.astro';
+import CapacityEstimator from '../../../components/interactive/CapacityEstimator.astro';
+
+## The problem
+
+A payment is waiting. The system must allow it, send it to a person for review, or block it, before the customer gives up. Fraud is rare, so a model that says “not fraud” most of the time can still be useless. A false positive is a real customer who is blocked. That cost is often higher than the cost of one missed fraud, depending on the product.
+
+Streaming features are counts and amounts computed from recent events: purchases in the last ten minutes, new devices today, failed attempts this hour. A rules engine applies hard limits that a person can read. The model scores the cases the rules do not already decide. A feedback loop is the later label: a chargeback, a confirmed fraud, or a customer who says the block was wrong.
+
+## Requirements
+
+Functional requirements:
+
+- Decide allow, review, or block while the payment is still open.
+- Apply readable rules before the model, and let an operator change a rule without a redeploy of the model.
+- Use features that include the last few minutes, not only yesterday’s batch.
+- Record the decision, the features, and the later label.
+
+Non-functional requirements:
+
+- The decision should finish in well under a second. The payment path cannot wait for a batch job.
+- A feature lookup that is slow or missing must fail in a known way: review, or a safe default, not a silent allow.
+- False positives need a budget. Blocking many good customers is a product failure, even if fraud loss falls.
+- Labels arrive late. Training data must not treat an unlabelled payment as a confirmed good payment too early.
+
+## Back-of-envelope numbers
+
+Suppose 5 million payments a day. That is about 60 payments a second on average, and a few hundred a second at a peak. Each decision reads a small feature vector, perhaps 2 KB. At 200 decisions a second the feature store sees about 400 KB a second. The hard part is latency and correctness, not bandwidth.
+
+If 0.2% of payments are fraud, a rule that blocks 1% of payments will block many good customers for each fraud it catches. Write that cost down before you tune the threshold.
+
+<CapacityEstimator />
+
+Try 5,000,000 daily users and 1 request each if each person pays once. Raise requests per user for a busy checkout. Leave tokens at zero: this path is a score, not a generated answer.
+
+## Architecture
+
+<DiagramFrame src="/diagrams/fraud-detection.html" title="Fraud detection architecture" />
+
+## One payment
+
+<Stepper
+	id="fraud-walk"
+	title="Scoring one payment"
+	help="The payment waits for the decision. The label used for training arrives later."
+	steps={[
+		{ title: 'Arrive', body: 'The checkout sends the payment, the account, the device, and the amount.' },
+		{ title: 'Rules', body: 'Hard rules run first. A blocked card or an amount over a limit can stop here.' },
+		{ title: 'Features', body: 'The scorer reads live features: recent counts, amount totals, and device changes. The read has a short timeout.' },
+		{ title: 'Score', body: 'The model returns a risk score. A threshold turns the score into allow, review, or block.' },
+		{ title: 'Answer', body: 'Checkout continues, waits for review, or stops. The decision and the features are logged.' },
+		{ title: 'Label', body: 'Days later, a chargeback or a cleared review becomes a label. That label trains the next model and checks the rules.' },
+	]}
+/>
+
+## What breaks at 10x
+
+The worked peak is about 200 decisions a second. The live feature lookup is the first part to struggle, because every payment that passes the rules waits on it.
+
+<LoadBreak
+	id="load-fraud"
+	baseQps={200}
+	parts={[
+		{ name: 'the rules engine', capacity: 5000, fix: 'keep rules in memory and add rule servers' },
+		{ name: 'the model scorer', capacity: 2500, fix: 'add scorer capacity and keep the model small enough for the time budget' },
+		{ name: 'the live feature lookup', capacity: 800, fix: 'cache hot accounts, and add copies of the online feature store' },
+	]}
+/>
+
+## Trade-offs
+
+| Choice | Gives you | Costs you |
+| --- | --- | --- |
+| Rules plus a model | Hard limits a person can audit, and a score for the rest | Two systems to keep in step |
+| Streaming features | The decision sees the last few minutes | Features that can lag, or disagree with the training table |
+| A low block threshold | Fewer missed frauds | More good customers blocked or sent to review |
+| Waiting for a late label | Cleaner training data | The model learns from older fraud patterns |
+
+## Common mistakes
+
+- Treating every unlabelled payment as a good payment on the same day.
+- Letting a feature timeout become an automatic allow.
+- Tuning only for fraud caught, and ignoring blocked good customers.
+- Training on features that were computed after the decision.
+- Shipping a model with no rule path, so an operator cannot stop a new attack quickly.
+
+## Building blocks and AI systems
+
+This design uses a timeout, a fast store, a model, and a log. An AI safety filter on a live request has the same shape: a hard rule, a score, a time budget, and a later review of mistakes.
+
+## Further reading
+
+- [scikit-learn: model evaluation](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- [Google: rules of machine learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
+Next: [Data pipelines and feature store](/system-design/data-pipelines-feature-store/).

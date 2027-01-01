@@ -36,5 +36,8 @@ These are public pages. They are optional. The lessons on this site are enough t
 - [Docker documentation](https://docs.docker.com/)
 - [The C4 model](https://c4model.com/)
 - [FastAPI documentation](https://fastapi.tiangolo.com/)
+- [Google: recommendation systems overview](https://developers.google.com/machine-learning/recommendation/overview)
+- [Feast documentation](https://docs.feast.dev/)
+- [MLflow documentation](https://mlflow.org/docs/latest/index.html)
 
 Links were chosen because they are public and stable enough to cite. If a page moves, search for the title.

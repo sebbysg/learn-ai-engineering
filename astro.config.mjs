@@ -95,7 +95,31 @@ export default defineConfig({
 				},
 				{
 					label: 'System design case studies',
-					items: [{ autogenerate: { directory: 'system-design' } }],
+					items: [
+						{ label: 'How to approach any system design', slug: 'system-design' },
+						{
+							label: 'Classic systems',
+							items: [
+								{ label: 'URL shortener', slug: 'system-design/url-shortener' },
+								{ label: 'Chat app', slug: 'system-design/chat' },
+								{ label: 'Social news feed', slug: 'system-design/news-feed' },
+								{ label: 'Checkout and payments', slug: 'system-design/checkout' },
+								{ label: 'Ride-hailing', slug: 'system-design/ride-hailing' },
+								{ label: 'Video streaming', slug: 'system-design/video-streaming' },
+								{ label: 'Search and autocomplete', slug: 'system-design/search-autocomplete' },
+								{ label: 'Notifications and job queues', slug: 'system-design/notifications' },
+							],
+						},
+						{
+							label: 'Data and ML systems',
+							items: [
+								{ label: 'Recommendation engine', slug: 'system-design/recommendation-engine' },
+								{ label: 'Real-time fraud detection', slug: 'system-design/fraud-detection' },
+								{ label: 'Data pipelines and feature store', slug: 'system-design/data-pipelines-feature-store' },
+								{ label: 'ML platform', slug: 'system-design/ml-platform' },
+							],
+						},
+					],
 				},
 				{
 					label: 'Capstones',

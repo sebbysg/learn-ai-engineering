@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ML platform: track a run, register a model, deploy, watch, and roll back",
+    "locale": "en",
+    "output": "ml-platform.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "components": [
+    {
+      "id": "train",
+      "type": "backend",
+      "label": "Training jobs",
+      "sublabel": "Orchestrated runs",
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "track",
+      "type": "database",
+      "label": "Experiment log",
+      "sublabel": "Params and metrics",
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "registry",
+      "type": "database",
+      "label": "Model registry",
+      "sublabel": "Version and lineage",
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "deploy",
+      "type": "backend",
+      "label": "Deployer",
+      "sublabel": "Shadow or canary",
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "serve",
+      "type": "backend",
+      "label": "Model server",
+      "sublabel": "Live predictions",
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "monitor",
+      "type": "security",
+      "label": "Monitor",
+      "sublabel": "Drift and errors",
+      "row": 1,
+      "col": 0
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "train",
+      "to": "track",
+      "label": "Log the run"
+    },
+    {
+      "id": "c2",
+      "from": "train",
+      "to": "registry",
+      "label": "Register artifact"
+    },
+    {
+      "id": "c3",
+      "from": "registry",
+      "to": "deploy",
+      "label": "Promote a version"
+    },
+    {
+      "id": "c4",
+      "from": "deploy",
+      "to": "serve",
+      "label": "Roll out"
+    },
+    {
+      "id": "c5",
+      "from": "serve",
+      "to": "monitor",
+      "label": "Predictions and inputs"
+    },
+    {
+      "id": "c6",
+      "from": "monitor",
+      "to": "deploy",
+      "label": "Roll back"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the arrows",
+      "items": [
+        "A live model is a registered version. Monitoring can send traffic back to the previous version."
+      ]
+    }
+  ]
+}
