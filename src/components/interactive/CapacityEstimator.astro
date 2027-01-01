@@ -7,41 +7,176 @@ import Explorable from './Explorable.astro';
 	title="Back-of-envelope estimator"
 	help="Change the inputs. The numbers are rough on purpose: they tell you which resource will hurt first."
 >
-	<div class="ix-row">
+	<div class="lae-cap-inputs">
 		<label>Daily users <input data-cap-users type="number" min="1" value="1000000" /></label>
-		<label>Requests per user per day <input data-cap-rpu type="number" min="1" value="20" /></label>
-		<label>Bytes stored per request <input data-cap-bytes type="number" min="0" value="500" /></label>
-	</div>
-	<div class="ix-row">
+		<label>Requests / user / day <input data-cap-rpu type="number" min="1" value="20" /></label>
+		<label>Bytes stored / request <input data-cap-bytes type="number" min="0" value="500" /></label>
 		<label>Days kept <input data-cap-days type="number" min="1" value="365" /></label>
-		<label>Tokens per AI request <input data-cap-tokens type="number" min="0" value="0" /></label>
-		<label>Price per million tokens <input data-cap-price type="number" min="0" step="0.01" value="1" /></label>
+		<label>Tokens / AI request <input data-cap-tokens type="number" min="0" value="0" /></label>
+		<label>Price / 1M tokens <input data-cap-price type="number" min="0" step="0.01" value="1" /></label>
 	</div>
-	<p data-cap-result aria-live="polite"></p>
+
+	<div class="lae-cap-grid" aria-hidden="true">
+		<div class="lae-cap-tile">
+			<span class="lae-cap-label">Average load</span>
+			<strong class="lae-cap-val" data-cap-qps>231.5 req/s</strong>
+			<span class="lae-cap-sub">Across 86,400 s/day</span>
+		</div>
+		<div class="lae-cap-tile lae-cap-accent">
+			<span class="lae-cap-label">Peak load (3x)</span>
+			<strong class="lae-cap-val" data-cap-peak>694.4 req/s</strong>
+			<span class="lae-cap-sub">Size bottlenecks for this</span>
+		</div>
+		<div class="lae-cap-tile">
+			<span class="lae-cap-label">Storage</span>
+			<strong class="lae-cap-val" data-cap-storage>3,650.0 GB</strong>
+			<span class="lae-cap-sub" data-cap-days-sub>Over 365 days</span>
+		</div>
+		<div class="lae-cap-tile">
+			<span class="lae-cap-label">Bandwidth (avg)</span>
+			<strong class="lae-cap-val" data-cap-bw>0.93 Mb/s</strong>
+			<span class="lae-cap-sub">8 bits per byte</span>
+		</div>
+		<div class="lae-cap-tile" data-cap-ai-tile>
+			<span class="lae-cap-label">Daily AI cost</span>
+			<strong class="lae-cap-val" data-cap-cost>$0.00 / day</strong>
+			<span class="lae-cap-sub" data-cap-ai-sub>Set tokens &gt; 0 for LLM</span>
+		</div>
+	</div>
+
+	<p class="lae-cap-summary" data-cap-result aria-live="polite"></p>
 </Explorable>
 
+<style>
+	.lae-cap-inputs {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+		gap: 0.65rem 0.85rem;
+		margin: 0.85rem 0;
+	}
+
+	.lae-cap-inputs > label {
+		margin-top: 0;
+	}
+
+	.lae-cap-inputs input {
+		width: 100%;
+	}
+
+	.lae-cap-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(7.8rem, 1fr));
+		gap: 0.55rem;
+		margin: 0.95rem 0 0.75rem;
+	}
+
+	.lae-cap-tile {
+		display: grid;
+		gap: 0.16rem;
+		margin-top: 0;
+		padding: 0.65rem 0.75rem;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+
+	.lae-cap-accent {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+	}
+
+	.lae-cap-tile[data-active='true'] {
+		border-color: var(--lae-warm);
+		background: var(--lae-warm-soft);
+	}
+
+	.lae-cap-label {
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--sl-color-gray-2);
+	}
+
+	.lae-cap-accent .lae-cap-label {
+		color: var(--sl-color-accent-high);
+	}
+
+	.lae-cap-tile[data-active='true'] .lae-cap-label {
+		color: var(--lae-warm);
+	}
+
+	.lae-cap-val {
+		font-size: 1.04rem;
+		font-weight: 750;
+		font-variant-numeric: tabular-nums;
+		color: var(--sl-color-white);
+		line-height: 1.25;
+	}
+
+	.lae-cap-sub {
+		font-size: 0.75rem;
+		color: var(--sl-color-gray-2);
+	}
+
+	.lae-cap-summary {
+		margin: 0.45rem 0 0;
+		font-size: 0.88rem;
+		color: var(--ix-muted);
+	}
+</style>
+
 <script>
-	const root = document.querySelector<HTMLElement>('[data-explorable="capacity"]');
-	const num = (sel: string) => Number(root?.querySelector<HTMLInputElement>(sel)?.value || 0);
-	const paint = () => {
-		if (!root) return;
-		const users = num('[data-cap-users]');
-		const rpu = num('[data-cap-rpu]');
-		const bytes = num('[data-cap-bytes]');
-		const days = num('[data-cap-days]');
-		const tokens = num('[data-cap-tokens]');
-		const price = num('[data-cap-price]');
-		const daily = users * rpu;
-		const qps = daily / 86400;
-		const peak = qps * 3;
-		const storageGb = (daily * bytes * days) / 1_000_000_000;
-		const bandwidthMbps = (qps * bytes * 8) / 1_000_000;
-		const tokenCost = (daily * tokens * price) / 1_000_000;
-		const result = root.querySelector('[data-cap-result]');
-		if (result) {
-			result.textContent = `About ${qps.toFixed(1)} requests per second on average, and ${peak.toFixed(1)} at a peak of 3 times average. Storage after ${days} days: ${storageGb.toFixed(1)} GB. Bandwidth at the average rate: ${bandwidthMbps.toFixed(2)} Mb/s. AI token cost: ${tokenCost.toFixed(2)} per day.`;
-		}
-	};
-	root?.querySelectorAll('input').forEach((input) => input.addEventListener('input', paint));
-	paint();
+	for (const root of document.querySelectorAll<HTMLElement>('[data-explorable="capacity"]')) {
+		if (root.dataset.ready === 'true') continue;
+		root.dataset.ready = 'true';
+		const num = (sel: string) => Number(root.querySelector<HTMLInputElement>(sel)?.value || 0);
+		const fmt = (n: number, digits = 1) =>
+			n.toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+		const paint = () => {
+			const users = num('[data-cap-users]');
+			const rpu = num('[data-cap-rpu]');
+			const bytes = num('[data-cap-bytes]');
+			const days = num('[data-cap-days]');
+			const tokens = num('[data-cap-tokens]');
+			const price = num('[data-cap-price]');
+			const daily = users * rpu;
+			const qps = daily / 86400;
+			const peak = qps * 3;
+			const storageGb = (daily * bytes * days) / 1_000_000_000;
+			const bandwidthMbps = (qps * bytes * 8) / 1_000_000;
+			const tokenCost = (daily * tokens * price) / 1_000_000;
+
+			const qpsEl = root.querySelector('[data-cap-qps]');
+			const peakEl = root.querySelector('[data-cap-peak]');
+			const storageEl = root.querySelector('[data-cap-storage]');
+			const daysSubEl = root.querySelector('[data-cap-days-sub]');
+			const bwEl = root.querySelector('[data-cap-bw]');
+			const costEl = root.querySelector('[data-cap-cost]');
+			const aiTile = root.querySelector<HTMLElement>('[data-cap-ai-tile]');
+			const aiSubEl = root.querySelector('[data-cap-ai-sub]');
+
+			if (qpsEl) qpsEl.textContent = `${fmt(qps, 1)} req/s`;
+			if (peakEl) peakEl.textContent = `${fmt(peak, 1)} req/s`;
+			if (storageEl) {
+				storageEl.textContent = storageGb >= 1000 ? `${fmt(storageGb / 1000, 2)} TB` : `${fmt(storageGb, 1)} GB`;
+			}
+			if (daysSubEl) daysSubEl.textContent = `Over ${days.toLocaleString()} days`;
+			if (bwEl) bwEl.textContent = `${fmt(bandwidthMbps, 2)} Mb/s`;
+			if (costEl) costEl.textContent = `$${fmt(tokenCost, 2)} / day`;
+			if (aiTile) aiTile.dataset.active = tokenCost > 0 ? 'true' : 'false';
+			if (aiSubEl) {
+				aiSubEl.textContent = tokenCost > 0 ? `~$${fmt(tokenCost * 30, 0)} / month` : 'Set tokens > 0 for LLM';
+			}
+
+			const result = root.querySelector('[data-cap-result]');
+			if (result) {
+				result.textContent = `About ${qps.toFixed(1)} requests per second on average, and ${peak.toFixed(1)} at a peak of 3 times average. Storage after ${days} days: ${storageGb.toFixed(1)} GB. Bandwidth at the average rate: ${bandwidthMbps.toFixed(2)} Mb/s. AI token cost: ${tokenCost.toFixed(2)} per day.`;
+			}
+		};
+
+		root.querySelectorAll('input').forEach((input) => input.addEventListener('input', paint));
+		paint();
+	}
 </script>

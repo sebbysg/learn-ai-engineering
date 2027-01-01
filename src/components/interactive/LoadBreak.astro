@@ -21,14 +21,185 @@ const { id, baseQps, parts } = Astro.props;
 	title="What breaks at 10x"
 	help="Raise the load. The first part whose capacity is below the new request rate is the one that fails first."
 >
-	<label>
-		Load
-		<input data-load-slider type="range" min="1" max="10" step="1" value="1" />
-		<span data-load-value>1x</span>
-	</label>
-	<p data-load-result aria-live="polite"></p>
+	<div class="lae-load-ctrl">
+		<label class="lae-load-label">
+			<span class="lae-load-head">
+				<span>Traffic multiplier</span>
+				<span class="lae-load-badges">
+					<span class="lae-load-pill" data-load-value>1x</span>
+					<span class="lae-load-qps" data-load-qps>{baseQps} req/s</span>
+				</span>
+			</span>
+			<input data-load-slider type="range" min="1" max="10" step="1" value="1" />
+		</label>
+	</div>
+
+	<div class="lae-load-bars" data-load-bars aria-hidden="true">
+		{
+			parts.map((part, idx) => (
+				<div class="lae-load-row" data-part-row={idx}>
+					<div class="lae-load-row-top">
+						<span class="lae-load-name">{part.name}</span>
+						<span class="lae-load-meta">
+							<span class="lae-load-ratio" data-part-ratio={idx}></span>
+							<span class="lae-load-tag" data-part-tag={idx}>OK</span>
+						</span>
+					</div>
+					<div class="lae-load-track">
+						<div class="lae-load-fill" data-part-fill={idx}></div>
+					</div>
+				</div>
+			))
+		}
+	</div>
+
+	<p class="ix-feedback lae-load-result" data-load-result data-tone="ok" aria-live="polite"></p>
 	<script type="application/json" data-load-spec set:html={JSON.stringify({ baseQps, parts })} />
 </Explorable>
+
+<style>
+	.lae-load-ctrl {
+		margin: 0.75rem 0 0.9rem;
+	}
+
+	.lae-load-label {
+		display: grid;
+		gap: 0.45rem;
+		font-weight: 600;
+	}
+
+	.lae-load-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.lae-load-badges {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin-top: 0;
+	}
+
+	.lae-load-pill {
+		padding: 0.12rem 0.55rem;
+		border-radius: 999px;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+		font-size: 0.82rem;
+		font-weight: 750;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.lae-load-qps {
+		font-size: 0.84rem;
+		font-weight: 650;
+		font-variant-numeric: tabular-nums;
+		color: var(--sl-color-gray-2);
+	}
+
+	.lae-load-bars {
+		display: grid;
+		gap: 0.65rem;
+		margin: 0.85rem 0 0.95rem;
+		padding: 0.8rem 0.9rem;
+		border-radius: 0.65rem;
+		border: 1px solid var(--sl-color-hairline-light);
+		background: var(--sl-color-black);
+	}
+
+	.lae-load-row {
+		display: grid;
+		gap: 0.3rem;
+		margin-top: 0;
+	}
+
+	.lae-load-row-top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.35rem 0.65rem;
+		font-size: 0.86rem;
+	}
+
+	.lae-load-name {
+		font-weight: 650;
+		color: var(--sl-color-white);
+		text-transform: capitalize;
+	}
+
+	.lae-load-meta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin-top: 0;
+	}
+
+	.lae-load-ratio {
+		font-size: 0.8rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--sl-color-gray-2);
+	}
+
+	.lae-load-tag {
+		padding: 0.08rem 0.46rem;
+		border-radius: 999px;
+		font-size: 0.7rem;
+		font-weight: 750;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		background: var(--ix-ok-bg);
+		color: var(--ix-ok);
+		border: 1px solid var(--ix-ok);
+		white-space: nowrap;
+	}
+
+	.lae-load-row[data-state='warn'] .lae-load-tag {
+		background: var(--lae-warm-soft);
+		color: var(--lae-warm);
+		border-color: var(--lae-warm);
+	}
+
+	.lae-load-row[data-state='over'] .lae-load-tag,
+	.lae-load-row[data-state='first'] .lae-load-tag {
+		background: var(--ix-bad-bg);
+		color: var(--ix-bad);
+		border-color: var(--ix-bad);
+	}
+
+	.lae-load-track {
+		height: 0.58rem;
+		border-radius: 999px;
+		background: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-hairline-light);
+		overflow: hidden;
+	}
+
+	.lae-load-fill {
+		height: 100%;
+		width: 0%;
+		border-radius: 999px;
+		background: var(--ix-ok);
+		transition: width 220ms var(--lae-ease), background-color 180ms var(--lae-ease);
+	}
+
+	.lae-load-row[data-state='warn'] .lae-load-fill {
+		background: var(--lae-warm);
+	}
+
+	.lae-load-row[data-state='over'] .lae-load-fill,
+	.lae-load-row[data-state='first'] .lae-load-fill {
+		background: var(--ix-bad);
+	}
+
+	.lae-load-result {
+		margin-bottom: 0;
+		font-size: 0.9rem;
+	}
+</style>
 
 <script>
 	for (const root of document.querySelectorAll<HTMLElement>('[data-explorable^="load-"]')) {
@@ -40,15 +211,45 @@ const { id, baseQps, parts } = Astro.props;
 		};
 		const slider = root.querySelector<HTMLInputElement>('[data-load-slider]');
 		const value = root.querySelector('[data-load-value]');
-		const result = root.querySelector('[data-load-result]');
+		const qpsEl = root.querySelector('[data-load-qps]');
+		const result = root.querySelector<HTMLElement>('[data-load-result]');
+
 		const paint = () => {
 			const factor = Number(slider?.value || 1);
 			const qps = spec.baseQps * factor;
 			if (value) value.textContent = `${factor}x`;
+			if (qpsEl) qpsEl.textContent = `${qps.toFixed(0)} req/s`;
+
 			const broken = spec.parts
 				.filter((part) => qps > part.capacity)
 				.sort((a, b) => a.capacity - b.capacity)[0];
+
+			spec.parts.forEach((part, idx) => {
+				const row = root.querySelector<HTMLElement>(`[data-part-row="${idx}"]`);
+				const ratioEl = root.querySelector(`[data-part-ratio="${idx}"]`);
+				const tagEl = root.querySelector(`[data-part-tag="${idx}"]`);
+				const fillEl = root.querySelector<HTMLElement>(`[data-part-fill="${idx}"]`);
+				const pct = part.capacity > 0 ? (qps / part.capacity) * 100 : 100;
+				const isFirst = broken && broken.name === part.name && broken.capacity === part.capacity;
+				const state = isFirst ? 'first' : pct > 100 ? 'over' : pct >= 75 ? 'warn' : 'ok';
+
+				if (row) row.dataset.state = state;
+				if (ratioEl) ratioEl.textContent = `${qps.toFixed(0)} / ${part.capacity} req/s (${Math.round(pct)}%)`;
+				if (tagEl) {
+					tagEl.textContent =
+						state === 'first'
+							? 'First to break'
+							: state === 'over'
+								? 'Over limit'
+								: state === 'warn'
+									? 'Near limit'
+									: 'OK';
+				}
+				if (fillEl) fillEl.style.width = `${Math.min(100, Math.max(2, pct))}%`;
+			});
+
 			if (!result) return;
+			result.dataset.tone = broken ? 'bad' : 'ok';
 			result.textContent = broken
 				? `At ${qps.toFixed(0)} requests per second, ${broken.name} is the first part over capacity. It can handle about ${broken.capacity} per second. Fix: ${broken.fix}`
 				: `At ${qps.toFixed(0)} requests per second, every listed part still has spare capacity.`;
