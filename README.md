@@ -27,7 +27,9 @@ Preview that build with `npm run preview`.
 node scripts/convert-obsidian.mjs path/to/note.md --map scripts/note-url-map.json --out path/to/out.md
 ```
 
-The script turns `[[Note]]` and `[[Note|label]]` into normal links, turns callouts into Starlight asides, turns `[!question]` and `[!success]` into reveal-answer blocks, and drops frontmatter fields that name a training programme. Unresolved wikilinks become plain text. Edit the result by hand before publishing it.
+The script turns `[[Note]]` and `[[Note|label]]` into normal links, turns callouts into Starlight asides, turns `[!question]` and `[!success]` into reveal-answer blocks, and cleans the frontmatter. Unresolved wikilinks become plain text. Edit the result by hand before publishing it.
+
+Names that must not appear in this public repo go in `scripts/private-terms.local.txt`, one per line. Git ignores that file, so keep it on your own computer and never write the names into the script. The script drops any frontmatter field or tag that holds one of them. Without the file, it keeps only the title and description. It does not check the body of the note.
 
 ## Content rules
 
@@ -35,7 +37,8 @@ The script turns `[[Note]]` and `[[Note|label]]` into normal links, turns callou
 - Do not commit raw course material, exercise or scoping organisations, data packs, team project content, notebook copies of course answers, official test or assessment questions, private artifact links, signed video links, or admin tooling.
 - Reference files may be used to understand a topic. Write fresh pages in plain, friendly words. Do not copy passages from those files into this repo.
 - Practice HTML goes in `public/practice/` only after an IP check: no leftover programme branding, and questions must be generic concept questions in original framing. If a file looks like official test content, or you cannot tell, leave it out.
-- Before any public release, search the repo (case-insensitive) for programme names and fix every hit.
+- Diagrams in `public/diagrams/` carry no feedback menu or contact details of the tool that drew them. If you draw one again, delete its `<footer class="page-feedback no-print">` block. Keep the licence notices inside the file.
+- Before any public release, search the repo (case-insensitive) for programme names and fix every hit. Your private terms file does the search: `git grep -n -i -F -f scripts/private-terms.local.txt`.
 
 ## Publish
 

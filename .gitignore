@@ -28,3 +28,6 @@ playwright-report/
 .agents/
 .archify/
 skills-lock.json
+
+# names that must not appear in this public repo (see README)
+scripts/private-terms.local.txt
