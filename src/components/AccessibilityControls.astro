@@ -43,7 +43,7 @@
 		height: 2.15rem;
 		padding: 0 0.65rem;
 		border-radius: 0.5rem;
-		border: 1px solid var(--sl-color-hairline-light);
+		border: 1px solid var(--lae-control-border);
 		background: var(--sl-color-bg-nav);
 		color: var(--sl-color-white);
 		font-family: var(--sl-font, system-ui, -apple-system, sans-serif);
@@ -70,6 +70,26 @@
 	.lae-theme-btn {
 		width: 2.15rem;
 		padding: 0;
+	}
+
+	/* Keep display settings one tap away on phones. The theme button stays in the menu. */
+	@media (max-width: 49.99rem) {
+		:global(header.header .right-group) {
+			display: flex;
+		}
+		:global(header.header .right-group .social-icons),
+		:global(header.header .right-group) .lae-theme-btn,
+		:global(header.header .right-group) .lae-display-label {
+			display: none;
+		}
+		:global(header.header .right-group) .lae-display-btn {
+			min-width: 2.5rem;
+			height: 2.5rem;
+			padding: 0;
+		}
+		:global(header.header .site-title) {
+			font-size: min(1rem, 4.4vw);
+		}
 	}
 
 	.lae-aa {
