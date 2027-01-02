@@ -45,7 +45,7 @@ Before the first release:
 
 1. Set `SITE_URL` in `src/site-settings.mjs`, so the sitemap and canonical links are right.
 2. Set `REPORT_FORM_URL` in the same file (see below).
-3. Run `npm run build`, then `npm test`.
+3. Run `npm run build`, then `npm test`. The tests also check that internal links and fragments resolve.
 4. Upload the contents of `dist/` to the host.
 
 There is no automatic deploy. Someone decides when each version goes live.

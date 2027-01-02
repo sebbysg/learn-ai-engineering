@@ -30,8 +30,11 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           # 429 and 999 are how some sites answer bots. They are not broken links.
-          args: --verbose --no-progress --root-dir ${{ github.workspace }}/dist --accept '200..=299,429,999' 'dist/**/*.html'
+          # Retry timeouts so a slow host does not open a false broken-link issue.
+          args: --verbose --no-progress --root-dir ${{ github.workspace }}/dist --accept '200..=299,429,999' --max-retries 3 --retry-wait-time 2 --timeout 30 'dist/**/*.html'
           fail: false
+          format: markdown
+          output: ${{ github.workspace }}/lychee.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Update the broken-link issue
@@ -50,6 +53,10 @@ jobs:
               echo "Broken links were found. See the workflow run for the full log."
               echo
               echo "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              if [ -f "${{ github.workspace }}/lychee.md" ]; then
+                echo
+                cat "${{ github.workspace }}/lychee.md"
+              fi
             fi
           } > "$body_file"
           number=$(gh issue list --state open --search "Broken links in:title" --json number,title --jq '.[] | select(.title=="Broken links") | .number' | head -n 1)
