@@ -21,11 +21,10 @@ A file is not "on your computer" in one sense. It is in one of those places. Thi
 4. [VS Code Remote](/01-environment/vscode-remote/)
 5. [SSH keys](/01-environment/ssh-keys/)
 6. [Self-check](/01-environment/self-check/)
+7. [Topic map](/01-environment/topic-map/)
 
 Work through them in order the first time. After that, the file-movement page is the one people come back to.
 
 :::tip[Keep working files in your Linux home]
 In Ubuntu, keep project files in `~/` (your home folder). Working directly on the Windows drive, under `/mnt/c`, is slower and causes more path trouble.
 :::
-
-6. [Topic map](/01-environment/topic-map/)

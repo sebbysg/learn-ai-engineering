@@ -19,19 +19,52 @@ const showReadingTools = !['index', 'review', 'topic-maps'].includes(resolvedId)
 ---
 
 {showOverviewBanner && <ModuleBanner moduleId={resolvedId} />}
-{showReadingTools && <TimeEstimate pageId={resolvedId} source={route.entry.body ?? ''} />}
-{showReadingTools && <ReadAloud />}
+{
+	showReadingTools && (
+		<div class="reading-tools">
+			<TimeEstimate pageId={resolvedId} source={route.entry.body ?? ''} />
+			<ReadAloud />
+		</div>
+	)
+}
 {showLessonTimes && <LessonTimes prefix={resolvedId} />}
 <Default><slot /></Default>
 <LessonProgress pageId={resolvedId} title={route.entry.data.title} href={href} />
 <LessonQuiz pageId={resolvedId} />
 
 <script>
-	// A formula wider than its box needs to be reachable by keyboard.
-	for (const formula of document.querySelectorAll<HTMLElement>('.katex-display')) {
-		if (formula.scrollWidth <= formula.clientWidth) continue;
-		formula.tabIndex = 0;
-		formula.setAttribute('role', 'group');
-		formula.setAttribute('aria-label', 'Formula. Scrolls sideways.');
-	}
+	// Anything wider than its box needs to be reachable by keyboard.
+	const SCROLLERS: [selector: string, label: string][] = [
+		['.katex-display', 'Formula. Scrolls sideways.'],
+		['.lae-concept-stage, .ix-git-stage, .ix-prefill-stage', 'Diagram. Scrolls sideways.'],
+		['.mermaid', 'Diagram. Scrolls sideways.'],
+		['.ix pre, .code-table, .sl-markdown-content > pre', 'Text output. Scrolls sideways.'],
+		// No label: a group role would hide the table structure from screen readers.
+		['.sl-markdown-content table', ''],
+	];
+	const markScrollers = () => {
+		for (const [selector, label] of SCROLLERS) {
+			for (const box of document.querySelectorAll<HTMLElement>(selector)) {
+				const scrolls = box.scrollWidth > box.clientWidth + 1;
+				if (scrolls === (box.dataset.scrolls === 'true')) continue;
+				if (scrolls) {
+					box.dataset.scrolls = 'true';
+					box.tabIndex = 0;
+					if (!label) continue;
+					box.setAttribute('role', 'group');
+					box.setAttribute('aria-label', label);
+				} else {
+					delete box.dataset.scrolls;
+					box.removeAttribute('tabindex');
+					if (!label) continue;
+					box.removeAttribute('role');
+					box.removeAttribute('aria-label');
+				}
+			}
+		}
+	};
+	markScrollers();
+	// Rotating a phone, zooming, or changing the text size can change what fits.
+	const content = document.querySelector('.sl-markdown-content');
+	if (content) new ResizeObserver(markScrollers).observe(content);
 </script>

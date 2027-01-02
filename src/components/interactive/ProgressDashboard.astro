@@ -7,7 +7,10 @@
 		<p class="progress-continue" data-continue>Open a lesson and this panel will remember it.</p>
 	</div>
 	<p class="progress-summary" data-progress-summary>Progress is stored in this browser only.</p>
-	<div class="progress-grid" data-module-list></div>
+	<details class="progress-scores-drawer" data-module-drawer>
+		<summary>Progress by module</summary>
+		<div class="progress-grid" data-module-list></div>
+	</details>
 	<details class="progress-scores-drawer">
 		<summary>Quiz scores &amp; review queue</summary>
 		<div class="progress-scores-body">
@@ -47,8 +50,11 @@
 		margin: 0.25rem 0 0.75rem;
 		font-weight: 500;
 	}
+	.progress-continue :global(a) {
+		font-weight: 600;
+	}
 	.progress-scores-drawer {
-		margin: 0.9rem 0 0.75rem;
+		margin: 0.6rem 0;
 		background: var(--sl-color-black);
 		box-shadow: none;
 	}

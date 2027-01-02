@@ -163,6 +163,9 @@ function paintDashboard(root: HTMLElement): void {
 			cont.textContent = 'Open a lesson and this panel will remember it.';
 		}
 	}
+	// A wall of empty bars is noise on a first visit, so start with them folded.
+	const modules = root.querySelector<HTMLDetailsElement>('[data-module-drawer]');
+	if (modules) modules.open = Boolean(store.last) || done > 0 || scored.length > 0;
 	const list = root.querySelector('[data-module-list]');
 	if (list) {
 		list.replaceChildren();
@@ -218,7 +221,7 @@ export function paintSidebar(): void {
 				if (badge) badge.textContent = `${done}/${total}`;
 				continue;
 			}
-			if (!link.closest('nav')) continue;
+			if (!link.closest('nav.sidebar')) continue;
 			link.dataset.progressMarked = 'true';
 			const badge = document.createElement('span');
 			badge.className = 'nav-progress';
