@@ -10,6 +10,8 @@ if (REPORT_FORM_URL) {
 	form.searchParams.set('report_url', Astro.url.pathname);
 	report = form.toString();
 }
+
+const REPO = 'https://github.com/sebbysg/learn-ai-engineering';
 ---
 
 {
@@ -31,8 +33,29 @@ if (REPORT_FORM_URL) {
 	}
 </script>
 <Default />
+{/* Kept out of search, or every page would match words such as "licence".
+    The build drops a space at a line break, so {' '} puts it back. */}
+<p class="licence-line" data-pagefind-ignore>
+	By Sebastian Cheok and contributors. Except where noted, lessons are under{' '}
+	<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons BY-SA 4.0</a>{' '}
+	and code is under the <a href={`${REPO}/blob/main/LICENSE`}>MIT License</a>.{' '}
+	<a href={`${REPO}#licences`}>See which licence covers what</a>.
+</p>
 
 <style>
+	.licence-line {
+		margin: 2rem 0 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	.licence-line a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+	.licence-line a:hover {
+		color: var(--sl-color-white);
+	}
 	.report-issue {
 		margin: 2rem 0 0;
 		font-size: var(--sl-text-sm);
