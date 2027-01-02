@@ -17,6 +17,16 @@ test('no diagram carries the drawing tool’s feedback menu or an email link', (
 	}
 });
 
+test('every diagram keeps its licence notices and says what was changed', () => {
+	for (const name of diagrams) {
+		const html = readFileSync(join(DIR, name), 'utf8');
+		expect(html.includes('id="archify-software-notices"'), name).toBe(true);
+		expect(html.includes('Apache License'), name).toBe(true);
+		expect(html.includes('SIL OPEN FONT LICENSE'), name).toBe(true);
+		expect(html.includes('the Archify feedback footer was removed'), name).toBe(true);
+	}
+});
+
 for (const query of ['', '?embed=1']) {
 	test(`every diagram still draws without errors${query ? ' when embedded' : ''}`, async ({ page }) => {
 		test.setTimeout(120_000);
