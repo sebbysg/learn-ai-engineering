@@ -8,15 +8,19 @@
  * - Callouts (> [!note], [!question], [!success], [!example], [!warning], ...)
  *   become Starlight asides. [!question] becomes a reveal-answer <details> block
  *   unless --question-asides is set.
- * - Frontmatter keeps title, description, and tags. Fields that name a training
- *   programme (course, source, aliases, and similar) are dropped.
+ * - Frontmatter drops note-keeping fields (course, source, aliases, and similar),
+ *   and any field or tag that holds one of your private terms. Those terms live in
+ *   a file that is never committed: scripts/private-terms.local.txt, one per line.
+ *   Without that file, only the title and description are kept.
  *
  * Usage:
  *   node scripts/convert-obsidian.mjs <input.md> [--map scripts/note-url-map.json] [--out out.md]
+ *     [--private-terms scripts/private-terms.local.txt] [--question-asides]
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const DROP_FRONTMATTER_KEYS = new Set([
 	'aliases',
@@ -31,17 +35,10 @@ const DROP_FRONTMATTER_KEYS = new Set([
 	'version',
 ]);
 
-const PROGRAMME_FIELD_RE = new RegExp(
-	[
-		['a', 'i', 'a', 'p'].join(''),
-		['a', 'i', ' singapore'].join(''),
-		['a', 'i', 's', 'g'].join(''),
-		['l', 'a', 'd', 'p'].join(''),
-		['2', '3', 'a'].join(''),
-		['apprentice', 'ship'].join(''),
-	].join('|'),
-	'i',
-);
+/** Kept when there are no private terms to check the other fields against. */
+const SAFE_FRONTMATTER_KEYS = new Set(['title', 'description']);
+
+const DEFAULT_PRIVATE_TERMS = fileURLToPath(new URL('./private-terms.local.txt', import.meta.url));
 
 const ASIDE_TYPE = {
 	note: 'note',
@@ -74,11 +71,12 @@ const ASIDE_TYPE = {
 };
 
 function parseArgs(argv) {
-	const args = { input: null, map: null, out: null, questionAsides: false };
+	const args = { input: null, map: null, out: null, privateTerms: null, questionAsides: false };
 	for (let i = 2; i < argv.length; i++) {
 		const a = argv[i];
 		if (a === '--map') args.map = argv[++i];
 		else if (a === '--out') args.out = argv[++i];
+		else if (a === '--private-terms') args.privateTerms = argv[++i];
 		else if (a === '--question-asides') args.questionAsides = true;
 		else if (a === '--help' || a === '-h') args.help = true;
 		else if (!args.input) args.input = a;
@@ -128,17 +126,35 @@ function stripQuotes(value) {
 	return value;
 }
 
-function cleanFrontmatter(data) {
+/** One term per line. Blank lines and lines that start with # are skipped. */
+function parsePrivateTerms(text) {
+	return text
+		.split(/\r?\n/)
+		.map((line) => line.trim())
+		.filter((line) => line && !line.startsWith('#'));
+}
+
+/** Returns null when the default file is not there, so the caller can be careful instead. */
+function loadPrivateTerms(path) {
+	if (!path && !existsSync(DEFAULT_PRIVATE_TERMS)) return null;
+	const terms = parsePrivateTerms(readFileSync(path ? resolve(path) : DEFAULT_PRIVATE_TERMS, 'utf8'));
+	return terms.length ? terms : null;
+}
+
+function cleanFrontmatter(data, privateTerms = null) {
+	const terms = privateTerms?.length ? privateTerms.map((term) => term.toLowerCase()) : null;
+	const isPrivate = (value) => terms !== null && terms.some((term) => String(value).toLowerCase().includes(term));
 	const kept = {};
 	for (const [key, value] of Object.entries(data)) {
 		if (DROP_FRONTMATTER_KEYS.has(key.toLowerCase())) continue;
-		const rendered = Array.isArray(value) ? value.join(' ') : String(value);
-		if (PROGRAMME_FIELD_RE.test(key) || PROGRAMME_FIELD_RE.test(rendered)) continue;
+		if (!terms && !SAFE_FRONTMATTER_KEYS.has(key.toLowerCase())) continue;
 		if (key === 'tags' && Array.isArray(value)) {
-			const tags = value.filter((tag) => !PROGRAMME_FIELD_RE.test(String(tag)));
+			const tags = value.filter((tag) => !isPrivate(tag));
 			if (tags.length) kept.tags = tags;
 			continue;
 		}
+		const rendered = Array.isArray(value) ? value.join(' ') : value;
+		if (isPrivate(key) || isPrivate(rendered)) continue;
 		kept[key] = value;
 	}
 	return kept;
@@ -256,7 +272,7 @@ function convertCallouts(text, { questionAsides }) {
 
 function convert(markdown, noteMap, options = {}) {
 	const { data, body } = splitFrontmatter(markdown.replace(/^\uFEFF/, ''));
-	const cleaned = cleanFrontmatter(data);
+	const cleaned = cleanFrontmatter(data, options.privateTerms);
 	let converted = convertWikilinks(body, noteMap);
 	converted = convertCallouts(converted, {
 		questionAsides: Boolean(options.questionAsides),
@@ -269,13 +285,19 @@ function main() {
 	const args = parseArgs(process.argv);
 	if (args.help || !args.input) {
 		console.log(
-			'Usage: node scripts/convert-obsidian.mjs <input.md> [--map map.json] [--out out.md] [--question-asides]',
+			'Usage: node scripts/convert-obsidian.mjs <input.md> [--map map.json] [--out out.md] [--private-terms terms.txt] [--question-asides]',
 		);
 		process.exit(args.help ? 0 : 1);
 	}
 	const input = readFileSync(resolve(args.input), 'utf8');
 	const noteMap = loadMap(args.map);
-	const output = convert(input, noteMap, { questionAsides: args.questionAsides });
+	const privateTerms = loadPrivateTerms(args.privateTerms);
+	if (!privateTerms) {
+		console.error(
+			'No private terms found, so only the title and description were kept. Check both by hand. To keep tags and other fields, list your private terms in scripts/private-terms.local.txt, one per line. Git ignores that file.',
+		);
+	}
+	const output = convert(input, noteMap, { questionAsides: args.questionAsides, privateTerms });
 	if (args.out) writeFileSync(resolve(args.out), output);
 	else process.stdout.write(output);
 }
