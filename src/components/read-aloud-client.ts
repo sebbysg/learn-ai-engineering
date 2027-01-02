@@ -136,6 +136,12 @@ export function mountReadAloud(): void {
 			option.textContent = `${voice.name} (${voice.lang})`;
 			voiceSelect.append(option);
 		}
+		if (voices.length === 0) {
+			const option = document.createElement('option');
+			option.value = '';
+			option.textContent = 'Browser default';
+			voiceSelect.append(option);
+		}
 		const chosen = pickVoice(voices, saved.voice);
 		if (chosen) voiceSelect.value = chosen.name;
 	};
@@ -228,8 +234,11 @@ export function mountReadAloud(): void {
 		button.type = 'button';
 		button.className = 'read-from-here';
 		button.textContent = 'Play from here';
-		button.setAttribute('aria-label', `Play from ${heading.textContent?.replace(/\d+ min$/, '').trim() || 'this section'}`);
+		button.setAttribute('aria-label', `Play from here: ${heading.textContent?.trim() || 'this section'}`);
 		button.addEventListener('click', () => start(heading));
-		heading.append(button);
+		// Sit beside the time badge, so the button is not read as part of the heading.
+		const anchor = heading.closest('.sl-heading-wrapper') ?? heading;
+		const badge = anchor.nextElementSibling;
+		(badge?.matches('.time-badge') ? badge : anchor).after(button);
 	}
 }

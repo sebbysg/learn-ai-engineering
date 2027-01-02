@@ -220,3 +220,54 @@ test('accessibility settings propagate to SVG visuals, System Design pages, and 
 	await expect(page.locator('[data-time-estimate]')).toHaveCount(0);
 });
 
+
+test('a phone can open display settings from the header', async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 750 });
+	await page.goto('/08-rag/');
+	await page.locator('header.header [data-a11y-open]').click();
+	await expect(page.locator('#lae-a11y-dialog')).toBeVisible();
+});
+
+test('diagrams on a phone keep readable labels and scroll by keyboard', async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 750 });
+	await page.goto('/08-rag/retrieval-and-metrics/');
+	const stage = page.locator('.lae-concept-stage').first();
+	await expect(stage).toHaveAttribute('tabindex', '0');
+	expect(await stage.locator('svg').evaluate((el) => el.getBoundingClientRect().width)).toBeGreaterThan(700);
+	await stage.focus();
+	await page.keyboard.press('ArrowRight');
+	await expect.poll(() => stage.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+});
+
+test('the sidebar opens only the current module', async ({ page }) => {
+	await page.goto('/08-rag/retrieval-and-metrics/');
+	const sidebar = page.locator('nav.sidebar');
+	await expect(sidebar.locator('a[aria-current="page"]')).toBeVisible();
+	await expect(sidebar.locator('a[href="/02-python-git/git-history/"]')).toBeHidden();
+});
+
+test('section play buttons sit outside the heading and are named by their visible text', async ({ page }) => {
+	await page.goto('/08-rag/retrieval-and-metrics/');
+	await expect(page.locator('#metrics')).toHaveText('Metrics');
+	await expect(page.getByRole('button', { name: 'Play from here: Metrics' })).toBeVisible();
+});
+
+test('module progress is folded until there is some', async ({ page }) => {
+	await page.goto('/');
+	const drawer = page.locator('[data-module-drawer]');
+	await expect(drawer).not.toHaveAttribute('open');
+	await page.goto('/08-rag/');
+	await page.goto('/');
+	await expect(drawer).toHaveAttribute('open');
+});
+
+test('OpenDyslexic at the largest size fits a small phone', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 750 });
+	await page.addInitScript(() =>
+		localStorage.setItem('learn-ai-engineering:a11y:v1', JSON.stringify({ font: 'opendyslexic', scale: 1.45 })),
+	);
+	for (const route of ['/', '/02-python-git/git-workflow/']) {
+		await page.goto(route);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBeLessThanOrEqual(320);
+	}
+});

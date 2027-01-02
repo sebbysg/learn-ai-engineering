@@ -34,6 +34,38 @@
 	margin-top: 0;
 }
 
+/* A widget sits inside a section, so its title stays smaller than the section heading. */
+.ix h2 {
+	font-size: var(--sl-text-h4);
+	line-height: 1.3;
+}
+
+.ix h3 {
+	font-size: var(--sl-text-h5);
+	line-height: 1.35;
+}
+
+.ix fieldset {
+	margin: 0.75rem 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.ix legend {
+	padding: 0;
+	font-size: 0.9rem;
+	color: var(--ix-muted);
+}
+
+[data-quiz-body] form > p:first-child {
+	font-weight: 600;
+}
+
+[data-quiz-body] form > button {
+	margin-top: 0.75rem;
+}
+
 .ix-kicker {
 	display: inline-block;
 	margin: 0 0 0.45rem;
@@ -103,7 +135,7 @@
 .ix textarea {
 	width: min(100%, 28rem);
 	padding: 0.5rem 0.65rem;
-	border: 1px solid var(--ix-line);
+	border: 1px solid var(--lae-control-border);
 	border-radius: 0.45rem;
 	background: var(--sl-color-black);
 	color: var(--ix-text);
@@ -139,6 +171,14 @@
 		transform 120ms var(--lae-ease),
 		box-shadow 160ms var(--lae-ease),
 		border-color 160ms var(--lae-ease);
+}
+
+/* Wide letters or large text on a small screen: wrap the label, do not widen the page. */
+:root[data-font='opendyslexic'] .ix button {
+	height: auto;
+	min-height: 2.75rem;
+	max-width: 100%;
+	white-space: normal;
 }
 
 .ix button:hover:not([disabled]) {
@@ -305,7 +345,7 @@
 	font-size: 0.92rem;
 	line-height: 1.45;
 	padding: 0.65rem;
-	border: 1px solid var(--ix-line);
+	border: 1px solid var(--lae-control-border);
 	border-radius: 0.45rem;
 	background: var(--sl-color-black);
 	color: var(--ix-text);
@@ -340,7 +380,7 @@
 	gap: 0.7rem;
 }
 
-.lesson-progress > label {
+.ix.lesson-progress > label {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.55rem;
@@ -350,6 +390,12 @@
 	border-radius: 0.5rem;
 	border: 1px solid transparent;
 	transition: background-color 180ms var(--lae-ease), border-color 180ms var(--lae-ease);
+}
+
+.lesson-progress > label input {
+	width: 1.25rem;
+	height: 1.25rem;
+	margin: 0;
 }
 
 .lesson-progress > label:hover {
@@ -425,7 +471,15 @@
 	text-align: right;
 }
 
+.sidebar a:has(.nav-progress) {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
 .nav-progress {
+	flex: none;
 	font-size: 0.72rem;
 	font-variant-numeric: tabular-nums;
 	padding: 0.05rem 0.38rem;
@@ -456,7 +510,6 @@
 }
 
 .exam select {
-	margin-left: 0.4rem;
 	min-height: 2rem;
 }
 
@@ -484,6 +537,19 @@
 	}
 
 	.progress-grid {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.progress-row {
+		flex-wrap: wrap;
+	}
+
+	.progress-row a {
+		flex: 1 1 6.5rem;
+		min-width: 0;
+	}
+
+	.progress-meter {
+		min-width: 3rem;
 	}
 }
