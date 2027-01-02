@@ -33,11 +33,12 @@ const REPO = 'https://github.com/sebbysg/learn-ai-engineering';
 	}
 </script>
 <Default />
-{/* Kept out of search, or every page would match words such as "licence". */}
+{/* Kept out of search, or every page would match words such as "licence".
+    The build drops a space at a line break, so {' '} puts it back. */}
 <p class="licence-line" data-pagefind-ignore>
-	By Sebastian Cheok and contributors. Except where noted, lessons are under
-	<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons BY-SA 4.0</a>
-	and code is under the <a href={`${REPO}/blob/main/LICENSE`}>MIT License</a>.
+	By Sebastian Cheok and contributors. Except where noted, lessons are under{' '}
+	<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons BY-SA 4.0</a>{' '}
+	and code is under the <a href={`${REPO}/blob/main/LICENSE`}>MIT License</a>.{' '}
 	<a href={`${REPO}#licences`}>See which licence covers what</a>.
 </p>
 
