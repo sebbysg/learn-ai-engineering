@@ -186,7 +186,7 @@ export const llmMap: MapNode[] = [
 				href: 'https://developers.openai.com/api/docs/guides/structured-outputs',
 				note: 'A supplied JSON schema can be enforced on supported models.',
 			},
-			{ label: 'Context engineering', href: 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents' },
+			{ label: 'Context engineering', href: 'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents' },
 		],
 	},
 	{
